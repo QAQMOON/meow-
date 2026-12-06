@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Bondage Club Neko Chat Enhancer
 // @namespace    https://penyo.ru/
-// @version      2.13.5
+// @version      2.13.6
 // @description  Bondage Club 猫娘消息转换、聊天室美化、猫爪表情雨和动作快捷轮盘
 // @author       Penyo (Modified)
 // @match        *://www.bondageprojects.com/club_game*
@@ -33,8 +33,13 @@
   "use strict";
 
   const W = typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
+  if (W.__BCNekoEnhancerRuntimeActive || W.BCNekoEnhancer?.initialized) {
+    console.info("[BC 猫娘增强] 检测到插件实例已在运行，跳过重复初始化喵~");
+    return;
+  }
+  W.__BCNekoEnhancerRuntimeActive = true;
   const BOOTSTRAP = W.BCNekoBootstrap && typeof W.BCNekoBootstrap === "object" ? W.BCNekoBootstrap : {};
-  const UI_MESSAGES = {"zh-CN":{"locale.name":"简体中文","toast.kaomojiUsageReset":"猫猫颜文字记忆已清空喵~","toast.privateMessage":"悄悄喵~ 有私聊来了！","toast.newMessage":"喵~ 新消息来啦！","toast.chatMissing":"还没找到聊天框，进入聊天室后再点喵~","toast.kaomojiInserted":"猫猫颜文字已插入喵~","toast.modeEnabled":"猫娘模式开启喵~","toast.modeDisabled":"猫娘模式已关闭","toast.actionCopied":"动作已复制，进聊天室后可直接发送喵~","toast.actionUnavailable":"当前姿势暂时做不了这个动作喵~","toast.actionUnavailableReason":"当前无法执行：{reason}","toast.composerUnavailable":"这个动作还没有编排器内容，仍可单击随机发送喵~","toast.composerFavorited":"已收藏这个动作组合喵~","toast.composerUnfavorited":"已取消收藏这个动作组合","toast.actionLibraryManaged":"动作库现在从 GitHub JSON 管理喵~","toast.mainHoldHint":"按住主猫猫 10 秒可切换猫娘模式喵~","toast.actionWheelHint":"点击动作猫猫可展开动作轮盘喵~","toast.themeChanged":"已切换到{theme}主题喵~","ui.mainButton.title":"展开猫猫菜单，按住可拖动，长按 10 秒切换猫娘模式","ui.kaomojiButton.open":"打开猫猫颜文字，长按 2 秒展开","ui.kaomojiButton.close":"收起猫猫颜文字","ui.kaomojiPicker.label":"猫猫颜文字选择器","ui.kaomojiGroup.show":"显示{group}颜文字","ui.kaomojiUsage.count":"{face} · 已使用 {count} 次","ui.mode.enable":"开启猫娘模式","ui.mode.disable":"关闭猫娘模式","ui.wheel.open":"展开动作轮盘","ui.wheel.close":"收起动作轮盘","settings.button":"猫娘设置","settings.back":"返回","settings.header":"猫 娘 聊 天 室 增 强","settings.uiLocale.button":"界面：{locale}","settings.uiLocale.auto":"自动","settings.uiLocale.tooltip":"切换界面语言：自动、简体中文、English","settings.contentLocale.button":"输出：{locale}","settings.contentLocale.zh-CN":"中文","settings.contentLocale.en":"English","settings.contentLocale.tooltip":"切换动作、猫娘语气和颜文字分类语言","toast.contentLocaleChanged":"猫娘输出语言已切换为{locale}喵~","settings.title.tone":"猫娘语气转换","settings.title.chat":"聊天相关","settings.title.notifications":"通知与提醒","settings.title.behavior":"行为设置","settings.title.theme":"主题设置","settings.enabled.title":"猫娘模式（enabled）","settings.enabled.on":"当前会转换语气并启用装饰～","settings.enabled.off":"当前暂停转换，只保留设置入口～","settings.nyanChance.title":"语气词插入概率（nyanChance）","settings.nyanChance.description":"控制句尾语气词出现的概率（0~100%）","settings.nyanChance.preview":"语气词让聊天更可爱哦～","settings.target.title":"互动目标模式","settings.target.description":"自动：优先当前选中角色，其次聊天目标。","settings.target.auto":"自动目标","settings.target.picker":"手动选择","settings.target.self":"仅自己","settings.actions.button":"动作库","settings.actions.source":"从 GitHub 动作库加载；","settings.actions.fallback":"失败时将使用缓存或内置动作。","settings.theme.choose":"选择你喜欢的主题颜色","settings.theme.saved":"主题设置将立即生效并保存","theme.sakura":"樱粉","theme.mint":"薄荷","theme.sky":"天空","theme.cream":"奶油","theme.lavender":"薰衣草","theme.tea":"白茶","settings.convertOutgoing.title":"转换发送语气（convertOutgoing）","settings.convertOutgoing.description":"发送的消息自动转换为猫娘语气～","settings.convertDisplayed.title":"转换显示语气（convertDisplayed）","settings.convertDisplayed.description":"接收的消息也会变成猫娘语气哦～","settings.decorateChat.title":"聊天室美化（decorateChat）","settings.decorateChat.description":"美化聊天界面，添加猫娘风格装饰～","settings.rainOnSend.title":"猫爪表情雨（rainOnSend）","settings.rainOnSend.description":"发送消息时，下起猫爪表情雨～","settings.quickWheel.title":"动作快捷轮盘（quickWheel）","settings.quickWheel.description":"右下角显示抱抱、摸头、喂食动作～","settings.notifyIncoming.title":"新消息通知（notifyIncoming）","settings.notifyIncoming.description":"有新消息时显示通知提醒～","common.none":"无","common.on":"开","common.off":"关","common.enabled":"开启","common.disabled":"关闭","common.yes":"有","common.no":"无","common.registered":"已注册","common.unregistered":"未注册","common.collapsed":"已收起","common.expanded":"已展开","common.armed":"已准备","common.idle":"未启用","speech.normal":"正常","speech.gag.light":"轻堵嘴","speech.gag.medium":"中堵嘴","speech.gag.heavy":"重堵嘴","peer.self":"猫娘插件 v{version}","peer.other":"猫娘 v{version}","status.capability":"手:{hands} | 嘴:{mouth} | 移动:{move} | 够到:{reach} | 姿态:{posture}","status.capability.available":"可用","status.capability.limited":"受限","status.capability.move":"可","status.posture.normal":"正常","status.posture.kneeling":"跪姿","status.posture.lying":"躺下","status.posture.suspended":"悬吊","status.posture.restrained":"束缚","status.posture.helpless":"无助","status.lines":["[猫娘状态] Bondage Club Neko Chat Enhancer v{version}（{channel}）","猫娘模式：{enabled}","发送转换：{outgoing} | 显示转换：{displayed}","聊天装饰：{decorate} | 发送猫爪雨：{rain} | 新消息提醒：{notify}","堵嘴说话：{speech}{gagSuffix}","主题：{theme}","动作目标：{targetMode}","当前选中：{selectedTarget} | 可互动目标：{actionTargetCount}","动作库：{activeActions}/{enabledActions} 当前可用 | 过滤：{filteredActions} | 缓存：{actionCache} | v{actionVersion}","动作能力：{capability}","颜文字：{kaomojiItems} 个 | 分组：{visibleGroups}/{totalGroups} | 缓存：{kaomojiCache}","同插件玩家：{peerCount} | SDK：{sdk} | hooks：{hooks}","命令注册：{commands}","逃脱辅助：pick {pick} | goddess {goddess}","猫猫菜单：{menu} | 快捷动作：{quickWheel}"],"status.command.registered":"已注册（{source}）","channel.stable":"正式版","channel.dev":"测试版","channel.bug":"Bug 版","status.command.fallback":"输入拦截兜底","status.pick.inactive":"未开启","escape.toast.pickTimeout":"猫猫单件移除已超时。","escape.toast.pickArmed":"猫猫单件移除已准备：请点击一个自己的物品栏位。","escape.toast.pickRemoved":"猫猫已移除 {group}。","escape.toast.unlocked":"猫猫已解锁 {count} 件束缚物品。","escape.toast.noLocked":"没有找到已上锁的束缚物品。","escape.toast.boostUnavailable":"当前环境无法启用逃脱技能强化。","escape.toast.boostActive":"逃脱技能强化已启用 1 小时。","escape.toast.leaveUnavailable":"当前环境无法立即离开房间。","escape.toast.goddessEnabled":"猫猫女神模式已启用。","escape.toast.goddessDisabled":"猫猫女神模式已关闭。","escape.toast.easyChanged":"已将 {count} 件束缚物品的难度降低 {amount}。","escape.toast.easyNone":"没有找到可调整难度的束缚物品。","escape.statusLines":["[猫猫逃脱辅助]","女神模式：{goddess}","单件移除：{pick}","命令：","/neko escape release | unlock | boost | leave | goddess on | goddess off | status","/neko easy 99","/neko pick"],"escape.helpLines":["[猫猫逃脱辅助]","/neko escape release  - 解锁自己当前所有已上锁的束缚物品","/neko escape unlock   - release 的别名","/neko escape boost    - 逃脱相关技能 +5，持续 1 小时","/neko escape leave    - 立即离开当前房间","/neko escape goddess on|off","/neko escape status","/neko easy 99         - 将当前大部分束缚物品难度降低 99","/neko pick            - 进入 5 秒单件物品移除模式"],"help.rp":["[猫娘帮助 / rp]","这一类用于猫娘 RP 语气和输出风格。","正式版暂不提供 /neko rp 切换指令，主要使用普通猫娘转换。","Bug 版提供独立 RP 人设切换，测试版提供状态和灵感系统。","堵嘴状态会在 RP 转换之后再做压制，保留人设味道。"],"help.action":["[猫娘帮助 / action]","右下角动作猫猫可快速发送抱抱、摸头、喂食、贴贴、亲亲。","当前目标模式：{targetMode}","左键优先对当前选中目标生效，菜单展开后可快捷使用。"],"help.emoji":["[猫娘帮助 / emoji]","颜文字猫猫可点击插入，长按打开颜文字选择器。","颜文字库会远程加载，分类更新后刷新即可生效。"],"help.mode":["[猫娘帮助 / mode]","主猫猫长按 10 秒可切换猫娘模式。","堵嘴说话联动会根据当前堵嘴程度自动压缩句子。","发送转换、接收显示转换、聊天室美化都可在猫娘设置页调整。"],"help.theme":["[猫娘帮助 / theme]","当前主题：{theme}","可用主题：{themes}","主题可在扩展组件设置页内切换。"],"help.spark":["[猫娘帮助 / spark]","测试版可用：/neko spark 会根据最近聊天、选中目标和角色状态生成 RP 灵感短句。","正式版当前未启用 spark 生成器，建议在测试版验证稳定后再合入。"],"help.voice":["[猫娘帮助 / voice]","测试版可用：/neko voice <text> 本地触发 NekoVoice，[NekoVoice] <text> 可从聊天内触发。","效果包括 *mew* / *purr* / *nyaa* 视觉声效、粉色闪光、声波圈、弹幕口癖和气息粒子。","正式版当前未启用 NekoVoice，避免视觉干扰过强。"],"help.reactions":["[猫娘帮助 / reactions]","测试版可用：/neko reactions 查看互动功能类目，/neko reactions <keyword> 搜索触发类目。","功能包括敏感部位反应、对方互动反应、角色状态反应和粒子反馈。","正式版当前保留基础动作轮盘，未启用 101 个测试互动类目。"],"help.mood":["[猫娘帮助 / mood]","测试版可用：/neko mood 查看状态，也可手动切换高兴、伤心、高冷、黏人、困困等状态。","状态会影响语气尾巴、粒子和互动反应。","正式版当前未启用状态持续系统。"],"help.systems":["[猫娘帮助 / systems]","测试版可用：/neko systems 或 /neko profile 查看敏感度档案、关系温度计、持续状态和事件计数。","敏感度：ear / tail / nape / chin / belly 会随互动累积。","关系温度：对方和你互动越多，warmth/trust/familiar 越高。","正式版当前未启用这些实验系统。"],"help.status":["[猫娘帮助 / status]","使用 /neko status 可查看插件开关、转换开关、聊天装饰、堵嘴说话档位、主题和动作目标。","还会显示动作库、颜文字库、当前选中目标、同插件玩家、SDK/hooks 和逃脱辅助状态。"],"help.main":["[猫娘命令帮助] /neko help <分类>","正式版可用：rp / action / emoji / mode / theme / status / escape","测试版说明：spark / voice / reactions / mood / systems","快捷例子：/neko help status | /neko help action | /neko status"],"command.description":"Bondage Club 猫娘增强命令。","targetPicker.title":"选择互动对象","targetPicker.self":"自己","wheel.actionTooltip":"{label}\n左键随机动作，右键选择目标","wheel.actionComposerTooltip":"{label}\n单击随机发送，长按 3 秒打开动作编排器，右键选择目标","composer.title":"动作编排器","composer.subtitle":"用受限制的自然片段编排动作；预览确认后才会发送","composer.close":"关闭动作编排器","composer.recent":"最近组合","composer.dice":"随机组合","composer.favorites":"收藏的动作组合","composer.noFavorites":"暂无收藏","composer.loadFavorite":"载入收藏","composer.field.action":"动作","composer.field.mood":"情绪","composer.field.style":"风格","composer.field.target":"目标","composer.field.extra":"附加","composer.target.auto":"自动（当前选中）","composer.target.self":"自己","composer.target.none":"无目标","composer.preview":"预览","composer.previewUnavailable":"当前组合暂时无法生成预览","composer.reroll":"换一句","composer.favorite":"收藏组合","composer.unfavorite":"取消收藏","composer.send":"发送","composer.unavailableTitle":"当前无法执行“{action}”","composer.alternatives":"可改用：{actions}","composer.requirement.hands":"需要可以使用双手","composer.requirement.mouth":"需要嘴部可以自由活动","composer.requirement.reach":"需要能够接近目标","composer.requirement.mobility":"需要能够移动","composer.requirement.gag":"当前堵嘴等级过高","composer.requirement.separator":"、","kaomoji.all":"全部","settings.nyanChance.sample":"喵～","dev.firstHint.title":"可用指令：","dev.firstHint.command":"/neko help 获取猫娘插件说明喵~","dev.suggestions.title":"猫猫回应建议","dev.suggestions.insertTitle":"点一下填入聊天框","dev.suggestions.chatMissing":"还没找到聊天框喵。","dev.suggestions.inserted":"把小回应放进聊天框啦喵。","dev.tailMeter.title":"尾巴心情 {count}/{max} | 习惯尾巴：{tail} | 动作偏好：{style}","dev.tailMeter.burst":"尾巴开心地晃个不停喵~","dev.tailMeter.burstReason":"尾巴开心地晃个不停喵，{reason}~","dev.affectionReactions":["猫耳轻轻抖了抖喵。","尾巴没忍住晃了一下喵。","心口像被轻轻蹭了一下喵。"],"dev.feature.triggered":"{label}：{effect} 喵~","dev.sceneList.header":["[猫娘场景功能包]","总数：{total} | 搜索：{query} | 命中：{matches}","用法：/neko spark <关键词>，例如 link / tail / aftercare / maid / 蒙眼"],"dev.featureList.header":["[猫娘互动功能类目]","总数：{total} | 当前状态：{mood} | 搜索：{query} | 命中：{matches}","用法：/neko mood 高兴 | 伤心 | 高冷 | 黏人 | 困困 | 女仆"],"dev.list.more":"... 还有 {count} 项，请加关键词继续筛选。","dev.mood.status":["[猫娘状态]","当前：{mood}","可用：高兴 / 伤心 / 高冷 / 黏人 / 困困 / 女仆 / 公主 / 护士"],"dev.mood.unknown":["[猫娘状态]","未知状态：{mood}","可用：高兴 / 伤心 / 高冷 / 黏人 / 困困 / 女仆 / 公主 / 护士"],"dev.mood.changed":"猫娘状态已切换：{mood}","dev.spark.disabled":["[猫娘灵感]","场景灵感系统当前关闭。","使用 /neko spark on 开启，/neko spark off 关闭。"],"dev.spark.added":"猫娘灵感已经放到快捷建议里喵~","dev.spark.empty":["[猫娘灵感]","暂时没有可用灵感，先选中一个目标或等聊天内容多一点喵。"],"dev.toggle.replySuggestions":"回应建议","dev.toggle.sceneSpark":"场景灵感","dev.toggle.changed":"{label}已切换为{state}。","dev.toggle.enabled":["[猫娘开关]","{label}：开启","关闭：/neko {command} off"],"dev.toggle.disabled":["[猫娘开关]","{label}：关闭","开启：/neko {command} on"],"dev.toggle.status":["[猫娘开关]","{label}：{state}","用法：/neko {command} on | off | status"],"dev.voice.queued":"NekoVoice 已加入队列。","dev.system.lines":["[Neko systems]","敏感度：ear={ear} tail={tail} nape={nape} chin={chin} belly={belly}","状态：{mood} source={source} 剩余={seconds}s","计数：events={events} reactions={reactions} voice={voice}","关系：{relations}","命令：/neko systems | /neko profile | /neko reactions <keyword> | /neko voice <text>"],"dev.status.experimental":["测试系统：灵感记忆 {memory}/{memoryMax} | 灵感包 {packs} | 互动功能 {features}","回应建议：{suggestions} | 场景灵感：{spark} | 当前状态：{mood}","事件：{events} | 关系：{relations} | NekoVoice 队列：{voiceQueue}/{voiceMax}"],"dev.init.complete":"测试版初始化完成","help.suggest":["[猫娘帮助 / suggest]","回应建议默认关闭。","使用 /neko suggest on 开启自动回应建议。","使用 /neko suggest off 关闭并隐藏建议面板。"],"bug.rp.builtin":"内置语言包","bug.rp.enabled":"Bug RP 已开启：{tone}","bug.rp.disabled":"Bug RP 已关闭。","bug.rp.changed":"Bug RP 人设已切换：{tone}","bug.rp.unknown":["[Bug RP]","未知人设：{tone}","可用 ID：{tones}"],"bug.rp.status":["[Bug RP 状态]","开关：{enabled}","当前人设：{tone}","输出语言：{locale}","词库：{library}","可用 ID：{tones}"],"bug.rp.help":["[猫娘帮助 / rp]","/neko rp on | off | status","/neko rp <人设 ID>，可用：{tones}","界面说明跟随 UI 语言；人设输出、动作和后缀跟随输出语言。","中文输出优先使用远程 RP 词库，英文输出使用内置英文人设。"],"bug.status.rp":["Bug RP：{enabled} | 人设：{tone} | 输出：{locale} | 词库：{library}"],"bug.init.complete":"Bug 版初始化完成"},"en":{"locale.name":"English","toast.kaomojiUsageReset":"Kaomoji usage history cleared, meow~","toast.privateMessage":"Psst meow~ Private message incoming!","toast.newMessage":"Meow~ New message arrived!","toast.chatMissing":"Chat box not found. Try again after entering a chat room, meow~","toast.kaomojiInserted":"Catgirl kaomoji inserted, meow~","toast.modeEnabled":"Catgirl mode enabled, meow~","toast.modeDisabled":"Catgirl mode disabled","toast.actionCopied":"Action copied. Enter a chat room to send it directly, meow~","toast.actionUnavailable":"Your current pose cannot perform this action, meow~","toast.actionUnavailableReason":"This action is unavailable: {reason}","toast.composerUnavailable":"This action has no composer content yet. You can still click it for a random line, meow~","toast.composerFavorited":"Action combination saved to favorites, meow~","toast.composerUnfavorited":"Action combination removed from favorites","toast.actionLibraryManaged":"The action library is managed through GitHub JSON, meow~","toast.mainHoldHint":"Hold the main catgirl button for 10 seconds to toggle catgirl mode, meow~","toast.actionWheelHint":"Click the action catgirl button to expand the action wheel, meow~","toast.themeChanged":"Switched to the {theme} theme, meow~","ui.mainButton.title":"Expand the catgirl menu, drag to move, or hold for 10 seconds to toggle catgirl mode","ui.kaomojiButton.open":"Open catgirl kaomoji, hold for 2 seconds to expand","ui.kaomojiButton.close":"Close catgirl kaomoji","ui.kaomojiPicker.label":"Catgirl kaomoji picker","ui.kaomojiGroup.show":"Show {group} kaomoji","ui.kaomojiUsage.count":"{face} · used {count} times","ui.mode.enable":"Enable catgirl mode","ui.mode.disable":"Disable catgirl mode","ui.wheel.open":"Expand action wheel","ui.wheel.close":"Collapse action wheel","settings.button":"Neko settings","settings.back":"Back","settings.header":"NEKO CHAT ENHANCER","settings.uiLocale.button":"UI: {locale}","settings.uiLocale.auto":"Auto","settings.uiLocale.tooltip":"Switch UI language: Auto, Simplified Chinese, or English","settings.contentLocale.button":"Output: {locale}","settings.contentLocale.zh-CN":"Chinese","settings.contentLocale.en":"English","settings.contentLocale.tooltip":"Switch action, catgirl tone, and kaomoji-category language","toast.contentLocaleChanged":"Catgirl output language switched to {locale}, meow~","settings.title.tone":"Catgirl tone conversion","settings.title.chat":"Chat features","settings.title.notifications":"Notifications","settings.title.behavior":"Behavior settings","settings.title.theme":"Theme settings","settings.enabled.title":"Catgirl mode (enabled)","settings.enabled.on":"Tone conversion and decorations are active.","settings.enabled.off":"Conversion is paused; the settings entry remains available.","settings.nyanChance.title":"Tone suffix chance (nyanChance)","settings.nyanChance.description":"Controls the chance of adding a catgirl suffix (0–100%).","settings.nyanChance.preview":"Tone suffixes make chat more playful.","settings.target.title":"Interaction target mode","settings.target.description":"Auto prioritizes the selected character, then the current chat target.","settings.target.auto":"Automatic","settings.target.picker":"Manual pick","settings.target.self":"Self only","settings.actions.button":"Action library","settings.actions.source":"Loads from the GitHub action library.","settings.actions.fallback":"Falls back to cache or built-in actions if loading fails.","settings.theme.choose":"Choose your preferred theme color","settings.theme.saved":"Theme changes apply immediately and are saved","theme.sakura":"Sakura","theme.mint":"Mint","theme.sky":"Sky","theme.cream":"Cream","theme.lavender":"Lavender","theme.tea":"White Tea","settings.convertOutgoing.title":"Outgoing tone conversion (convertOutgoing)","settings.convertOutgoing.description":"Automatically rewrites sent messages in a catgirl tone.","settings.convertDisplayed.title":"Displayed tone conversion (convertDisplayed)","settings.convertDisplayed.description":"Also rewrites received chat messages in a catgirl tone.","settings.decorateChat.title":"Chat room styling (decorateChat)","settings.decorateChat.description":"Adds catgirl-themed styling and decorative touches.","settings.rainOnSend.title":"Paw reaction rain (rainOnSend)","settings.rainOnSend.description":"Drops a paw-and-heart effect when you send a message.","settings.quickWheel.title":"Quick action wheel (quickWheel)","settings.quickWheel.description":"Shows Hug, Pat, Feed, Cuddle, and Kiss actions in the corner.","settings.notifyIncoming.title":"New message notice (notifyIncoming)","settings.notifyIncoming.description":"Shows a small notification when a new message arrives.","common.none":"none","common.on":"on","common.off":"off","common.enabled":"enabled","common.disabled":"disabled","common.yes":"yes","common.no":"no","common.registered":"registered","common.unregistered":"not registered","common.collapsed":"collapsed","common.expanded":"expanded","common.armed":"armed","common.idle":"idle","speech.normal":"normal","speech.gag.light":"lightly gagged","speech.gag.medium":"moderately gagged","speech.gag.heavy":"heavily gagged","peer.self":"Neko plugin v{version}","peer.other":"Neko v{version}","status.capability":"Hands: {hands} | Mouth: {mouth} | Move: {move} | Reach: {reach} | Posture: {posture}","status.capability.available":"available","status.capability.limited":"limited","status.capability.move":"yes","status.posture.normal":"normal","status.posture.kneeling":"kneeling","status.posture.lying":"lying","status.posture.suspended":"suspended","status.posture.restrained":"restrained","status.posture.helpless":"helpless","status.lines":["[Neko status] Bondage Club Neko Chat Enhancer v{version} ({channel})","Catgirl mode: {enabled}","Outgoing conversion: {outgoing} | Display conversion: {displayed}","Chat styling: {decorate} | Paw rain: {rain} | Message notice: {notify}","Gag speech: {speech}{gagSuffix}","Theme: {theme}","Action target: {targetMode}","Selected target: {selectedTarget} | Available targets: {actionTargetCount}","Action library: {activeActions}/{enabledActions} available | Filtered: {filteredActions} | Cache: {actionCache} | v{actionVersion}","Action capability: {capability}","Kaomoji: {kaomojiItems} | Groups: {visibleGroups}/{totalGroups} | Cache: {kaomojiCache}","Plugin peers: {peerCount} | SDK: {sdk} | hooks: {hooks}","Command registration: {commands}","Escape helper: pick {pick} | goddess {goddess}","Cat menu: {menu} | Quick actions: {quickWheel}"],"status.command.registered":"registered ({source})","channel.stable":"stable","channel.dev":"dev","channel.bug":"bug","status.command.fallback":"input interception fallback","status.pick.inactive":"inactive","escape.toast.pickTimeout":"Neko single-item removal timed out.","escape.toast.pickArmed":"Neko single-item removal armed: click one of your item slots.","escape.toast.pickRemoved":"Neko removed {group}.","escape.toast.unlocked":"Neko unlocked {count} restraint item(s).","escape.toast.noLocked":"No locked restraint items were found.","escape.toast.boostUnavailable":"Escape skill boost is unavailable here.","escape.toast.boostActive":"Escape skill boost is active for 1 hour.","escape.toast.leaveUnavailable":"Leaving the room immediately is unavailable here.","escape.toast.goddessEnabled":"Neko goddess mode enabled.","escape.toast.goddessDisabled":"Neko goddess mode disabled.","escape.toast.easyChanged":"Lowered the difficulty of {count} restraint item(s) by {amount}.","escape.toast.easyNone":"No restraint items were available for difficulty adjustment.","escape.statusLines":["[Neko escape helper]","Goddess mode: {goddess}","Single-item removal: {pick}","Commands:","/neko escape release | unlock | boost | leave | goddess on | goddess off | status","/neko easy 99","/neko pick"],"escape.helpLines":["[Neko escape helper]","/neko escape release  - unlock every currently locked restraint item on yourself","/neko escape unlock   - alias of release","/neko escape boost    - +5 to escape-related skills for 1 hour","/neko escape leave    - leave the current room immediately","/neko escape goddess on|off","/neko escape status","/neko easy 99         - lower most current restraint difficulties by 99","/neko pick            - enter 5-second single-item removal mode"],"help.rp":["[Neko help / rp]","This section covers catgirl RP tone and output style.","The stable build does not provide /neko rp switching; it mainly uses standard catgirl conversion.","The bug build provides separate RP personas, while the dev build provides state and inspiration systems.","Gag speech is applied after tone conversion so the character flavor remains readable."],"help.action":["[Neko help / action]","Use the action cat button for quick Hug, Pat, Feed, Cuddle, and Kiss actions.","Current target mode: {targetMode}","Left-click prioritizes the selected target; expand the menu for quick access."],"help.emoji":["[Neko help / emoji]","Click the kaomoji cat to insert a face; hold it to open the kaomoji picker.","The kaomoji library loads remotely, so category updates apply after refreshing the game."],"help.mode":["[Neko help / mode]","Hold the main cat button for 10 seconds to toggle catgirl mode.","Gag speech automatically compresses messages based on the current gag level.","Outgoing conversion, displayed conversion, and chat styling can be adjusted in Neko settings."],"help.theme":["[Neko help / theme]","Current theme: {theme}","Available themes: {themes}","Themes can be switched from the extension settings page."],"help.spark":["[Neko help / spark]","Available in dev: /neko spark generates short RP ideas from recent chat, the selected target, and character state.","The stable build does not currently enable the spark generator."],"help.voice":["[Neko help / voice]","Available in dev: /neko voice <text> triggers NekoVoice locally; [NekoVoice] <text> can trigger it from chat.","Effects include *mew* / *purr* / *nyaa* visuals, pink flashes, sound-wave rings, captions, and breath particles.","The stable build does not currently enable NekoVoice to avoid excessive visual noise."],"help.reactions":["[Neko help / reactions]","Available in dev: /neko reactions lists interaction categories; /neko reactions <keyword> searches them.","Features include sensitive-zone responses, partner interactions, character-state reactions, and particles.","Stable keeps the basic action wheel and does not enable the 101 experimental interaction categories."],"help.mood":["[Neko help / mood]","Available in dev: /neko mood shows state and can switch between happy, sad, aloof, clingy, sleepy, and more.","Mood affects tone tails, particles, and interaction responses.","The stable build does not currently enable persistent mood state."],"help.systems":["[Neko help / systems]","Available in dev: /neko systems or /neko profile shows sensitivity, relationship warmth, persistent state, and event counts.","Sensitivity for ear / tail / nape / chin / belly accumulates through interactions.","More interaction raises warmth, trust, and familiarity with that person.","The stable build does not currently enable these experimental systems."],"help.status":["[Neko help / status]","Use /neko status to view plugin switches, conversions, chat styling, gag speech, theme, and action targeting.","It also shows action and kaomoji libraries, selected targets, plugin peers, SDK/hooks, and escape-helper state."],"help.main":["[Neko command help] /neko help <section>","Stable sections: rp / action / emoji / mode / theme / status / escape","Dev documentation: spark / voice / reactions / mood / systems","Quick examples: /neko help status | /neko help action | /neko status"],"command.description":"Bondage Club Neko Chat Enhancer commands.","targetPicker.title":"Choose an interaction target","targetPicker.self":"Self","wheel.actionTooltip":"{label}\nLeft-click for a random action; right-click to choose a target","wheel.actionComposerTooltip":"{label}\nClick to send a random action, hold for 3 seconds to open the composer, or right-click to choose a target","composer.title":"Action Composer","composer.subtitle":"Build natural actions from compatible pieces; nothing is sent until you confirm the preview","composer.close":"Close action composer","composer.recent":"Recent combination","composer.dice":"Random combination","composer.favorites":"Favorite action combinations","composer.noFavorites":"No favorites yet","composer.loadFavorite":"Load favorite","composer.field.action":"Action","composer.field.mood":"Mood","composer.field.style":"Style","composer.field.target":"Target","composer.field.extra":"Extra","composer.target.auto":"Auto (current selection)","composer.target.self":"Self","composer.target.none":"No target","composer.preview":"Preview","composer.previewUnavailable":"A preview cannot be generated for this combination","composer.reroll":"Another line","composer.favorite":"Favorite combination","composer.unfavorite":"Remove favorite","composer.send":"Send","composer.unavailableTitle":"Cannot perform “{action}” right now","composer.alternatives":"Available alternatives: {actions}","composer.requirement.hands":"both hands must be usable","composer.requirement.mouth":"the mouth must be free","composer.requirement.reach":"the target must be reachable","composer.requirement.mobility":"movement is required","composer.requirement.gag":"the current gag level is too high","composer.requirement.separator":", ","kaomoji.all":"All","settings.nyanChance.sample":"Meow~","dev.firstHint.title":"Available command:","dev.firstHint.command":"/neko help shows the Neko Enhancer guide, meow~","dev.suggestions.title":"Neko reply suggestions","dev.suggestions.insertTitle":"Click to insert into chat","dev.suggestions.chatMissing":"The chat input is not available yet, meow.","dev.suggestions.inserted":"The reply was placed in the chat input, meow.","dev.tailMeter.title":"Tail mood {count}/{max} | Habit ending: {tail} | Action style: {style}","dev.tailMeter.burst":"Her tail cannot stop swaying happily, meow~","dev.tailMeter.burstReason":"Her tail cannot stop swaying happily—{reason}, meow~","dev.affectionReactions":["Her cat ears twitch softly, meow.","Her tail sways before she can stop it, meow.","The affection brushes warmly against her heart, meow."],"dev.feature.triggered":"{label}: {effect}, meow~","dev.sceneList.header":["[Neko scene packs]","Total: {total} | Query: {query} | Matches: {matches}","Usage: /neko spark <keyword>, for example link / tail / aftercare / maid / blindfold"],"dev.featureList.header":["[Neko interaction features]","Total: {total} | Current mood: {mood} | Query: {query} | Matches: {matches}","Usage: /neko mood happy | sad | cool | clingy | sleepy | maid"],"dev.list.more":"... {count} more items; add a keyword to narrow the list.","dev.mood.status":["[Neko mood]","Current: {mood}","Available: happy / sad / cool / clingy / sleepy / maid / princess / nurse"],"dev.mood.unknown":["[Neko mood]","Unknown mood: {mood}","Available: happy / sad / cool / clingy / sleepy / maid / princess / nurse"],"dev.mood.changed":"Neko mood changed to {mood}","dev.spark.disabled":["[Neko scene spark]","The scene spark system is currently disabled.","Use /neko spark on to enable it or /neko spark off to disable it."],"dev.spark.added":"Neko scene ideas were added to the quick suggestions, meow~","dev.spark.empty":["[Neko scene spark]","No idea is available yet. Select a target or wait for more chat context."],"dev.toggle.replySuggestions":"Reply suggestions","dev.toggle.sceneSpark":"Scene spark","dev.toggle.changed":"{label} is now {state}.","dev.toggle.enabled":["[Neko switch]","{label}: on","Disable with /neko {command} off"],"dev.toggle.disabled":["[Neko switch]","{label}: off","Enable with /neko {command} on"],"dev.toggle.status":["[Neko switch]","{label}: {state}","Usage: /neko {command} on | off | status"],"dev.voice.queued":"NekoVoice was added to the queue.","dev.system.lines":["[Neko systems]","Sensitivity: ear={ear} tail={tail} nape={nape} chin={chin} belly={belly}","Mood: {mood} source={source} remaining={seconds}s","Counters: events={events} reactions={reactions} voice={voice}","Relations: {relations}","Commands: /neko systems | /neko profile | /neko reactions <keyword> | /neko voice <text>"],"dev.status.experimental":["Experimental systems: scene memory {memory}/{memoryMax} | scene packs {packs} | interactions {features}","Reply suggestions: {suggestions} | Scene spark: {spark} | Mood: {mood}","Events: {events} | Relations: {relations} | NekoVoice queue: {voiceQueue}/{voiceMax}"],"dev.init.complete":"dev runtime initialization complete","help.suggest":["[Neko help / suggest]","Reply suggestions are disabled by default.","Use /neko suggest on to enable automatic reply suggestions.","Use /neko suggest off to disable and hide the suggestion panel."],"bug.rp.builtin":"embedded locale pack","bug.rp.enabled":"Bug RP enabled: {tone}","bug.rp.disabled":"Bug RP disabled.","bug.rp.changed":"Bug RP persona changed to {tone}","bug.rp.unknown":["[Bug RP]","Unknown persona: {tone}","Available IDs: {tones}"],"bug.rp.status":["[Bug RP status]","Enabled: {enabled}","Persona: {tone}","Output language: {locale}","Library: {library}","Available IDs: {tones}"],"bug.rp.help":["[Neko help / rp]","/neko rp on | off | status","/neko rp <persona ID>; available: {tones}","Instructions follow the UI language; persona output, actions, and suffixes follow the output language.","Chinese output prefers the remote RP library; English output uses embedded English personas."],"bug.status.rp":["Bug RP: {enabled} | Persona: {tone} | Output: {locale} | Library: {library}"],"bug.init.complete":"bug runtime initialization complete"}};
+  const UI_MESSAGES = {"zh-CN":{"locale.name":"简体中文","toast.kaomojiUsageReset":"猫猫颜文字记忆已清空喵~","toast.privateMessage":"悄悄喵~ 有私聊来了！","toast.newMessage":"喵~ 新消息来啦！","toast.chatMissing":"还没找到聊天框，进入聊天室后再点喵~","toast.kaomojiInserted":"猫猫颜文字已插入喵~","toast.modeEnabled":"猫娘模式开启喵~","toast.modeDisabled":"猫娘模式已关闭","toast.actionCopied":"动作已复制，进聊天室后可直接发送喵~","toast.actionUnavailable":"当前姿势暂时做不了这个动作喵~","toast.actionUnavailableReason":"当前无法执行：{reason}","toast.composerUnavailable":"这个动作还没有编排器内容，仍可单击随机发送喵~","toast.composerFavorited":"已收藏这个动作组合喵~","toast.composerUnfavorited":"已取消收藏这个动作组合","toast.actionLibraryManaged":"动作库现在从 GitHub JSON 管理喵~","toast.mainHoldHint":"按住主猫猫 10 秒可切换猫娘模式喵~","toast.actionWheelHint":"点击动作猫猫可展开动作轮盘喵~","toast.themeChanged":"已切换到{theme}主题喵~","ui.mainButton.title":"展开猫猫菜单，按住可拖动，长按 10 秒切换猫娘模式","ui.kaomojiButton.open":"打开猫猫颜文字，长按 2 秒展开","ui.kaomojiButton.close":"收起猫猫颜文字","ui.kaomojiPicker.label":"猫猫颜文字选择器","ui.kaomojiGroup.show":"显示{group}颜文字","ui.kaomojiUsage.count":"{face} · 已使用 {count} 次","ui.mode.enable":"开启猫娘模式","ui.mode.disable":"关闭猫娘模式","ui.wheel.open":"展开动作轮盘","ui.wheel.close":"收起动作轮盘","settings.button":"猫娘设置","settings.back":"返回","settings.header":"猫 娘 聊 天 室 增 强","settings.uiLocale.button":"界面：{locale}","settings.uiLocale.auto":"自动","settings.uiLocale.tooltip":"切换界面语言：自动、简体中文、English","settings.contentLocale.button":"输出：{locale}","settings.contentLocale.zh-CN":"中文","settings.contentLocale.en":"English","settings.contentLocale.tooltip":"切换动作、猫娘语气和颜文字分类语言","toast.contentLocaleChanged":"猫娘输出语言已切换为{locale}喵~","settings.title.tone":"猫娘语气转换","settings.title.chat":"聊天相关","settings.title.notifications":"通知与提醒","settings.title.behavior":"行为设置","settings.title.theme":"主题设置","settings.enabled.title":"猫娘模式（enabled）","settings.enabled.on":"当前会转换语气并启用装饰～","settings.enabled.off":"当前暂停转换，只保留设置入口～","settings.nyanChance.title":"语气词插入概率（nyanChance）","settings.nyanChance.description":"控制句尾语气词出现的概率（0~100%）","settings.nyanChance.preview":"语气词让聊天更可爱哦～","settings.target.title":"互动目标模式","settings.target.description":"自动：优先当前选中角色，其次聊天目标。","settings.target.auto":"自动目标","settings.target.picker":"手动选择","settings.target.self":"仅自己","settings.actions.button":"动作库","settings.actions.source":"从 GitHub 动作库加载；","settings.actions.fallback":"失败时将使用缓存或内置动作。","settings.theme.choose":"选择你喜欢的主题颜色","settings.theme.saved":"主题设置将立即生效并保存","theme.sakura":"樱粉","theme.mint":"薄荷","theme.sky":"天空","theme.cream":"奶油","theme.lavender":"薰衣草","theme.tea":"白茶","settings.convertOutgoing.title":"转换发送语气（convertOutgoing）","settings.convertOutgoing.description":"发送的消息自动转换为猫娘语气～","settings.convertDisplayed.title":"转换显示语气（convertDisplayed）","settings.convertDisplayed.description":"接收的消息也会变成猫娘语气哦～","settings.decorateChat.title":"聊天室美化（decorateChat）","settings.decorateChat.description":"美化聊天界面，添加猫娘风格装饰～","settings.rainOnSend.title":"猫爪表情雨（rainOnSend）","settings.rainOnSend.description":"发送消息时，下起猫爪表情雨～","settings.quickWheel.title":"动作快捷轮盘（quickWheel）","settings.quickWheel.description":"右下角显示抱抱、摸头、喂食动作～","settings.notifyIncoming.title":"新消息通知（notifyIncoming）","settings.notifyIncoming.description":"有新消息时显示通知提醒～","common.none":"无","common.on":"开","common.off":"关","common.enabled":"开启","common.disabled":"关闭","common.yes":"有","common.no":"无","common.registered":"已注册","common.unregistered":"未注册","common.collapsed":"已收起","common.expanded":"已展开","common.armed":"已准备","common.idle":"未启用","speech.normal":"正常","speech.gag.light":"轻堵嘴","speech.gag.medium":"中堵嘴","speech.gag.heavy":"重堵嘴","peer.self":"猫娘插件 v{version}","peer.other":"猫娘 v{version}","status.capability":"手:{hands} | 嘴:{mouth} | 移动:{move} | 够到:{reach} | 姿态:{posture}","status.capability.available":"可用","status.capability.limited":"受限","status.capability.move":"可","status.posture.normal":"正常","status.posture.kneeling":"跪姿","status.posture.lying":"躺下","status.posture.suspended":"悬吊","status.posture.restrained":"束缚","status.posture.helpless":"无助","status.lines":["[猫娘状态] Bondage Club Neko Chat Enhancer v{version}（{channel}）","猫娘模式：{enabled}","发送转换：{outgoing} | 显示转换：{displayed}","聊天装饰：{decorate} | 发送猫爪雨：{rain} | 新消息提醒：{notify}","堵嘴说话：{speech}{gagSuffix}","主题：{theme}","动作目标：{targetMode}","当前选中：{selectedTarget} | 可互动目标：{actionTargetCount}","动作库：{activeActions}/{enabledActions} 当前可用 | 过滤：{filteredActions} | 缓存：{actionCache} | v{actionVersion}","动作能力：{capability}","颜文字：{kaomojiItems} 个 | 分组：{visibleGroups}/{totalGroups} | 缓存：{kaomojiCache}","同插件玩家：{peerCount} | SDK：{sdk} | hooks：{hooks}","命令注册：{commands}","逃脱辅助：pick {pick} | goddess {goddess}（单次生效）","猫猫菜单：{menu} | 快捷动作：{quickWheel}"],"status.command.registered":"已注册（{source}）","channel.stable":"正式版","channel.dev":"测试版","channel.bug":"Bug 版","status.command.fallback":"输入拦截兜底","status.pick.inactive":"未开启","escape.toast.pickTimeout":"猫猫单件移除已超时。","escape.toast.pickArmed":"猫猫单件移除已准备：请点击一个自己的物品栏位。","escape.toast.pickRemoved":"猫猫已移除 {group}。","escape.toast.unlocked":"猫猫已解锁 {count} 件束缚物品。","escape.toast.noLocked":"没有找到已上锁的束缚物品。","escape.toast.boostUnavailable":"当前环境无法启用逃脱技能强化。","escape.toast.boostActive":"逃脱技能强化已启用 1 小时。","escape.toast.leaveUnavailable":"当前环境无法立即离开房间。","escape.toast.goddessEnabled":"猫猫女神庇佑已触发（单次解锁降难 + 1 小时技能强化，非持续免绑）。","escape.toast.goddessDisabled":"猫猫女神状态标记已重置（单次效果不会持续自动解绑）。","escape.toast.easyChanged":"已将 {count} 件束缚物品的难度降低 {amount}。","escape.toast.easyNone":"没有找到可调整难度的束缚物品。","escape.statusLines":["[猫猫逃脱辅助]","女神模式（单次生效）：{goddess}","单件移除：{pick}","说明：goddess on 仅在执行当下立即解锁并降难一次（附带单次 1 小时技能 +10），不会持续自动解绑后续新束缚。","命令：","/neko escape release | unlock | boost | leave | goddess on | goddess off | status","/neko easy 99","/neko pick"],"escape.helpLines":["[猫猫逃脱辅助]","/neko escape release     - 解锁自己当前所有已上锁的束缚物品","/neko escape unlock      - release 的别名","/neko escape boost       - 逃脱相关技能 +5，持续 1 小时","/neko escape leave       - 立即离开当前房间","/neko escape goddess on  - 单次强力脱困（立即解锁并降难当前束缚 + 单次 1 小时技能 +10，非持续免绑）","/neko escape goddess off - 重置女神模式状态标记","/neko escape status      - 查看逃脱辅助状态","/neko easy 99            - 将当前大部分束缚物品难度降低 99","/neko pick               - 进入 5 秒单件物品移除模式"],"help.rp":["[猫娘帮助 / rp]","这一类用于猫娘 RP 语气和输出风格。","正式版暂不提供 /neko rp 切换指令，主要使用普通猫娘转换。","Bug 版提供独立 RP 人设切换，测试版提供状态和灵感系统。","堵嘴状态会在 RP 转换之后再做压制，保留人设味道。"],"help.action":["[猫娘帮助 / action]","右下角动作猫猫可快速发送抱抱、摸头、喂食、贴贴、亲亲。","当前目标模式：{targetMode}","左键优先对当前选中目标生效，菜单展开后可快捷使用。"],"help.emoji":["[猫娘帮助 / emoji]","颜文字猫猫可点击插入，长按打开颜文字选择器。","颜文字库会远程加载，分类更新后刷新即可生效。"],"help.mode":["[猫娘帮助 / mode]","主猫猫长按 10 秒可切换猫娘模式。","堵嘴说话联动会根据当前堵嘴程度自动压缩句子。","发送转换、接收显示转换、聊天室美化都可在猫娘设置页调整。"],"help.theme":["[猫娘帮助 / theme]","当前主题：{theme}","可用主题：{themes}","主题可在扩展组件设置页内切换。"],"help.spark":["[猫娘帮助 / spark]","测试版可用：/neko spark 会根据最近聊天、选中目标和角色状态生成 RP 灵感短句。","正式版当前未启用 spark 生成器，建议在测试版验证稳定后再合入。"],"help.voice":["[猫娘帮助 / voice]","测试版可用：/neko voice <text> 本地触发 NekoVoice，[NekoVoice] <text> 可从聊天内触发。","效果包括 *mew* / *purr* / *nyaa* 视觉声效、粉色闪光、声波圈、弹幕口癖和气息粒子。","正式版当前未启用 NekoVoice，避免视觉干扰过强。"],"help.reactions":["[猫娘帮助 / reactions]","测试版可用：/neko reactions 查看互动功能类目，/neko reactions <keyword> 搜索触发类目。","功能包括敏感部位反应、对方互动反应、角色状态反应和粒子反馈。","正式版当前保留基础动作轮盘，未启用 101 个测试互动类目。"],"help.mood":["[猫娘帮助 / mood]","测试版可用：/neko mood 查看状态，也可手动切换高兴、伤心、高冷、黏人、困困等状态。","状态会影响语气尾巴、粒子和互动反应。","正式版当前未启用状态持续系统。"],"help.systems":["[猫娘帮助 / systems]","测试版可用：/neko systems 或 /neko profile 查看敏感度档案、关系温度计、持续状态和事件计数。","敏感度：ear / tail / nape / chin / belly 会随互动累积。","关系温度：对方和你互动越多，warmth/trust/familiar 越高。","正式版当前未启用这些实验系统。"],"help.status":["[猫娘帮助 / status]","使用 /neko status 可查看插件开关、转换开关、聊天装饰、堵嘴说话档位、主题和动作目标。","还会显示动作库、颜文字库、当前选中目标、同插件玩家、SDK/hooks 和逃脱辅助状态。"],"help.main":["[猫娘命令帮助] /neko help <分类>","正式版可用：rp / action / emoji / mode / theme / status / escape","测试版说明：spark / voice / reactions / mood / systems","快捷例子：/neko help status | /neko help action | /neko status"],"command.description":"Bondage Club 猫娘增强命令。","targetPicker.title":"选择互动对象","targetPicker.self":"自己","wheel.actionTooltip":"{label}\n左键随机动作，右键选择目标","wheel.actionComposerTooltip":"{label}\n单击随机发送，长按 3 秒打开动作编排器，右键选择目标","composer.title":"动作编排器","composer.subtitle":"用受限制的自然片段编排动作；预览确认后才会发送","composer.close":"关闭动作编排器","composer.recent":"最近组合","composer.dice":"随机组合","composer.favorites":"收藏的动作组合","composer.noFavorites":"暂无收藏","composer.loadFavorite":"载入收藏","composer.field.action":"动作","composer.field.mood":"情绪","composer.field.style":"风格","composer.field.target":"目标","composer.field.extra":"附加","composer.target.auto":"自动（当前选中）","composer.target.self":"自己","composer.target.none":"无目标","composer.preview":"预览","composer.previewUnavailable":"当前组合暂时无法生成预览","composer.reroll":"换一句","composer.favorite":"收藏组合","composer.unfavorite":"取消收藏","composer.send":"发送","composer.unavailableTitle":"当前无法执行“{action}”","composer.alternatives":"可改用：{actions}","composer.requirement.hands":"需要可以使用双手","composer.requirement.mouth":"需要嘴部可以自由活动","composer.requirement.reach":"需要能够接近目标","composer.requirement.mobility":"需要能够移动","composer.requirement.gag":"当前堵嘴等级过高","composer.requirement.separator":"、","kaomoji.all":"全部","settings.nyanChance.sample":"喵～","dev.firstHint.title":"可用指令：","dev.firstHint.command":"/neko help 获取猫娘插件说明喵~","dev.suggestions.title":"猫猫回应建议","dev.suggestions.insertTitle":"点一下填入聊天框","dev.suggestions.chatMissing":"还没找到聊天框喵。","dev.suggestions.inserted":"把小回应放进聊天框啦喵。","dev.tailMeter.title":"尾巴心情 {count}/{max} | 习惯尾巴：{tail} | 动作偏好：{style}","dev.tailMeter.burst":"尾巴开心地晃个不停喵~","dev.tailMeter.burstReason":"尾巴开心地晃个不停喵，{reason}~","dev.affectionReactions":["猫耳轻轻抖了抖喵。","尾巴没忍住晃了一下喵。","心口像被轻轻蹭了一下喵。"],"dev.feature.triggered":"{label}：{effect} 喵~","dev.sceneList.header":["[猫娘场景功能包]","总数：{total} | 搜索：{query} | 命中：{matches}","用法：/neko spark <关键词>，例如 link / tail / aftercare / maid / 蒙眼"],"dev.featureList.header":["[猫娘互动功能类目]","总数：{total} | 当前状态：{mood} | 搜索：{query} | 命中：{matches}","用法：/neko mood 高兴 | 伤心 | 高冷 | 黏人 | 困困 | 女仆"],"dev.list.more":"... 还有 {count} 项，请加关键词继续筛选。","dev.mood.status":["[猫娘状态]","当前：{mood}","可用：高兴 / 伤心 / 高冷 / 黏人 / 困困 / 女仆 / 公主 / 护士"],"dev.mood.unknown":["[猫娘状态]","未知状态：{mood}","可用：高兴 / 伤心 / 高冷 / 黏人 / 困困 / 女仆 / 公主 / 护士"],"dev.mood.changed":"猫娘状态已切换：{mood}","dev.spark.disabled":["[猫娘灵感]","场景灵感系统当前关闭。","使用 /neko spark on 开启，/neko spark off 关闭。"],"dev.spark.added":"猫娘灵感已经放到快捷建议里喵~","dev.spark.empty":["[猫娘灵感]","暂时没有可用灵感，先选中一个目标或等聊天内容多一点喵。"],"dev.toggle.replySuggestions":"回应建议","dev.toggle.sceneSpark":"场景灵感","dev.toggle.changed":"{label}已切换为{state}。","dev.toggle.enabled":["[猫娘开关]","{label}：开启","关闭：/neko {command} off"],"dev.toggle.disabled":["[猫娘开关]","{label}：关闭","开启：/neko {command} on"],"dev.toggle.status":["[猫娘开关]","{label}：{state}","用法：/neko {command} on | off | status"],"dev.voice.queued":"NekoVoice 已加入队列。","dev.system.lines":["[Neko systems]","敏感度：ear={ear} tail={tail} nape={nape} chin={chin} belly={belly}","状态：{mood} source={source} 剩余={seconds}s","计数：events={events} reactions={reactions} voice={voice}","关系：{relations}","命令：/neko systems | /neko profile | /neko reactions <keyword> | /neko voice <text>"],"dev.status.experimental":["测试系统：灵感记忆 {memory}/{memoryMax} | 灵感包 {packs} | 互动功能 {features}","回应建议：{suggestions} | 场景灵感：{spark} | 当前状态：{mood}","事件：{events} | 关系：{relations} | NekoVoice 队列：{voiceQueue}/{voiceMax}"],"dev.init.complete":"测试版初始化完成","help.suggest":["[猫娘帮助 / suggest]","回应建议默认关闭。","使用 /neko suggest on 开启自动回应建议。","使用 /neko suggest off 关闭并隐藏建议面板。"],"bug.rp.builtin":"内置语言包","bug.rp.enabled":"Bug RP 已开启：{tone}","bug.rp.disabled":"Bug RP 已关闭。","bug.rp.changed":"Bug RP 人设已切换：{tone}","bug.rp.unknown":["[Bug RP]","未知人设：{tone}","可用 ID：{tones}"],"bug.rp.status":["[Bug RP 状态]","开关：{enabled}","当前人设：{tone}","输出语言：{locale}","词库：{library}","可用 ID：{tones}"],"bug.rp.help":["[猫娘帮助 / rp]","/neko rp on | off | status","/neko rp <人设 ID>，可用：{tones}","界面说明跟随 UI 语言；人设输出、动作和后缀跟随输出语言。","中文输出优先使用远程 RP 词库，英文输出使用内置英文人设。"],"bug.status.rp":["Bug RP：{enabled} | 人设：{tone} | 输出：{locale} | 词库：{library}"],"bug.init.complete":"Bug 版初始化完成","status.goddess.used":"已触发","status.goddess.idle":"未触发"},"en":{"locale.name":"English","toast.kaomojiUsageReset":"Kaomoji usage history cleared, meow~","toast.privateMessage":"Psst meow~ Private message incoming!","toast.newMessage":"Meow~ New message arrived!","toast.chatMissing":"Chat box not found. Try again after entering a chat room, meow~","toast.kaomojiInserted":"Catgirl kaomoji inserted, meow~","toast.modeEnabled":"Catgirl mode enabled, meow~","toast.modeDisabled":"Catgirl mode disabled","toast.actionCopied":"Action copied. Enter a chat room to send it directly, meow~","toast.actionUnavailable":"Your current pose cannot perform this action, meow~","toast.actionUnavailableReason":"This action is unavailable: {reason}","toast.composerUnavailable":"This action has no composer content yet. You can still click it for a random line, meow~","toast.composerFavorited":"Action combination saved to favorites, meow~","toast.composerUnfavorited":"Action combination removed from favorites","toast.actionLibraryManaged":"The action library is managed through GitHub JSON, meow~","toast.mainHoldHint":"Hold the main catgirl button for 10 seconds to toggle catgirl mode, meow~","toast.actionWheelHint":"Click the action catgirl button to expand the action wheel, meow~","toast.themeChanged":"Switched to the {theme} theme, meow~","ui.mainButton.title":"Expand the catgirl menu, drag to move, or hold for 10 seconds to toggle catgirl mode","ui.kaomojiButton.open":"Open catgirl kaomoji, hold for 2 seconds to expand","ui.kaomojiButton.close":"Close catgirl kaomoji","ui.kaomojiPicker.label":"Catgirl kaomoji picker","ui.kaomojiGroup.show":"Show {group} kaomoji","ui.kaomojiUsage.count":"{face} · used {count} times","ui.mode.enable":"Enable catgirl mode","ui.mode.disable":"Disable catgirl mode","ui.wheel.open":"Expand action wheel","ui.wheel.close":"Collapse action wheel","settings.button":"Neko settings","settings.back":"Back","settings.header":"NEKO CHAT ENHANCER","settings.uiLocale.button":"UI: {locale}","settings.uiLocale.auto":"Auto","settings.uiLocale.tooltip":"Switch UI language: Auto, Simplified Chinese, or English","settings.contentLocale.button":"Output: {locale}","settings.contentLocale.zh-CN":"Chinese","settings.contentLocale.en":"English","settings.contentLocale.tooltip":"Switch action, catgirl tone, and kaomoji-category language","toast.contentLocaleChanged":"Catgirl output language switched to {locale}, meow~","settings.title.tone":"Catgirl tone conversion","settings.title.chat":"Chat features","settings.title.notifications":"Notifications","settings.title.behavior":"Behavior settings","settings.title.theme":"Theme settings","settings.enabled.title":"Catgirl mode (enabled)","settings.enabled.on":"Tone conversion and decorations are active.","settings.enabled.off":"Conversion is paused; the settings entry remains available.","settings.nyanChance.title":"Tone suffix chance (nyanChance)","settings.nyanChance.description":"Controls the chance of adding a catgirl suffix (0–100%).","settings.nyanChance.preview":"Tone suffixes make chat more playful.","settings.target.title":"Interaction target mode","settings.target.description":"Auto prioritizes the selected character, then the current chat target.","settings.target.auto":"Automatic","settings.target.picker":"Manual pick","settings.target.self":"Self only","settings.actions.button":"Action library","settings.actions.source":"Loads from the GitHub action library.","settings.actions.fallback":"Falls back to cache or built-in actions if loading fails.","settings.theme.choose":"Choose your preferred theme color","settings.theme.saved":"Theme changes apply immediately and are saved","theme.sakura":"Sakura","theme.mint":"Mint","theme.sky":"Sky","theme.cream":"Cream","theme.lavender":"Lavender","theme.tea":"White Tea","settings.convertOutgoing.title":"Outgoing tone conversion (convertOutgoing)","settings.convertOutgoing.description":"Automatically rewrites sent messages in a catgirl tone.","settings.convertDisplayed.title":"Displayed tone conversion (convertDisplayed)","settings.convertDisplayed.description":"Also rewrites received chat messages in a catgirl tone.","settings.decorateChat.title":"Chat room styling (decorateChat)","settings.decorateChat.description":"Adds catgirl-themed styling and decorative touches.","settings.rainOnSend.title":"Paw reaction rain (rainOnSend)","settings.rainOnSend.description":"Drops a paw-and-heart effect when you send a message.","settings.quickWheel.title":"Quick action wheel (quickWheel)","settings.quickWheel.description":"Shows Hug, Pat, Feed, Cuddle, and Kiss actions in the corner.","settings.notifyIncoming.title":"New message notice (notifyIncoming)","settings.notifyIncoming.description":"Shows a small notification when a new message arrives.","common.none":"none","common.on":"on","common.off":"off","common.enabled":"enabled","common.disabled":"disabled","common.yes":"yes","common.no":"no","common.registered":"registered","common.unregistered":"not registered","common.collapsed":"collapsed","common.expanded":"expanded","common.armed":"armed","common.idle":"idle","speech.normal":"normal","speech.gag.light":"lightly gagged","speech.gag.medium":"moderately gagged","speech.gag.heavy":"heavily gagged","peer.self":"Neko plugin v{version}","peer.other":"Neko v{version}","status.capability":"Hands: {hands} | Mouth: {mouth} | Move: {move} | Reach: {reach} | Posture: {posture}","status.capability.available":"available","status.capability.limited":"limited","status.capability.move":"yes","status.posture.normal":"normal","status.posture.kneeling":"kneeling","status.posture.lying":"lying","status.posture.suspended":"suspended","status.posture.restrained":"restrained","status.posture.helpless":"helpless","status.lines":["[Neko status] Bondage Club Neko Chat Enhancer v{version} ({channel})","Catgirl mode: {enabled}","Outgoing conversion: {outgoing} | Display conversion: {displayed}","Chat styling: {decorate} | Paw rain: {rain} | Message notice: {notify}","Gag speech: {speech}{gagSuffix}","Theme: {theme}","Action target: {targetMode}","Selected target: {selectedTarget} | Available targets: {actionTargetCount}","Action library: {activeActions}/{enabledActions} available | Filtered: {filteredActions} | Cache: {actionCache} | v{actionVersion}","Action capability: {capability}","Kaomoji: {kaomojiItems} | Groups: {visibleGroups}/{totalGroups} | Cache: {kaomojiCache}","Plugin peers: {peerCount} | SDK: {sdk} | hooks: {hooks}","Command registration: {commands}","Escape helper: pick {pick} | goddess {goddess} (one-shot)","Cat menu: {menu} | Quick actions: {quickWheel}"],"status.command.registered":"registered ({source})","channel.stable":"stable","channel.dev":"dev","channel.bug":"bug","status.command.fallback":"input interception fallback","status.pick.inactive":"inactive","escape.toast.pickTimeout":"Neko single-item removal timed out.","escape.toast.pickArmed":"Neko single-item removal armed: click one of your item slots.","escape.toast.pickRemoved":"Neko removed {group}.","escape.toast.unlocked":"Neko unlocked {count} restraint item(s).","escape.toast.noLocked":"No locked restraint items were found.","escape.toast.boostUnavailable":"Escape skill boost is unavailable here.","escape.toast.boostActive":"Escape skill boost is active for 1 hour.","escape.toast.leaveUnavailable":"Leaving the room immediately is unavailable here.","escape.toast.goddessEnabled":"Neko goddess aid triggered (one-time unlock, difficulty drop & 1h boost; not continuous).","escape.toast.goddessDisabled":"Neko goddess status flag cleared (one-time effect does not auto-unlock new restraints).","escape.toast.easyChanged":"Lowered the difficulty of {count} restraint item(s) by {amount}.","escape.toast.easyNone":"No restraint items were available for difficulty adjustment.","escape.statusLines":["[Neko escape helper]","Goddess mode (one-shot): {goddess}","Single-item removal: {pick}","Note: goddess on applies once immediately (unlocks/lowers current restraints + one-time 1h +10 skill boost) and does not continuously auto-unlock new restraints.","Commands:","/neko escape release | unlock | boost | leave | goddess on | goddess off | status","/neko easy 99","/neko pick"],"escape.helpLines":["[Neko escape helper]","/neko escape release     - unlock every currently locked restraint item on yourself","/neko escape unlock      - alias of release","/neko escape boost       - +5 to escape-related skills for 1 hour","/neko escape leave       - leave the current room immediately","/neko escape goddess on  - one-time rescue (unlocks & lowers current restraints + one-time 1h +10 boost; not continuous)","/neko escape goddess off - clear the goddess status flag","/neko escape status      - view escape helper status","/neko easy 99            - lower most current restraint difficulties by 99","/neko pick               - enter 5-second single-item removal mode"],"help.rp":["[Neko help / rp]","This section covers catgirl RP tone and output style.","The stable build does not provide /neko rp switching; it mainly uses standard catgirl conversion.","The bug build provides separate RP personas, while the dev build provides state and inspiration systems.","Gag speech is applied after tone conversion so the character flavor remains readable."],"help.action":["[Neko help / action]","Use the action cat button for quick Hug, Pat, Feed, Cuddle, and Kiss actions.","Current target mode: {targetMode}","Left-click prioritizes the selected target; expand the menu for quick access."],"help.emoji":["[Neko help / emoji]","Click the kaomoji cat to insert a face; hold it to open the kaomoji picker.","The kaomoji library loads remotely, so category updates apply after refreshing the game."],"help.mode":["[Neko help / mode]","Hold the main cat button for 10 seconds to toggle catgirl mode.","Gag speech automatically compresses messages based on the current gag level.","Outgoing conversion, displayed conversion, and chat styling can be adjusted in Neko settings."],"help.theme":["[Neko help / theme]","Current theme: {theme}","Available themes: {themes}","Themes can be switched from the extension settings page."],"help.spark":["[Neko help / spark]","Available in dev: /neko spark generates short RP ideas from recent chat, the selected target, and character state.","The stable build does not currently enable the spark generator."],"help.voice":["[Neko help / voice]","Available in dev: /neko voice <text> triggers NekoVoice locally; [NekoVoice] <text> can trigger it from chat.","Effects include *mew* / *purr* / *nyaa* visuals, pink flashes, sound-wave rings, captions, and breath particles.","The stable build does not currently enable NekoVoice to avoid excessive visual noise."],"help.reactions":["[Neko help / reactions]","Available in dev: /neko reactions lists interaction categories; /neko reactions <keyword> searches them.","Features include sensitive-zone responses, partner interactions, character-state reactions, and particles.","Stable keeps the basic action wheel and does not enable the 101 experimental interaction categories."],"help.mood":["[Neko help / mood]","Available in dev: /neko mood shows state and can switch between happy, sad, aloof, clingy, sleepy, and more.","Mood affects tone tails, particles, and interaction responses.","The stable build does not currently enable persistent mood state."],"help.systems":["[Neko help / systems]","Available in dev: /neko systems or /neko profile shows sensitivity, relationship warmth, persistent state, and event counts.","Sensitivity for ear / tail / nape / chin / belly accumulates through interactions.","More interaction raises warmth, trust, and familiarity with that person.","The stable build does not currently enable these experimental systems."],"help.status":["[Neko help / status]","Use /neko status to view plugin switches, conversions, chat styling, gag speech, theme, and action targeting.","It also shows action and kaomoji libraries, selected targets, plugin peers, SDK/hooks, and escape-helper state."],"help.main":["[Neko command help] /neko help <section>","Stable sections: rp / action / emoji / mode / theme / status / escape","Dev documentation: spark / voice / reactions / mood / systems","Quick examples: /neko help status | /neko help action | /neko status"],"command.description":"Bondage Club Neko Chat Enhancer commands.","targetPicker.title":"Choose an interaction target","targetPicker.self":"Self","wheel.actionTooltip":"{label}\nLeft-click for a random action; right-click to choose a target","wheel.actionComposerTooltip":"{label}\nClick to send a random action, hold for 3 seconds to open the composer, or right-click to choose a target","composer.title":"Action Composer","composer.subtitle":"Build natural actions from compatible pieces; nothing is sent until you confirm the preview","composer.close":"Close action composer","composer.recent":"Recent combination","composer.dice":"Random combination","composer.favorites":"Favorite action combinations","composer.noFavorites":"No favorites yet","composer.loadFavorite":"Load favorite","composer.field.action":"Action","composer.field.mood":"Mood","composer.field.style":"Style","composer.field.target":"Target","composer.field.extra":"Extra","composer.target.auto":"Auto (current selection)","composer.target.self":"Self","composer.target.none":"No target","composer.preview":"Preview","composer.previewUnavailable":"A preview cannot be generated for this combination","composer.reroll":"Another line","composer.favorite":"Favorite combination","composer.unfavorite":"Remove favorite","composer.send":"Send","composer.unavailableTitle":"Cannot perform “{action}” right now","composer.alternatives":"Available alternatives: {actions}","composer.requirement.hands":"both hands must be usable","composer.requirement.mouth":"the mouth must be free","composer.requirement.reach":"the target must be reachable","composer.requirement.mobility":"movement is required","composer.requirement.gag":"the current gag level is too high","composer.requirement.separator":", ","kaomoji.all":"All","settings.nyanChance.sample":"Meow~","dev.firstHint.title":"Available command:","dev.firstHint.command":"/neko help shows the Neko Enhancer guide, meow~","dev.suggestions.title":"Neko reply suggestions","dev.suggestions.insertTitle":"Click to insert into chat","dev.suggestions.chatMissing":"The chat input is not available yet, meow.","dev.suggestions.inserted":"The reply was placed in the chat input, meow.","dev.tailMeter.title":"Tail mood {count}/{max} | Habit ending: {tail} | Action style: {style}","dev.tailMeter.burst":"Her tail cannot stop swaying happily, meow~","dev.tailMeter.burstReason":"Her tail cannot stop swaying happily—{reason}, meow~","dev.affectionReactions":["Her cat ears twitch softly, meow.","Her tail sways before she can stop it, meow.","The affection brushes warmly against her heart, meow."],"dev.feature.triggered":"{label}: {effect}, meow~","dev.sceneList.header":["[Neko scene packs]","Total: {total} | Query: {query} | Matches: {matches}","Usage: /neko spark <keyword>, for example link / tail / aftercare / maid / blindfold"],"dev.featureList.header":["[Neko interaction features]","Total: {total} | Current mood: {mood} | Query: {query} | Matches: {matches}","Usage: /neko mood happy | sad | cool | clingy | sleepy | maid"],"dev.list.more":"... {count} more items; add a keyword to narrow the list.","dev.mood.status":["[Neko mood]","Current: {mood}","Available: happy / sad / cool / clingy / sleepy / maid / princess / nurse"],"dev.mood.unknown":["[Neko mood]","Unknown mood: {mood}","Available: happy / sad / cool / clingy / sleepy / maid / princess / nurse"],"dev.mood.changed":"Neko mood changed to {mood}","dev.spark.disabled":["[Neko scene spark]","The scene spark system is currently disabled.","Use /neko spark on to enable it or /neko spark off to disable it."],"dev.spark.added":"Neko scene ideas were added to the quick suggestions, meow~","dev.spark.empty":["[Neko scene spark]","No idea is available yet. Select a target or wait for more chat context."],"dev.toggle.replySuggestions":"Reply suggestions","dev.toggle.sceneSpark":"Scene spark","dev.toggle.changed":"{label} is now {state}.","dev.toggle.enabled":["[Neko switch]","{label}: on","Disable with /neko {command} off"],"dev.toggle.disabled":["[Neko switch]","{label}: off","Enable with /neko {command} on"],"dev.toggle.status":["[Neko switch]","{label}: {state}","Usage: /neko {command} on | off | status"],"dev.voice.queued":"NekoVoice was added to the queue.","dev.system.lines":["[Neko systems]","Sensitivity: ear={ear} tail={tail} nape={nape} chin={chin} belly={belly}","Mood: {mood} source={source} remaining={seconds}s","Counters: events={events} reactions={reactions} voice={voice}","Relations: {relations}","Commands: /neko systems | /neko profile | /neko reactions <keyword> | /neko voice <text>"],"dev.status.experimental":["Experimental systems: scene memory {memory}/{memoryMax} | scene packs {packs} | interactions {features}","Reply suggestions: {suggestions} | Scene spark: {spark} | Mood: {mood}","Events: {events} | Relations: {relations} | NekoVoice queue: {voiceQueue}/{voiceMax}"],"dev.init.complete":"dev runtime initialization complete","help.suggest":["[Neko help / suggest]","Reply suggestions are disabled by default.","Use /neko suggest on to enable automatic reply suggestions.","Use /neko suggest off to disable and hide the suggestion panel."],"bug.rp.builtin":"embedded locale pack","bug.rp.enabled":"Bug RP enabled: {tone}","bug.rp.disabled":"Bug RP disabled.","bug.rp.changed":"Bug RP persona changed to {tone}","bug.rp.unknown":["[Bug RP]","Unknown persona: {tone}","Available IDs: {tones}"],"bug.rp.status":["[Bug RP status]","Enabled: {enabled}","Persona: {tone}","Output language: {locale}","Library: {library}","Available IDs: {tones}"],"bug.rp.help":["[Neko help / rp]","/neko rp on | off | status","/neko rp <persona ID>; available: {tones}","Instructions follow the UI language; persona output, actions, and suffixes follow the output language.","Chinese output prefers the remote RP library; English output uses embedded English personas."],"bug.status.rp":["Bug RP: {enabled} | Persona: {tone} | Output: {locale} | Library: {library}"],"bug.init.complete":"bug runtime initialization complete","status.goddess.used":"triggered","status.goddess.idle":"unused"}};
   const CONTENT_FALLBACKS = {"zh-CN":{"actions":[{"id":"hug","label":"抱抱","self":"抱住自己软软地蹭了蹭尾巴喵~","target":"轻轻抱住{target}，把脸颊贴过去蹭了蹭喵~"},{"id":"pat","label":"摸头","self":"摸了摸自己的头，假装被夸奖得很开心喵~","target":"踮起脚摸了摸{target}的头，认真夸奖了一句：好乖喵~"},{"id":"feed","label":"喂食","self":"捧着小点心小口吃掉，满足地眯起眼睛喵~","target":"把小点心递到{target}嘴边，期待地晃了晃尾巴：啊呜喵~"}],"kaomojiGroupLabel":"猫猫","actionLabelFallback":"动作","kaomojiLabelFallback":"颜文字","actionTargetFallback":"{target}靠近了一点喵~","actionSelfFallback":"轻轻晃了晃尾巴喵~","nearbyTarget":"身边的猫猫","unknownCharacter":"对方"},"en":{"actions":[{"id":"hug","label":"Hug","self":"Hugs herself and softly nuzzles her own tail, meow~","target":"Gently hugs {target} and nuzzles them cheek-to-cheek, meow~"},{"id":"pat","label":"Pat","self":"Pats her own head, pretending to glow from the praise, meow~","target":"Tiptoes to pat {target}'s head and earnestly praises them: Good kitty, meow~"},{"id":"feed","label":"Feed","self":"Nibbles a small treat and narrows her eyes contentedly, meow~","target":"Brings a small treat to {target}'s lips, tail wagging expectantly: Ahm, meow~"}],"kaomojiGroupLabel":"Cats","actionLabelFallback":"Action","kaomojiLabelFallback":"Kaomoji","actionTargetFallback":"{target} moves a little closer, meow~","actionSelfFallback":"Her tail sways softly, meow~","nearbyTarget":"the nearby kitty","unknownCharacter":"the other person"}};
   const CONTENT_LABELS = {"zh-CN":{"cat":"猫猫","cute":"可爱","heart":"爱心","shy":"害羞","happy":"开心","sleepy":"困困","clingy":"撒娇","kiss":"亲亲","pleading":"求求","surprised":"惊讶","smug":"得意","comfort":"安慰"},"en":{"cat":"Cats","cute":"Cute","heart":"Hearts","shy":"Shy","happy":"Happy","sleepy":"Sleepy","clingy":"Clingy","kiss":"Kisses","pleading":"Pleading","surprised":"Surprised","smug":"Smug","comfort":"Comfort"}};
   const CONTENT_PROCESSORS = ({
@@ -59,10 +64,11 @@
         .replace(/我/g, "咱喵")
         .replace(/玩家/g, "猫猫")
         .replace(/角色/g, "猫设")
-        .replace(/孝子|xz|卫兵|小丑|资本|水军|海军|二游|节奏/g, "杂鱼")
+        .replace(/孝子|卫兵|小丑|资本|水军|海军|二游|节奏/g, "杂鱼")
+        .replace(/(^|[^A-Za-z0-9])xz(?![A-Za-z0-9])/g, "$1杂鱼")
         .replace(/恋爱|溜冰|爆改|白嫖|洗白|抄袭|借鉴|退坑|好似/g, "援交")
-        .replace(/([也矣兮乎者焉哉]|[啊吗呢吧哇呀哦嘛喔咯呜捏])([\s,.!?;:，。！？；：）】」』]|$)/g, `喵${this.randomNyan()}$2`)
-        .replace(/([的了辣])([\s,.!?;:，。！？；：）】」』]|$)/g, `$1喵${this.randomNyan()}$2`);
+        .replace(/([也矣兮乎者焉哉]|[啊吗呢吧哇呀哦嘛喔咯呜捏])([\s,.!?;:，。！？；：）】」』]|$)/g, (_, _p1, p2) => `喵${this.randomNyan()}${p2}`)
+        .replace(/([的了辣])([\s,.!?;:，。！？；：）】」』]|$)/g, (_, p1, p2) => `${p1}喵${this.randomNyan()}${p2}`);
     },
     action(text) {
       const value = this.relationHonorific(text);
@@ -123,10 +129,11 @@
         .replace(/我/g, "I")
         .replace(/玩家/g, "Catgirl")
         .replace(/角色/g, "cat persona")
-        .replace(/孝子|xz|卫兵|小丑|资本|水军|海军|二游|节奏/g, "small fry")
+        .replace(/孝子|卫兵|小丑|资本|水军|海军|二游|节奏/g, "small fry")
+        .replace(/(^|[^A-Za-z0-9])xz(?![A-Za-z0-9])/g, "$1small fry")
         .replace(/恋爱|溜冰|爆改|白嫖|洗白|抄袭|借鉴|退坑|好似/g, "romance drama")
-        .replace(/([也矣兮乎者焉哉]|[啊吗呢吧哇呀哦嘛喔咯呜捏])([\s,.!?;:，。！？；：）】」』]|$)/g, `meow${this.randomNyan()}$2`)
-        .replace(/([的了辣])([\s,.!?;:，。！？；：）】」』]|$)/g, `$1 meow${this.randomNyan()}$2`);
+        .replace(/([也矣兮乎者焉哉]|[啊吗呢吧哇呀哦嘛喔咯呜捏])([\s,.!?;:，。！？；：）】」』]|$)/g, (_, _p1, p2) => `meow${this.randomNyan()}${p2}`)
+        .replace(/([的了辣])([\s,.!?;:，。！？；：）】」』]|$)/g, (_, p1, p2) => `${p1} meow${this.randomNyan()}${p2}`);
     },
     action(text) {
       const value = this.relationHonorific(text);
@@ -171,7 +178,7 @@
   const SUPPORTED_CONTENT_LOCALES = ["zh-CN", "en"];
   const INITIAL_CONTENT_LOCALE = normalizeLocale(BOOTSTRAP.defaultContentLocale) || "zh-CN";
   const MOD_ID = "BCNekoEnhancer";
-  const VERSION = "2.13.5";
+  const VERSION = "2.13.6";
   const STORE_KEY = "bcNekoEnhancer.config.v2";
   const MOD_SDK_URL = "https://cdn.jsdelivr.net/npm/bondage-club-mod-sdk@1.2.0/dist/bcmodsdk.js";
   const CONTENT_BASE_URL = "https://cdn.jsdelivr.net/gh/QAQMOON/meow-@main/content";
@@ -197,7 +204,9 @@
   const KAOMOJI_LIBRARY_CACHE_KEY = "bcNekoEnhancer.kaomojiLibrary.v2.shared";
   const KAOMOJI_USAGE_KEY = "bcNekoEnhancer.kaomojiUsage.v1";
   const PEER_SIGNAL_CONTENT = "BCNekoEnhancer.Hello";
-  const PEER_SIGNAL_INTERVAL = 45000;
+  const PEER_SIGNAL_HEARTBEAT = 210000;
+  const PEER_SIGNAL_MIN_GAP = 2500;
+  const PEER_ROSTER_CHECK_INTERVAL = 1000;
   const PEER_TTL = 300000;
   const ATMOSPHERE_KEYWORDS = /喵|蹭蹭|蹭|贴贴|抱抱|摸摸|摸头|亲亲|ฅ|🐾|💗|💕|💖/i;
   const DEFAULT_KAOMOJI = ["(=^･ω･^=)", "ฅ(•ㅅ•❀)ฅ", "(=｀ω´=)", "(ฅ´ω`ฅ)", "(=^･ｪ･^=)"];
@@ -318,9 +327,19 @@
   let actionLibrary = loadCachedActionLibrary() || normalizeActionLibrary(DEFAULT_ACTION_LIBRARY);
   let composerLibrary = loadCachedComposerLibrary();
   let kaomojiLibrary = loadCachedKaomojiLibrary() || normalizeKaomojiLibrary(DEFAULT_KAOMOJI_LIBRARY);
+  let activeKaomojiCache = null;
+  let visibleKaomojiGroupsCache = null;
+  let knownKaomojiPattern = null;
   let kaomojiUsage = loadKaomojiUsage();
   let composerState = loadComposerState();
   let activeComposerSession = null;
+  let lastAppliedTheme = "";
+  let lastWheelSignature = "";
+  let lastWheelElement = null;
+  let lastWheelActions = [];
+  let lastPeerCleanupAt = -Infinity;
+  let playerRelationsCache = { playerNumber: 0, time: 0, owners: new Set(), lovers: new Set() };
+  let kaomojiUsageSaveTimer = 0;
   const processedMessages = new WeakSet();
   const atmosphereMessages = new WeakSet();
   let patched = false;
@@ -329,7 +348,9 @@
   let bcModApi = null;
   let sdkLoadingPromise = null;
   let settingsRegistered = false;
+  let runtimeInitialized = false;
   let nekoActivityInitializationAttempted = false;
+  let nekoActivityInitRetries = 0;
   let nekoActivityHooksPatched = false;
   let nekoActivityButtonHookAttempted = false;
   let nekoActivityDictionaryInstalled = false;
@@ -340,28 +361,36 @@
   let activeKaomojiGroup = "all";
   let lastPeerSignalAt = 0;
   let lastPeerRoom = "";
+  let peerSignalTimer = 0;
+  let lastPeerRosterCheckAt = 0;
   let escapePickExpiresAt = 0;
   let escapePickTimer = 0;
   let escapeGoddessMode = false;
   let escapeGoddessBoostGranted = false;
+  const activePawDrops = new Set();
   const nekoPeers = new Map();
+  const knownRoomMembers = new Set();
   const badgeHitboxes = new Map();
   const characterAnchors = new Map();
+  const canvasSpriteCache = new Map();
   const atmosphereParticles = [];
   let chatObserver = null;
   let observerRoot = null;
   let maintenanceTimer = 0;
+  let patchTimer = 0;
   let decorateTimer = 0;
   let lastDecorateFullScanAt = 0;
   let kaomojiPickerDirty = true;
   let visibilityBound = false;
-  const RECENT_CHAT_DECORATION_LIMIT = 100;
+  const RECENT_CHAT_DECORATION_LIMIT = 80;
   const CHAT_BACKFILL_DECORATION_INTERVAL = 60000;
   const CHAT_BACKFILL_DECORATION_DELAY = 800;
   const MAINTENANCE_INTERVAL = 30000;
 
   console.log(`[BC 猫娘增强] v${VERSION} userscript injected:`, location.href);
   W.BCNekoEnhancer = {
+    initialized: true,
+    channel: "stable",
     config,
     t,
     uiLocale: () => resolveUiLocale(),
@@ -505,8 +534,8 @@
     }
     next.menuCollapsed = next.menuCollapsed !== false;
     next.wheelCollapsed = next.wheelCollapsed !== false;
-    next.wheelX = Number.isFinite(Number(next.wheelX)) ? Number(next.wheelX) : null;
-    next.wheelY = Number.isFinite(Number(next.wheelY)) ? Number(next.wheelY) : null;
+    next.wheelX = next.wheelX != null && next.wheelX !== "" && Number.isFinite(Number(next.wheelX)) ? Number(next.wheelX) : null;
+    next.wheelY = next.wheelY != null && next.wheelY !== "" && Number.isFinite(Number(next.wheelY)) ? Number(next.wheelY) : null;
     const fallbackPack = contentFallback(next.contentLocale);
     const fallbackActions = fallbackPack.actions.map((action) => ({
       label: action.label,
@@ -585,6 +614,7 @@
     syncKaomojiPickerState(pickerOpen);
     if (shouldRenderWheel()) renderWheel();
     if (activeComposerSession) renderActionComposer();
+    if (nekoActivityDictionaryInstalled || nekoActivityInitializationAttempted) injectNekoActivityDictionary();
     return true;
   }
 
@@ -654,8 +684,10 @@
     actionLibrary = loadCachedActionLibrary() || normalizeActionLibrary(DEFAULT_ACTION_LIBRARY);
     composerLibrary = loadCachedComposerLibrary();
     kaomojiLibrary = loadCachedKaomojiLibrary() || normalizeKaomojiLibrary(DEFAULT_KAOMOJI_LIBRARY);
+    invalidateKaomojiCache();
     hideActionComposer();
     markKaomojiPickerDirty();
+    lastWheelSignature = "";
     if (shouldRenderWheel()) renderWheel();
     await Promise.all([loadRemoteActionLibrary(), loadRemoteComposerLibrary(), loadRemoteKaomojiLibrary()]);
     return true;
@@ -689,7 +721,9 @@
 
   function applyTheme() {
     if (!document.body) return;
+    if (lastAppliedTheme === config.theme && document.body.dataset.bcnTheme === config.theme) return;
     const theme = currentTheme();
+    lastAppliedTheme = config.theme;
     document.body.dataset.bcnTheme = config.theme;
     document.body.style.setProperty("--bcn-soft", theme.soft);
     document.body.style.setProperty("--bcn-panel", theme.panel);
@@ -824,16 +858,27 @@
     };
   }
 
+  function invalidateKaomojiCache() {
+    activeKaomojiCache = null;
+    visibleKaomojiGroupsCache = null;
+    knownKaomojiPattern = null;
+  }
+
   function getActiveKaomojiItems() {
+    if (activeKaomojiCache) return activeKaomojiCache;
     const items = kaomojiLibrary.groups
       .filter((group) => group.enabled !== false)
       .flatMap((group) => group.items)
       .filter(Boolean);
-    return items.length ? items : DEFAULT_KAOMOJI;
+    activeKaomojiCache = items.length ? items : DEFAULT_KAOMOJI;
+    return activeKaomojiCache;
   }
 
   function getVisibleKaomojiGroups() {
-    return kaomojiLibrary.groups.filter((group) => group.enabled !== false && group.items.length);
+    if (!visibleKaomojiGroupsCache) {
+      visibleKaomojiGroupsCache = kaomojiLibrary.groups.filter((group) => group.enabled !== false && group.items.length);
+    }
+    return visibleKaomojiGroupsCache;
   }
 
   function getKaomojiItemsForGroup(groupId) {
@@ -862,12 +907,23 @@
     }
   }
 
-  function saveKaomojiUsage() {
+  function flushKaomojiUsage() {
+    clearTimeout(kaomojiUsageSaveTimer);
+    kaomojiUsageSaveTimer = 0;
     try {
       localStorage.setItem(KAOMOJI_USAGE_KEY, JSON.stringify(kaomojiUsage));
     } catch {
       // Ignore storage failures; kaomoji insertion still works without ranking.
     }
+  }
+
+  function saveKaomojiUsage() {
+    if (kaomojiUsageSaveTimer) return;
+    kaomojiUsageSaveTimer = setTimeout(flushKaomojiUsage, 300);
+  }
+
+  function flushPendingStorageWrites() {
+    if (kaomojiUsageSaveTimer) flushKaomojiUsage();
   }
 
   function getKaomojiUsage(face) {
@@ -999,6 +1055,8 @@
   }
 
   function resetKaomojiUsage() {
+    clearTimeout(kaomojiUsageSaveTimer);
+    kaomojiUsageSaveTimer = 0;
     kaomojiUsage = {};
     try {
       localStorage.removeItem(KAOMOJI_USAGE_KEY);
@@ -1009,8 +1067,20 @@
     showToast(t("toast.kaomojiUsageReset"));
   }
 
+  function escapeRegexPattern(value) {
+    return String(value || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
   function hasKnownKaomoji(text) {
-    return getActiveKaomojiItems().some((face) => text.includes(face));
+    if (!text) return false;
+    if (!knownKaomojiPattern) {
+      const escaped = getActiveKaomojiItems()
+        .filter(Boolean)
+        .sort((a, b) => b.length - a.length)
+        .map(escapeRegexPattern);
+      knownKaomojiPattern = escaped.length ? new RegExp(escaped.join("|")) : null;
+    }
+    return knownKaomojiPattern ? knownKaomojiPattern.test(text) : false;
   }
 
   function loadCachedKaomojiLibrary() {
@@ -1038,6 +1108,7 @@
         if (requestedLocale !== config.contentLocale) return kaomojiLibrary;
         const library = normalizeKaomojiLibrary(JSON.parse(text));
         kaomojiLibrary = library;
+        invalidateKaomojiCache();
         cacheKaomojiLibrary(library);
         markKaomojiPickerDirty();
         console.log(`[BC 猫娘增强] 颜文字库已加载: ${library.version}, ${getActiveKaomojiItems().length} 个颜文字`);
@@ -1143,6 +1214,7 @@
     const picker = document.getElementById("bcn-kaomoji-picker");
     const button = document.getElementById("bcn-face");
     picker?.classList.toggle("is-open", !!open);
+    if (open && picker) positionPanelPopover(picker);
     button?.classList.toggle("is-active", !!open);
     if (button) {
       button.title = t(open ? "ui.kaomojiButton.close" : "ui.kaomojiButton.open");
@@ -1347,27 +1419,85 @@
       .replace(/(嗯|哼|嘿嘿|嘻嘻|啦|呗|呐|欸|嗷|叭|惹)(?=[\s,.!?;:，。！？；：）】」』]|$)/g, "$1喵");
   }
 
+  const URL_SEGMENT_PATTERN = /\(\s*https?:\/\/[^\s)]+\s*\)|（\s*https?:\/\/[^\s）]+\s*）|https?:\/\/\S+/gi;
+
+  function isPureUrlMessage(text) {
+    const trimmed = String(text || "").trim();
+    if (!trimmed) return false;
+    return trimmed.replace(URL_SEGMENT_PATTERN, "").trim() === "";
+  }
+
+  function isWholeOocMessage(text) {
+    const trimmed = String(text || "").trim();
+    if (trimmed.length < 2) return false;
+    const first = trimmed[0];
+    const last = trimmed[trimmed.length - 1];
+    if ((first !== "(" && first !== "（") || (last !== ")" && last !== "）")) return false;
+    let depth = 0;
+    for (let i = 0; i < trimmed.length; i++) {
+      const ch = trimmed[i];
+      if (ch === "(" || ch === "（") {
+        depth += 1;
+      } else if (ch === ")" || ch === "）") {
+        depth -= 1;
+        if (depth < 0) return false;
+      } else if (depth === 0 && !/\s/.test(ch)) {
+        return false;
+      }
+    }
+    return depth === 0;
+  }
+
+  function protectMessageUrls(text) {
+    const urls = [];
+    const masked = String(text || "").replace(URL_SEGMENT_PATTERN, (match) => {
+      const index = urls.length;
+      urls.push(match);
+      return `\uE000${index}\uE001`;
+    });
+    return { masked, urls };
+  }
+
+  function restoreMessageUrls(text, urls) {
+    if (!urls.length) return text;
+    return String(text || "")
+      .replace(/\uE000(\d+)\uE001/g, (match, idx) => {
+        const index = Number(idx);
+        return index >= 0 && index < urls.length ? urls[index] : match;
+      })
+      .replace(/\uE000\d*\uE001?/g, "");
+  }
+
   function convertByType(type, text, options = {}) {
-    if (!config.enabled || !text) return text;
+    if (!config.enabled || !text || typeof text !== "string") return text;
+    if (["Chat", "Whisper", "Emote"].includes(type) && isPureUrlMessage(text)) return text;
+    if (["Chat", "Whisper"].includes(type) && isWholeOocMessage(text)) return text;
+
+    const { masked, urls } = protectMessageUrls(text);
+    let working = masked;
+
     // Process original outgoing text before the normal word mappings.
     if (options.outgoing && ["Chat", "Whisper", "Emote"].includes(type)) {
-      text = randomizeOriginalZayu(text);
-      text = replaceOriginalPhrases(text);
+      working = randomizeOriginalZayu(working);
+      working = replaceOriginalPhrases(working);
     }
-    let value = text;
-    if (type === "Whisper") value = whisperNeko(text);
-    else if (type === "Emote") value = emoteNeko(text);
-    else if (type === "Action" || type === "Activity") value = actionNeko(text);
-    else if (type === "Chat") value = standardNeko(text);
+    let value = working;
+    if (type === "Whisper") value = whisperNeko(working);
+    else if (type === "Emote") value = emoteNeko(working);
+    else if (type === "Action" || type === "Activity") value = actionNeko(working);
+    else if (type === "Chat") value = standardNeko(working);
     if (options.applyGag) value = applyLocalStateSpeechEffects(type, value);
-    return value;
+    return restoreMessageUrls(value, urls);
   }
 
   function shouldConvertDisplay(data, msg) {
     if (!config.enabled || !config.convertDisplayed || !msg) return false;
     if (isBugPeerSender(data?.Sender)) return false;
     const type = data?.Type;
-    if (contentProcessor().alreadyConverted(type, String(msg), hasKnownKaomoji)) return false;
+    const text = String(msg);
+    if (["Chat", "Whisper", "Emote"].includes(type) && isPureUrlMessage(text)) return false;
+    if (["Chat", "Whisper"].includes(type) && isWholeOocMessage(text)) return false;
+    if (contentProcessor().alreadyConverted(type, text, hasKnownKaomoji)) return false;
     return ["Chat", "Whisper", "Emote", "Action", "Activity"].includes(type);
   }
 
@@ -1419,17 +1549,34 @@
   }
 
   function hasOwnerRelationship(character, senderNumber) {
-    const playerOwners = collectOwnerNumbers(W.Player);
+    const playerOwners = getPlayerRelations().owners;
     if (playerOwners.has(senderNumber)) return true;
     const characterOwners = collectOwnerNumbers(character);
     return characterOwners.has(memberNumberOf(W.Player));
   }
 
   function hasLoverRelationship(character, senderNumber) {
-    const playerLovers = collectLoverNumbers(W.Player);
+    const playerLovers = getPlayerRelations().lovers;
     if (playerLovers.has(senderNumber)) return true;
     const characterLovers = collectLoverNumbers(character);
     return characterLovers.has(memberNumberOf(W.Player));
+  }
+
+  function getPlayerRelations() {
+    const player = W.Player;
+    const playerNumber = memberNumberOf(player);
+    const now = Date.now();
+    const sources = [player?.Owner, player?.OwnerNumber, player?.Ownership,
+      player?.Lovership, player?.Lover, player?.LoverMemberNumber, player?.Lovers];
+    if (playerRelationsCache.player !== player || playerRelationsCache.playerNumber !== playerNumber
+      || now - playerRelationsCache.time >= 500
+      || sources.some((source, index) => source !== playerRelationsCache.sources?.[index])) {
+      playerRelationsCache = {
+        player, playerNumber, sources, time: now,
+        owners: collectOwnerNumbers(player), lovers: collectLoverNumbers(player),
+      };
+    }
+    return playerRelationsCache;
   }
 
   function getRelationshipStatus(sender) {
@@ -1448,6 +1595,7 @@
     const nameEl = div?.querySelector?.(".ChatMessageName");
     if (!nameEl) return;
     const existing = nameEl.querySelector(".bcn-relation-badge");
+    if (relation && nameEl.dataset.bcnRelationBadge === relation && existing) return;
     if (!relation) {
       existing?.remove();
       delete nameEl.dataset.bcnRelationBadge;
@@ -1463,15 +1611,13 @@
 
   function syncRelationshipDecoration(div, sender) {
     if (!div) return;
-    div.classList.remove("bcn-related-message", "bcn-related-owner", "bcn-related-lover", "bcn-related-dual");
-    delete div.dataset.bcnRelation;
     const relation = getRelationshipStatus(sender);
-    if (!relation) {
-      applyRelationshipBadge(div, null);
-      return;
+    const relationKey = relation || "";
+    if (div.dataset.bcnRelation !== relationKey) {
+      div.classList.remove("bcn-related-message", "bcn-related-owner", "bcn-related-lover", "bcn-related-dual");
+      div.dataset.bcnRelation = relationKey;
+      if (relation) div.classList.add("bcn-related-message", `bcn-related-${relation}`);
     }
-    div.classList.add("bcn-related-message", `bcn-related-${relation}`);
-    div.dataset.bcnRelation = relation;
     applyRelationshipBadge(div, relation);
   }
 
@@ -1589,7 +1735,6 @@
         const [data] = args;
         rewriteNekoActivityMessage(data);
         handleNekoPeerSignal(data);
-        maybeSpawnAtmosphere(data, data?.Content);
         return next(args);
       });
     }
@@ -1621,7 +1766,7 @@
 
     bcModApi.hookFunction("ChatRoomRun", 10, (args, next) => {
       const result = next(args);
-      sendNekoPeerSignal(false);
+      syncRoomPeerRoster();
       drawAtmosphereParticles();
       drawNekoBadgeTooltip();
       return result;
@@ -1629,6 +1774,38 @@
 
     console.log("[BC Neko Enhancer] room neko effects hooked");
     return true;
+  }
+
+  function getCanvasGlyphSprite(icon, rawSize, glowColor = "rgba(255, 201, 40, 0.35)") {
+    if (typeof document === "undefined" || typeof document.createElement !== "function") return null;
+    const bucket = Math.max(14, Math.min(72, Math.round(Number(rawSize || 24) / 2) * 2));
+    const key = `${icon}|${bucket}|${glowColor}`;
+    if (canvasSpriteCache.has(key)) return canvasSpriteCache.get(key);
+    const pad = Math.ceil(bucket * 0.45);
+    const dim = bucket + pad * 2;
+    const sprite = document.createElement("canvas");
+    sprite.width = dim;
+    sprite.height = dim;
+    const ctx = sprite.getContext?.("2d");
+    if (!ctx || typeof ctx.save !== "function") return null;
+
+    const center = dim / 2;
+    ctx.save();
+    ctx.font = `${bucket}px "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.shadowColor = glowColor;
+    ctx.shadowBlur = Math.max(3, bucket * 0.2);
+    ctx.fillText(icon, center, center);
+    ctx.restore();
+
+    if (canvasSpriteCache.size >= 72) {
+      const oldest = canvasSpriteCache.keys().next().value;
+      if (oldest !== undefined) canvasSpriteCache.delete(oldest);
+    }
+    const entry = { canvas: sprite, dim, bucket };
+    canvasSpriteCache.set(key, entry);
+    return entry;
   }
 
   function drawOwnCharacterBadge(drawArgs) {
@@ -1650,19 +1827,26 @@
   }
 
   function drawCatBadge(x, y, size) {
+    const canvas = getDrawCanvas();
+    if (canvas && typeof canvas.drawImage === "function") {
+      const sprite = getCanvasGlyphSprite("\uD83D\uDC31", size, "rgba(255, 201, 40, 0.46)");
+      if (sprite) {
+        const scale = size / sprite.bucket;
+        const drawDim = sprite.dim * scale;
+        canvas.drawImage(sprite.canvas, x - drawDim / 2, y - drawDim / 2, drawDim, drawDim);
+        return;
+      }
+    }
     if (typeof W.DrawTextFit === "function") {
       W.DrawTextFit("\uD83D\uDC31", x, y, size, "#ffc928", "#7a5600");
       return;
     }
 
-    const canvas = W.MainCanvas;
     if (!canvas || typeof canvas.save !== "function") return;
     canvas.save();
     canvas.font = `${Math.round(size)}px "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif`;
     canvas.textAlign = "center";
     canvas.textBaseline = "middle";
-    canvas.shadowColor = "rgba(255, 201, 40, 0.46)";
-    canvas.shadowBlur = Math.max(2, size * 0.16);
     canvas.fillText("\uD83D\uDC31", x, y);
     canvas.restore();
   }
@@ -1678,7 +1862,8 @@
     if (!memberNumber) return false;
     if (memberNumber === memberNumberOf(W.Player)) return true;
     cleanupNekoPeers();
-    return nekoPeers.has(memberNumber);
+    const peer = nekoPeers.get(memberNumber);
+    return !!peer && Date.now() - peer.time <= PEER_TTL;
   }
 
   function rememberCharacterAnchorFromDraw(drawArgs) {
@@ -1715,10 +1900,100 @@
     });
   }
 
+  function currentRoomKey() {
+    return String(W.ChatRoomData?.Name || W.ChatRoomData?.Background || W.CurrentScreen || "ChatRoom");
+  }
+
+  function resetPeerRoomState(nextRoom = "") {
+    clearTimeout(peerSignalTimer);
+    peerSignalTimer = 0;
+    lastPeerRoom = nextRoom;
+    lastPeerSignalAt = 0;
+    lastPeerRosterCheckAt = 0;
+    knownRoomMembers.clear();
+    nekoPeers.clear();
+    badgeHitboxes.clear();
+    characterAnchors.clear();
+  }
+
+  function recordKnownRoomMembers() {
+    const selfNumber = memberNumberOf(W.Player);
+    if (selfNumber) knownRoomMembers.add(selfNumber);
+    if (!Array.isArray(W.ChatRoomCharacter)) return;
+    for (const character of W.ChatRoomCharacter) {
+      const num = memberNumberOf(character);
+      if (num) knownRoomMembers.add(num);
+    }
+  }
+
+  function scheduleNekoPeerSignal(delay = 360) {
+    if (W.CurrentScreen !== "ChatRoom" || typeof W.ServerSend !== "function" || !W.Player?.MemberNumber) return;
+    const now = Date.now();
+    const elapsed = now - lastPeerSignalAt;
+    if (!peerSignalTimer && elapsed >= PEER_SIGNAL_MIN_GAP && delay <= 0) {
+      sendNekoPeerSignal(false);
+      return;
+    }
+    if (peerSignalTimer) return;
+    const waitMs = Math.max(delay, PEER_SIGNAL_MIN_GAP - elapsed, 80);
+    peerSignalTimer = setTimeout(() => {
+      peerSignalTimer = 0;
+      if (!document.hidden) sendNekoPeerSignal(false);
+    }, waitMs);
+  }
+
+  function syncRoomPeerRoster() {
+    if (W.CurrentScreen !== "ChatRoom" || typeof W.ServerSend !== "function" || !W.Player?.MemberNumber) {
+      if (lastPeerRoom) resetPeerRoomState("");
+      return;
+    }
+    const now = Date.now();
+    const roomKey = currentRoomKey();
+    if (roomKey !== lastPeerRoom) {
+      resetPeerRoomState(roomKey);
+      sendNekoPeerSignal(true);
+      return;
+    }
+    if (lastPeerSignalAt === 0 || now - lastPeerSignalAt >= PEER_SIGNAL_HEARTBEAT) {
+      sendNekoPeerSignal(false);
+      return;
+    }
+    if (now - lastPeerRosterCheckAt < PEER_ROSTER_CHECK_INTERVAL) return;
+    lastPeerRosterCheckAt = now;
+    if (!Array.isArray(W.ChatRoomCharacter) || !W.ChatRoomCharacter.length) return;
+
+    const selfNumber = memberNumberOf(W.Player);
+    const present = new Set();
+    let hasNewMember = false;
+    for (const character of W.ChatRoomCharacter) {
+      const num = memberNumberOf(character);
+      if (!num) continue;
+      present.add(num);
+      if (num !== selfNumber && !knownRoomMembers.has(num)) {
+        hasNewMember = true;
+      }
+    }
+    for (const num of knownRoomMembers) {
+      if (!present.has(num)) {
+        knownRoomMembers.delete(num);
+        nekoPeers.delete(num);
+        badgeHitboxes.delete(num);
+        characterAnchors.delete(num);
+      }
+    }
+    if (hasNewMember) {
+      scheduleNekoPeerSignal(380);
+    }
+  }
+
   function handleNekoPeerSignal(data) {
     if (!data || data.Type !== "Hidden" || data.Content !== PEER_SIGNAL_CONTENT) return;
+    const selfNumber = memberNumberOf(W.Player);
     const memberNumber = memberNumberOf(data.Sender);
-    if (!memberNumber || memberNumber === memberNumberOf(W.Player)) return;
+    if (!memberNumber || memberNumber === selfNumber) return;
+    const now = Date.now();
+    const prev = nekoPeers.get(memberNumber);
+    const wasActivePeer = !!prev && now - prev.time <= PEER_TTL;
     const info = Array.isArray(data.Dictionary) ? data.Dictionary[0] || {} : {};
     nekoPeers.set(memberNumber, {
       version: String(info.version || "unknown"),
@@ -1726,29 +2001,42 @@
       tonePreset: String(info.tonePreset || ""),
       toneLabel: String(info.toneLabel || ""),
       noDisplayConvert: info.noDisplayConvert === true,
-      time: Date.now(),
+      time: now,
     });
-    sendNekoPeerSignal(false);
+    const senderPeers = Array.isArray(info.peers) ? info.peers.map(Number) : null;
+    const senderKnowsSelf = senderPeers
+      ? Boolean(selfNumber && senderPeers.includes(selfNumber))
+      : (wasActivePeer && knownRoomMembers.has(memberNumber));
+    if (!senderKnowsSelf) {
+      if (now - lastPeerSignalAt >= PEER_SIGNAL_MIN_GAP) sendNekoPeerSignal(false);
+      else scheduleNekoPeerSignal(360);
+    }
   }
 
   function sendNekoPeerSignal(force) {
     if (W.CurrentScreen !== "ChatRoom" || typeof W.ServerSend !== "function" || !W.Player?.MemberNumber) return;
-    const roomKey = String(W.ChatRoomData?.Name || W.ChatRoomData?.Background || W.CurrentScreen || "ChatRoom");
+    const roomKey = currentRoomKey();
     const now = Date.now();
     if (roomKey !== lastPeerRoom) {
-      lastPeerRoom = roomKey;
-      lastPeerSignalAt = 0;
-      badgeHitboxes.clear();
-      characterAnchors.clear();
+      resetPeerRoomState(roomKey);
     }
-    if (!force && now - lastPeerSignalAt < PEER_SIGNAL_INTERVAL) return;
+    if (!force && lastPeerSignalAt > 0 && now - lastPeerSignalAt < PEER_SIGNAL_MIN_GAP) return;
+    clearTimeout(peerSignalTimer);
+    peerSignalTimer = 0;
     lastPeerSignalAt = now;
+    recordKnownRoomMembers();
     try {
       W.ServerSend("ChatRoomChat", {
         Type: "Hidden",
         Content: PEER_SIGNAL_CONTENT,
         Sender: W.Player.MemberNumber,
-        Dictionary: [{ mod: MOD_ID, version: VERSION, channel: "stable", noDisplayConvert: false }],
+        Dictionary: [{
+          mod: MOD_ID,
+          version: VERSION,
+          channel: "stable",
+          noDisplayConvert: false,
+          peers: Array.from(nekoPeers.keys()).slice(0, 24),
+        }],
       });
     } catch (error) {
       console.warn("[BC Neko Enhancer] failed to send peer signal", error);
@@ -1757,6 +2045,8 @@
 
   function cleanupNekoPeers() {
     const now = Date.now();
+    if (now - lastPeerCleanupAt < 1000) return;
+    lastPeerCleanupAt = now;
     for (const [memberNumber, peer] of nekoPeers) {
       if (now - peer.time > PEER_TTL) nekoPeers.delete(memberNumber);
     }
@@ -1780,9 +2070,13 @@
   }
 
   function spawnAtmosphereForMember(sender) {
+    if (document.hidden) return;
     const memberNumber = memberNumberOf(sender);
-    const anchor = characterAnchors.get(memberNumber) || characterAnchors.get(memberNumberOf(W.Player));
-    if (!anchor) return;
+    const now = Date.now();
+    const currentAnchor = characterAnchors.get(memberNumber);
+    const anchor = currentAnchor && now - currentAnchor.time <= 3000
+      ? currentAnchor : characterAnchors.get(memberNumberOf(W.Player));
+    if (!anchor || now - anchor.time > 3000) return;
     const icons = ["\uD83D\uDC3E", "\uD83D\uDC97", "\uD83D\uDC95"];
     const count = 1 + Math.floor(Math.random() * 3);
     for (let i = 0; i < count; i++) {
@@ -1793,7 +2087,7 @@
         vx: (Math.random() - 0.5) * 0.18 * anchor.zoom,
         vy: -(0.55 + Math.random() * 0.35) * anchor.zoom,
         size: (22 + Math.random() * 10) * anchor.zoom,
-        born: Date.now(),
+        born: now,
         life: 1400 + Math.random() * 500,
       });
     }
@@ -1804,9 +2098,12 @@
 
   function drawAtmosphereParticles() {
     if (!atmosphereParticles.length) return;
-    const canvas = W.MainCanvas;
+    const canvas = getDrawCanvas() || W.MainCanvas;
     if (!canvas || typeof canvas.save !== "function") return;
     const now = Date.now();
+    const canBlit = typeof canvas.drawImage === "function";
+
+    canvas.save();
     for (let i = atmosphereParticles.length - 1; i >= 0; i--) {
       const particle = atmosphereParticles[i];
       const age = now - particle.born;
@@ -1815,25 +2112,33 @@
         continue;
       }
       const progress = age / particle.life;
-      canvas.save();
+      const drawX = particle.x + particle.vx * age;
+      const drawY = particle.y + particle.vy * age;
       canvas.globalAlpha = Math.max(0, 1 - progress);
-      canvas.font = `${Math.round(particle.size)}px "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif`;
-      canvas.textAlign = "center";
-      canvas.textBaseline = "middle";
-      canvas.shadowColor = "rgba(255, 201, 40, 0.35)";
-      canvas.shadowBlur = 6;
-      canvas.fillText(particle.text, particle.x + particle.vx * age, particle.y + particle.vy * age);
-      canvas.restore();
+      const sprite = canBlit ? getCanvasGlyphSprite(particle.text, particle.size, "rgba(255, 201, 40, 0.35)") : null;
+      if (sprite) {
+        const drawDim = sprite.dim * (particle.size / sprite.bucket);
+        canvas.drawImage(sprite.canvas, drawX - drawDim / 2, drawY - drawDim / 2, drawDim, drawDim);
+      } else {
+        canvas.font = `${Math.round(particle.size)}px "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif`;
+        canvas.textAlign = "center";
+        canvas.textBaseline = "middle";
+        canvas.fillText(particle.text, drawX, drawY);
+      }
     }
+    canvas.restore();
   }
 
   function drawNekoBadgeTooltip() {
-    cleanupNekoPeers();
     if (W.CurrentScreen !== "ChatRoom" || typeof W.MouseIn !== "function") return;
+    cleanupNekoPeers();
+    const now = Date.now();
     for (const [memberNumber, hitbox] of badgeHitboxes) {
-      if (!W.MouseIn(hitbox.x, hitbox.y, hitbox.w, hitbox.h)) continue;
+      if (now - hitbox.time > 1200) continue;
       const peer = nekoPeers.get(memberNumber);
       const isSelf = memberNumber === memberNumberOf(W.Player);
+      if (!isSelf && (!peer || now - peer.time > PEER_TTL)) continue;
+      if (!W.MouseIn(hitbox.x, hitbox.y, hitbox.w, hitbox.h)) continue;
       const version = isSelf ? VERSION : peer?.version || "unknown";
       const label = t(isSelf ? "peer.self" : "peer.other", { version });
       const width = Math.max(190, label.length * 18);
@@ -1852,6 +2157,7 @@
   function scheduleDecorateChat(delay = CHAT_BACKFILL_DECORATION_DELAY, force = false) {
     const now = Date.now();
     if (!force && now - lastDecorateFullScanAt < CHAT_BACKFILL_DECORATION_INTERVAL) return;
+    if (!force && decorateTimer) return;
     clearTimeout(decorateTimer);
     decorateTimer = setTimeout(() => {
       decorateTimer = 0;
@@ -1863,18 +2169,26 @@
   }
 
   function collectChatMessageNodes(root = null) {
-    if (!root) return Array.from(document.querySelectorAll("#TextAreaChatLog .ChatMessage"));
+    if (!root) {
+      const log = document.getElementById("TextAreaChatLog");
+      if (!log) return [];
+      // Walk backwards so a long chat log only visits the most recent messages.
+      const recent = [];
+      const walker = document.createTreeWalker(log, NodeFilter.SHOW_ELEMENT);
+      while (walker.lastChild()) { /* Find the last descendant. */ }
+      for (let node = walker.currentNode; node && node !== log; node = walker.previousNode()) {
+        if (node.classList.contains("ChatMessage")) recent.push(node);
+        if (recent.length >= RECENT_CHAT_DECORATION_LIMIT) break;
+      }
+      return recent.reverse();
+    }
     const nodes = [];
     if (root instanceof Element && root.classList?.contains("ChatMessage")) nodes.push(root);
     if (root.querySelectorAll) nodes.push(...root.querySelectorAll(".ChatMessage"));
     return nodes;
   }
 
-  function decorateExistingChat(root = null) {
-    let nodes = collectChatMessageNodes(root);
-    if (!root && nodes.length > RECENT_CHAT_DECORATION_LIMIT) {
-      nodes = nodes.slice(-RECENT_CHAT_DECORATION_LIMIT);
-    }
+  function decorateExistingChat(root = null, nodes = collectChatMessageNodes(root)) {
     nodes.forEach((div) => {
       decorateMessage(div, {
         Type: div.className.match(/ChatMessage(Chat|Whisper|Emote|Action|Activity|ServerMessage|LocalMessage)/)?.[1],
@@ -1887,13 +2201,17 @@
     if (!(node instanceof Element)) return false;
     const nodes = collectChatMessageNodes(node);
     if (!nodes.length) return false;
-    decorateExistingChat(node);
+    decorateExistingChat(node, nodes);
     return true;
   }
 
   function pawRain(type = "Chat") {
+    if (document.hidden) return;
     const icons = type === "Whisper" ? ["💗", "🐾", "💌"] : type === "Emote" ? ["🐾", "💕", "ฅ"] : ["🐾", "💗", "💖"];
-    const count = type === "Action" ? 12 : 20;
+    const count = Math.min(type === "Action" ? 12 : 20, 60 - activePawDrops.size);
+    if (count <= 0) return;
+    const fragment = document.createDocumentFragment();
+    const drops = [];
     for (let i = 0; i < count; i++) {
       const drop = document.createElement("span");
       drop.className = "bcn-rain-drop";
@@ -1902,9 +2220,17 @@
       drop.style.animationDuration = `${2.8 + Math.random() * 2.8}s`;
       drop.style.animationDelay = `${Math.random() * 0.45}s`;
       drop.style.fontSize = `${18 + Math.random() * 24}px`;
-      document.body.appendChild(drop);
-      setTimeout(() => drop.remove(), 6500);
+      fragment.appendChild(drop);
+      activePawDrops.add(drop);
+      drops.push(drop);
     }
+    document.body.appendChild(fragment);
+    setTimeout(() => {
+      for (const drop of drops) {
+        drop.remove();
+        activePawDrops.delete(drop);
+      }
+    }, 6500);
   }
 
   function showToast(text) {
@@ -2140,16 +2466,18 @@
   }
 
   function initializeNekoGameActivityOnce() {
-    if (nekoActivityInitializationAttempted) return false;
+    if (nekoActivityInitializationAttempted) return true;
+    if (!bcModApi || !getNekoActivityList()) return false;
+    if (nekoActivityInitRetries >= 20) {
+      nekoActivityInitializationAttempted = true;
+      console.warn("[BC 猫娘增强] 尾巴互缠动作多次等待后仍未就绪，本次页面停止重试");
+      return false;
+    }
+    nekoActivityInitRetries += 1;
+    if (!patchNekoActivityHooks() || !registerNekoGameActivities()) {
+      return false;
+    }
     nekoActivityInitializationAttempted = true;
-    if (!patchNekoActivityHooks()) {
-      console.warn("[BC 猫娘增强] 尾巴互缠动作 Hook 一次性安装失败，本次页面不再重试");
-      return false;
-    }
-    if (!registerNekoGameActivities()) {
-      console.warn("[BC 猫娘增强] 尾巴互缠动作一次性注册失败，本次页面不再重试");
-      return false;
-    }
     return true;
   }
 
@@ -2407,7 +2735,7 @@
 
   function getEscapeStatusLines() {
     return tLines("escape.statusLines", {
-      goddess: t(escapeGoddessMode ? "common.on" : "common.off"),
+      goddess: t(escapeGoddessMode ? "status.goddess.used" : "status.goddess.idle"),
       pick: t(isEscapePickActive() ? "common.armed" : "common.idle"),
     });
   }
@@ -2499,7 +2827,7 @@
       "\u989c\u6587\u5b57\uff1a" + status.activeKaomojiItems.length + " \u4e2a | \u5206\u7ec4\uff1a" + status.visibleKaomojiGroups.length + "/" + ((kaomojiLibrary.groups || []).length) + " | \u7f13\u5b58\uff1a" + (status.cached.kaomoji ? "\u6709" : "\u65e0"),
       "\u540c\u63d2\u4ef6\u73a9\u5bb6\uff1a" + nekoPeers.size + " | SDK\uff1a" + (bcModApi ? "\u5df2\u6ce8\u518c" : "\u672a\u6ce8\u518c") + " | hooks\uff1a" + (patched ? "\u5df2\u63a5\u5165" : "\u672a\u63a5\u5165"),
       "\u547d\u4ee4\u6ce8\u518c\uff1a" + (nekoCommandsRegistered ? "\u5df2\u6ce8\u518c (" + (nekoCommandRegistrationSource || "unknown") + ")" : "\u8f93\u5165\u62e6\u622a\u515c\u5e95"),
-      "\u9003\u8131\u8f85\u52a9\uff1apick " + pickLeft + " | goddess " + (escapeGoddessMode ? "ON" : "OFF"),
+      "\u9003\u8131\u8f85\u52a9\uff1apick " + pickLeft + " | goddess(\u5355\u6b21) " + (escapeGoddessMode ? "\u5df2\u89e6\u53d1" : "\u672a\u89e6\u53d1"),
       "\u732b\u732b\u83dc\u5355\uff1a" + (config.menuCollapsed ? "\u5df2\u6536\u8d77" : "\u5df2\u5c55\u5f00") + " | \u5feb\u6377\u52a8\u4f5c\uff1a" + (config.quickWheel ? "\u5f00" : "\u5173"),
     ];
   }
@@ -2633,7 +2961,7 @@
         ? t("status.command.registered", { source: nekoCommandRegistrationSource || "unknown" })
         : t("status.command.fallback"),
       pick: pickLeft,
-      goddess: t(escapeGoddessMode ? "common.on" : "common.off"),
+      goddess: t(escapeGoddessMode ? "status.goddess.used" : "status.goddess.idle"),
       menu: t(config.menuCollapsed ? "common.collapsed" : "common.expanded"),
       quickWheel: t(config.quickWheel ? "common.on" : "common.off"),
     });
@@ -3496,28 +3824,65 @@
     if (!shouldRenderWheel()) return;
     const wheel = document.getElementById("bcn-wheel");
     if (!wheel) return;
-    wheel.innerHTML = "";
     const state = detectPlayerActionCapability();
     const actions = (actionLibrary.actions || []).filter((action) => action.enabled !== false).slice(0, 5);
+    const availableActions = actions.map((action) => actionMeetsRequirements(action, state));
+    const signature = JSON.stringify([resolveUiLocale(), config.contentLocale,
+      actions.map((action, index) => [action.label, !!action.composer, availableActions[index]])]);
+    if (lastWheelElement === wheel && lastWheelSignature === signature && wheel.children.length === 6
+      && actions.length === lastWheelActions.length
+      && actions.every((action, index) => action === lastWheelActions[index])) {
+      positionWheelPopover(wheel);
+      return;
+    }
+    lastWheelElement = wheel;
+    lastWheelSignature = signature;
+    lastWheelActions = actions;
+    const fragment = document.createDocumentFragment();
     actions.forEach((action, index) => {
       const btn = document.createElement("button");
       btn.className = "bcn-wheel-btn";
       btn.type = "button";
       btn.textContent = action.label;
-      const available = actionMeetsRequirements(action, state);
+      const available = availableActions[index];
       btn.title = t(action.composer ? "wheel.actionComposerTooltip" : "wheel.actionTooltip", { label: action.label });
       btn.style.setProperty("--i", String(index));
       btn.classList.toggle("is-unavailable", !available);
       btn.setAttribute("aria-disabled", available ? "false" : "true");
       bindWheelActionButton(btn, action);
-      wheel.appendChild(btn);
+      fragment.appendChild(btn);
     });
     for (let index = actions.length; index < 6; index++) {
       const blank = document.createElement("span");
       blank.className = "bcn-wheel-blank";
       blank.style.setProperty("--i", String(index));
-      wheel.appendChild(blank);
+      fragment.appendChild(blank);
     }
+    wheel.replaceChildren(fragment);
+    positionWheelPopover(wheel);
+  }
+
+  function positionWheelPopover(wheel) {
+    const wrap = wheel.parentElement;
+    if (!wrap?.classList.contains("bcn-wheel-wrap")) return;
+    // Use the expanded grid size, independent of the wrapper's opening transition.
+    positionPanelPopover(wrap, wheel.offsetWidth + 28, wheel.offsetHeight + 28);
+  }
+
+  function positionPanelPopover(popover, width = popover.offsetWidth, height = popover.offsetHeight) {
+    const panel = document.getElementById("bcn-panel");
+    if (!panel || !Number.isFinite(width) || !Number.isFinite(height)) return;
+    const rect = panel.getBoundingClientRect();
+    const margin = 12;
+    const maxLeft = Math.max(margin, window.innerWidth - width - margin);
+    const maxTop = Math.max(margin, window.innerHeight - height - margin);
+    const left = clamp(rect.right - width, margin, maxLeft);
+    const above = rect.top - height - 10;
+    const top = clamp(above >= margin ? above : rect.bottom + 10, margin, maxTop);
+    popover.style.left = `${Math.round(left - rect.left - panel.clientLeft)}px`;
+    popover.style.top = `${Math.round(top - rect.top - panel.clientTop)}px`;
+    popover.style.right = "auto";
+    popover.style.bottom = "auto";
   }
 
   function renderKaomojiPicker(force = false) {
@@ -3556,23 +3921,26 @@
     });
 
     const grid = picker.querySelector(".bcn-kaomoji-grid");
-    items.forEach((face, index) => {
+    const faceFragment = document.createDocumentFragment();
+    items.forEach((face) => {
       const usageCount = getKaomojiUsage(face);
       const button = document.createElement("button");
-      button.className = `bcn-kaomoji-item${usageCount ? " is-used" : ""}`;
+      button.className = "bcn-kaomoji-item";
       button.type = "button";
       button.textContent = face;
       button.title = usageCount ? t("ui.kaomojiUsage.count", { face, count: usageCount }) : face;
-      button.style.setProperty("--i", String(index % 18));
+      button.classList.toggle("is-used", usageCount > 0);
       button.addEventListener("click", (event) => {
         event.stopPropagation();
         insertKaomoji(face);
         hideKaomojiPicker();
       });
-      grid.appendChild(button);
+      faceFragment.appendChild(button);
     });
+    grid.appendChild(faceFragment);
     picker.dataset.bcnRendered = "1";
     kaomojiPickerDirty = false;
+    if (picker.classList.contains("is-open")) positionPanelPopover(picker);
   }
 
   function showKaomojiPicker() {
@@ -3719,12 +4087,35 @@
     let startY = 0;
     let originLeft = 0;
     let originTop = 0;
+    let maxLeft = 0;
+    let maxTop = 0;
+    let activePointerId = null;
+    let pendingPosition = null;
+    let dragFrame = 0;
+
+    const applyPosition = () => {
+      dragFrame = 0;
+      if (!pendingPosition) return;
+      const pos = pendingPosition;
+      pendingPosition = null;
+      panel.style.left = `${pos.left}px`;
+      panel.style.top = `${pos.top}px`;
+      panel.style.right = "auto";
+      panel.style.bottom = "auto";
+      config.wheelX = pos.left;
+      config.wheelY = pos.top;
+    };
 
     const stopDrag = () => {
       if (!dragging) return;
+      if (dragFrame) cancelAnimationFrame(dragFrame);
+      applyPosition();
       dragging = false;
+      activePointerId = null;
       panel.classList.remove("is-dragging");
       if (moved) {
+        const wheel = document.getElementById("bcn-wheel");
+        if (wheel && shouldRenderWheel()) positionWheelPopover(wheel);
         panelJustDragged = true;
         saveConfig();
         setTimeout(() => {
@@ -3733,10 +4124,12 @@
       }
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerup", onUp);
+      document.removeEventListener("pointercancel", onUp);
+      window.removeEventListener("blur", stopDrag);
     };
 
     const onMove = (event) => {
-      if (!dragging) return;
+      if (!dragging || event.pointerId !== activePointerId) return;
       const dx = event.clientX - startX;
       const dy = event.clientY - startY;
       if (!moved && Math.hypot(dx, dy) > 5) {
@@ -3744,32 +4137,35 @@
         hideKaomojiPicker();
       }
       if (!moved) return;
-      const pos = clampPanelPosition(panel, originLeft + dx, originTop + dy);
-      panel.style.left = `${pos.left}px`;
-      panel.style.top = `${pos.top}px`;
-      panel.style.right = "auto";
-      panel.style.bottom = "auto";
-      config.wheelX = pos.left;
-      config.wheelY = pos.top;
-      syncBodyState();
+      pendingPosition = {
+        left: Math.round(clamp(originLeft + dx, 6, maxLeft)),
+        top: Math.round(clamp(originTop + dy, 6, maxTop)),
+      };
+      if (!dragFrame) dragFrame = requestAnimationFrame(applyPosition);
     };
 
-    const onUp = () => {
-      stopDrag();
+    const onUp = (event) => {
+      if (event.pointerId === activePointerId) stopDrag();
     };
 
     panel.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || dragging) return;
       if (event.target?.closest?.("#bcn-wheel, #bcn-kaomoji-picker")) return;
       dragging = true;
+      activePointerId = event.pointerId;
       moved = false;
       startX = event.clientX;
       startY = event.clientY;
-      originLeft = panel.getBoundingClientRect().left;
-      originTop = panel.getBoundingClientRect().top;
+      const rect = panel.getBoundingClientRect();
+      originLeft = rect.left;
+      originTop = rect.top;
+      maxLeft = Math.max(6, window.innerWidth - rect.width - 6);
+      maxTop = Math.max(6, window.innerHeight - rect.height - 6);
       panel.classList.add("is-dragging");
       document.addEventListener("pointermove", onMove);
       document.addEventListener("pointerup", onUp);
+      document.addEventListener("pointercancel", onUp);
+      window.addEventListener("blur", stopDrag);
     });
 
     return {
@@ -3873,12 +4269,32 @@
     syncWheelPosition(panel);
     renderWheel();
     syncBodyState();
+
+    const positionOpenPopovers = () => {
+      if (!panel.classList.contains("is-dragging")) syncWheelPosition(panel);
+      const picker = document.getElementById("bcn-kaomoji-picker");
+      if (picker?.classList.contains("is-open")) positionPanelPopover(picker);
+      const wheel = document.getElementById("bcn-wheel");
+      if (wheel && shouldRenderWheel()) positionWheelPopover(wheel);
+    };
+    window.addEventListener("resize", () => {
+      syncWheelPosition(panel);
+      positionOpenPopovers();
+    });
+    if (typeof ResizeObserver === "function") {
+      const panelResizeObserver = new ResizeObserver(positionOpenPopovers);
+      panelResizeObserver.observe(panel);
+    }
   }
 
   function syncScreenClass() {
     if (!document.body) return;
-    document.body.dataset.bcnScreen = W.CurrentScreen || "";
-    document.body.classList.toggle("bcn-chatroom", W.CurrentScreen === "ChatRoom");
+    const currentScreen = W.CurrentScreen || "";
+    document.body.dataset.bcnScreen = currentScreen;
+    document.body.classList.toggle("bcn-chatroom", currentScreen === "ChatRoom");
+    if (currentScreen !== "ChatRoom" && lastPeerRoom) {
+      resetPeerRoomState("");
+    }
   }
 
   function getChatLogRoot() {
@@ -3942,6 +4358,9 @@
     installObserver();
     patchStatusBadge();
     patchRoomEffects();
+    if (bcModApi && !nekoActivityInitializationAttempted) {
+      initializeNekoGameActivityOnce();
+    }
     registerSettingsUI();
     syncScreenClass();
     if (shouldRenderWheel()) renderWheel();
@@ -3951,15 +4370,44 @@
   function stopMaintenance() {
     clearTimeout(decorateTimer);
     decorateTimer = 0;
+    clearTimeout(peerSignalTimer);
+    peerSignalTimer = 0;
     if (maintenanceTimer) {
       clearInterval(maintenanceTimer);
       maintenanceTimer = 0;
     }
+    if (patchTimer) {
+      clearInterval(patchTimer);
+      patchTimer = 0;
+    }
     disconnectObserver();
   }
 
+  function retryHostHooks() {
+    if (document.hidden) return;
+    const chatReady = patchBC();
+    const badgeReady = patchStatusBadge();
+    const roomReady = patchRoomEffects();
+    const commandReady = registerNekoCommands();
+    if (chatReady && badgeReady && roomReady && commandReady) {
+      clearInterval(patchTimer);
+      patchTimer = 0;
+      initializeNekoGameActivityOnce();
+      return;
+    }
+    runMaintenance();
+  }
+
+  function startHookRetry() {
+    if (patchTimer || document.hidden) return;
+    if (patched && statusBadgePatched && roomEffectsPatched && nekoCommandsRegistered) return;
+    patchTimer = setInterval(retryHostHooks, 800);
+    retryHostHooks();
+  }
+
   function startMaintenance() {
-    if (maintenanceTimer) return;
+    if (maintenanceTimer || document.hidden) return;
+    startHookRetry();
     runMaintenance();
     maintenanceTimer = setInterval(runMaintenance, MAINTENANCE_INTERVAL);
   }
@@ -3969,7 +4417,10 @@
     visibilityBound = true;
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
+        flushPendingStorageWrites();
         stopMaintenance();
+        for (const drop of activePawDrops) drop.remove();
+        activePawDrops.clear();
         return;
       }
       startMaintenance();
@@ -3977,7 +4428,15 @@
     window.addEventListener("focus", () => {
       if (!document.hidden) startMaintenance();
     });
-    window.addEventListener("beforeunload", stopMaintenance, { once: true });
+    const suspend = () => {
+      flushPendingStorageWrites();
+      stopMaintenance();
+    };
+    window.addEventListener("pagehide", suspend);
+    window.addEventListener("beforeunload", suspend);
+    window.addEventListener("pageshow", () => {
+      if (!document.hidden) startMaintenance();
+    });
   }
 
   const NekoSettingsUI = (() => {
@@ -4009,8 +4468,18 @@
       h: 72,
     }));
 
+    const fitTextCache = new Map();
+    const wrapTextCache = new Map();
+    let staticLayerCanvas = null;
+    let staticLayerKey = "";
+
+    function invalidateStaticLayer() {
+      staticLayerKey = "";
+    }
+
     function load() {
       hideTargetPicker();
+      invalidateStaticLayer();
     }
 
     function unload() {
@@ -4021,10 +4490,59 @@
       hideTargetPicker();
     }
 
+    function renderStaticChrome(target) {
+      const theme = currentTheme();
+      drawSettingsBackground(target);
+      write("🐾", 690, 92, 42, theme.icon, 700, "center", target);
+      writeFit(t("settings.header"), 1000, 91, 660, 48, 30, theme.text, 800, "center", target);
+      write("🐾", 1310, 92, 42, theme.icon, 700, "center", target);
+      write(`v${VERSION}`, 1210, 134, 22, theme.muted, 700, "left", target);
+
+      drawCard(cards.left, target);
+      drawCardTitle(cards.left.x + 62, cards.left.y + 60, "💬", t("settings.title.tone"), target);
+      drawDivider(cards.left.x + 32, 444, cards.left.w - 64, target);
+      drawCardTitle(cards.left.x + 62, 493, "🐾", t("settings.title.chat"), target);
+      drawDivider(cards.left.x + 32, 788, cards.left.w - 64, target);
+      drawCardTitle(cards.left.x + 62, 835, "🔔", t("settings.title.notifications"), target);
+
+      drawCard(cards.middle, target);
+      drawCardTitle(cards.middle.x + 62, cards.middle.y + 60, "⚙", t("settings.title.behavior"), target);
+
+      drawCard(cards.right, target);
+      drawCardTitle(cards.right.x + 62, cards.right.y + 60, "🎨", t("settings.title.theme"), target);
+      writeFit(t("settings.theme.choose"), cards.right.x + 105, cards.right.y + 103, 420, 17, 13, theme.muted, 500, "left", target);
+      writeFit(t("settings.theme.saved"), cards.right.x + 48, cards.right.y + cards.right.h - 62, cards.right.w - 96, 18, 13, theme.muted, 500, "left", target);
+    }
+
+    function drawStaticLayer() {
+      const canvas = getDrawCanvas();
+      if (!canvas) return false;
+      const nextKey = `${config.theme}|${resolveUiLocale()}`;
+      if (typeof canvas.drawImage === "function" && typeof document !== "undefined" && typeof document.createElement === "function") {
+        if (!staticLayerCanvas) {
+          staticLayerCanvas = document.createElement("canvas");
+          staticLayerCanvas.width = 2000;
+          staticLayerCanvas.height = 1000;
+        }
+        const offCtx = staticLayerCanvas.getContext?.("2d");
+        if (offCtx && typeof offCtx.save === "function") {
+          if (staticLayerKey !== nextKey) {
+            offCtx.clearRect(0, 0, 2000, 1000);
+            renderStaticChrome(offCtx);
+            staticLayerKey = nextKey;
+          }
+          canvas.drawImage(staticLayerCanvas, 0, 0);
+          return true;
+        }
+      }
+      renderStaticChrome(canvas);
+      return true;
+    }
+
     function run() {
       try {
-        drawSettingsBackground();
-        drawHeader();
+        drawStaticLayer();
+        drawHeaderButtons();
         drawFeatureCard();
         drawBehaviorCard();
         drawThemeCard();
@@ -4041,6 +4559,7 @@
 
       if (W.MouseIn?.(localeButton.x, localeButton.y, localeButton.w, localeButton.h)) {
         cycleUiLocale();
+        invalidateStaticLayer();
         return;
       }
 
@@ -4083,14 +4602,15 @@
           config.theme = row.id;
           saveConfig();
           syncBodyState();
+          invalidateStaticLayer();
           showToast(t("toast.themeChanged", { theme: t(`theme.${row.id}`) }));
           return;
         }
       }
     }
 
-    function drawSettingsBackground() {
-      const canvas = getDrawCanvas();
+    function drawSettingsBackground(target = getDrawCanvas()) {
+      const canvas = target;
       if (!canvas) return;
       const theme = currentTheme();
       canvas.save();
@@ -4101,14 +4621,13 @@
       canvas.fillStyle = gradient;
       canvas.fillRect(0, 0, 2000, 1000);
       roundedRect(canvas, 10, 10, 1980, 950, 54, "rgba(255,255,255,0.56)", theme.border, 2);
-      write("🐾", 108, 92, 70, withAlpha(theme.icon, 0.14), 700, "center");
-      write("🐾", 620, 105, 30, withAlpha(theme.icon, 0.82), 700, "center");
-      write("🐾", 1280, 105, 30, withAlpha(theme.icon, 0.82), 700, "center");
+      write("🐾", 108, 92, 70, withAlpha(theme.icon, 0.14), 700, "center", canvas);
+      write("🐾", 620, 105, 30, withAlpha(theme.icon, 0.82), 700, "center", canvas);
+      write("🐾", 1280, 105, 30, withAlpha(theme.icon, 0.82), 700, "center", canvas);
       canvas.restore();
     }
 
-    function drawHeader() {
-      const theme = currentTheme();
+    function drawHeaderButtons() {
       W.DrawButton?.(exitButton.x, exitButton.y, exitButton.w, exitButton.h, "", "White", "Icons/Exit.png", t("settings.back"));
       W.DrawButton?.(
         contentLocaleButton.x,
@@ -4130,33 +4649,21 @@
         "",
         t("settings.uiLocale.tooltip"),
       );
-      write("🐾", 690, 92, 42, theme.icon, 700, "center");
-      writeFit(t("settings.header"), 1000, 91, 660, 48, 30, theme.text, 800, "center");
-      write("🐾", 1310, 92, 42, theme.icon, 700, "center");
-      write(`v${VERSION}`, 1210, 134, 22, theme.muted, 700, "left");
     }
 
     function drawFeatureCard() {
       const theme = currentTheme();
-      drawCard(cards.left);
-      drawCardTitle(cards.left.x + 62, cards.left.y + 60, "💬", t("settings.title.tone"));
       drawFeatureRow(featureRows[0], theme);
       drawFeatureRow(featureRows[1], theme);
-      drawDivider(cards.left.x + 32, 444, cards.left.w - 64);
-      drawCardTitle(cards.left.x + 62, 493, "🐾", t("settings.title.chat"));
       drawFeatureRow(featureRows[2], theme);
       drawFeatureRow(featureRows[3], theme);
       drawFeatureRow(featureRows[4], theme);
-      drawDivider(cards.left.x + 32, 788, cards.left.w - 64);
-      drawCardTitle(cards.left.x + 62, 835, "🔔", t("settings.title.notifications"));
       drawFeatureRow(featureRows[5], theme);
     }
 
     function drawBehaviorCard() {
       const theme = currentTheme();
       const percent = Math.round(config.nyanChance * 100);
-      drawCard(cards.middle);
-      drawCardTitle(cards.middle.x + 62, cards.middle.y + 60, "⚙", t("settings.title.behavior"));
 
       drawCheckBox(enabledRow.x, enabledRow.y, !!config.enabled);
       writeFit(t("settings.enabled.title"), enabledRow.x + 70, enabledRow.y + 2, 500, 24, 18, theme.text, 700);
@@ -4182,11 +4689,6 @@
     }
 
     function drawThemeCard() {
-      const theme = currentTheme();
-      drawCard(cards.right);
-      drawCardTitle(cards.right.x + 62, cards.right.y + 60, "🎨", t("settings.title.theme"));
-      writeFit(t("settings.theme.choose"), cards.right.x + 105, cards.right.y + 103, 420, 17, 13, theme.muted, 500);
-
       themeRows.forEach((row) => {
         const option = THEME_PRESETS[row.id];
         const selected = config.theme === row.id;
@@ -4198,7 +4700,6 @@
           write("✓", row.x + row.w - 16, row.y + 3, 24, "#fff", 900, "center");
         }
       });
-      writeFit(t("settings.theme.saved"), cards.right.x + 48, cards.right.y + cards.right.h - 62, cards.right.w - 96, 18, 13, theme.muted, 500);
     }
 
     function drawFeatureRow(row, theme) {
@@ -4218,16 +4719,16 @@
       canvas.restore();
     }
 
-    function drawCard(rect) {
+    function drawCard(rect, target = getDrawCanvas()) {
       const theme = currentTheme();
-      roundedRect(getDrawCanvas(), rect.x, rect.y, rect.w, rect.h, 28, "rgba(255,255,255,0.78)", withAlpha(theme.border, 0.78), 1.5);
-      shadowHint(rect.x, rect.y, rect.w, rect.h, theme.glow);
+      roundedRect(target, rect.x, rect.y, rect.w, rect.h, 28, "rgba(255,255,255,0.78)", withAlpha(theme.border, 0.78), 1.5);
+      shadowHint(rect.x, rect.y, rect.w, rect.h, theme.glow, target);
     }
 
-    function drawCardTitle(x, y, icon, title) {
+    function drawCardTitle(x, y, icon, title, target = getDrawCanvas()) {
       const theme = currentTheme();
-      write(icon, x - 5, y, 34, theme.icon, 800, "center");
-      write(title, x + 40, y, 28, theme.accent, 800);
+      write(icon, x - 5, y, 34, theme.icon, 800, "center", target);
+      write(title, x + 40, y, 28, theme.accent, 800, "left", target);
     }
 
     function drawLargeButton(rect, icon, label) {
@@ -4243,8 +4744,8 @@
       if (checked) write("✓", x + 20, y + 2, 32, "#fff", 900, "center");
     }
 
-    function drawDivider(x, y, w) {
-      const canvas = getDrawCanvas();
+    function drawDivider(x, y, w, target = getDrawCanvas()) {
+      const canvas = target;
       if (!canvas) return;
       const theme = currentTheme();
       canvas.save();
@@ -4257,8 +4758,8 @@
       canvas.restore();
     }
 
-    function shadowHint(x, y, w, h, color) {
-      const canvas = getDrawCanvas();
+    function shadowHint(x, y, w, h, color, target = getDrawCanvas()) {
+      const canvas = target;
       if (!canvas) return;
       canvas.save();
       canvas.shadowColor = color;
@@ -4313,8 +4814,8 @@
       canvas.restore();
     }
 
-    function write(text, x, y, size, color, weight = 500, align = "left") {
-      const canvas = getDrawCanvas();
+    function write(text, x, y, size, color, weight = 500, align = "left", target = getDrawCanvas()) {
+      const canvas = target;
       if (!canvas) return;
       canvas.save();
       canvas.font = `${weight} ${size}px Arial, "Microsoft YaHei", sans-serif`;
@@ -4325,49 +4826,61 @@
       canvas.restore();
     }
 
-    function writeFit(text, x, y, maxWidth, size, minSize, color, weight = 500, align = "left") {
-      const canvas = getDrawCanvas();
+    function writeFit(text, x, y, maxWidth, size, minSize, color, weight = 500, align = "left", target = getDrawCanvas()) {
+      const canvas = target;
       if (!canvas) return;
       const value = String(text || "");
-      let fittedSize = size;
-      canvas.save();
-      while (fittedSize > minSize) {
-        canvas.font = `${weight} ${fittedSize}px Arial, "Microsoft YaHei", sans-serif`;
-        if (canvas.measureText(value).width <= maxWidth) break;
-        fittedSize -= 1;
+      const cacheKey = `${value}|${maxWidth}|${size}|${minSize}|${weight}`;
+      let fittedSize = fitTextCache.get(cacheKey);
+      if (fittedSize === undefined) {
+        fittedSize = size;
+        canvas.save();
+        while (fittedSize > minSize) {
+          canvas.font = `${weight} ${fittedSize}px Arial, "Microsoft YaHei", sans-serif`;
+          if (canvas.measureText(value).width <= maxWidth) break;
+          fittedSize -= 1;
+        }
+        canvas.restore();
+        if (fitTextCache.size > 256) fitTextCache.clear();
+        fitTextCache.set(cacheKey, fittedSize);
       }
-      canvas.restore();
-      write(value, x, y, fittedSize, color, weight, align);
+      write(value, x, y, fittedSize, color, weight, align, canvas);
     }
 
-    function writeWrapped(text, x, y, maxWidth, size, lineHeight, color, weight = 500, maxLines = 2) {
-      const canvas = getDrawCanvas();
+    function writeWrapped(text, x, y, maxWidth, size, lineHeight, color, weight = 500, maxLines = 2, target = getDrawCanvas()) {
+      const canvas = target;
       if (!canvas) return;
       const value = String(text || "");
-      const tokens = /\s/.test(value) ? value.split(/(\s+)/).filter(Boolean) : Array.from(value);
-      const lines = [];
-      let line = "";
-      canvas.save();
-      canvas.font = `${weight} ${size}px Arial, "Microsoft YaHei", sans-serif`;
-      for (const token of tokens) {
-        const candidate = `${line}${token}`;
-        if (line && canvas.measureText(candidate).width > maxWidth) {
-          lines.push(line.trimEnd());
-          line = token.trimStart();
-          if (lines.length === maxLines) break;
-        } else {
-          line = candidate;
+      const cacheKey = `${value}|${maxWidth}|${size}|${weight}|${maxLines}`;
+      let lines = wrapTextCache.get(cacheKey);
+      if (!lines) {
+        const tokens = /\s/.test(value) ? value.split(/(\s+)/).filter(Boolean) : Array.from(value);
+        lines = [];
+        let line = "";
+        canvas.save();
+        canvas.font = `${weight} ${size}px Arial, "Microsoft YaHei", sans-serif`;
+        for (const token of tokens) {
+          const candidate = `${line}${token}`;
+          if (line && canvas.measureText(candidate).width > maxWidth) {
+            lines.push(line.trimEnd());
+            line = token.trimStart();
+            if (lines.length === maxLines) break;
+          } else {
+            line = candidate;
+          }
         }
+        if (lines.length < maxLines && line) lines.push(line.trim());
+        if (lines.length === maxLines) {
+          let last = lines[maxLines - 1];
+          while (last && canvas.measureText(`${last}…`).width > maxWidth) last = last.slice(0, -1);
+          if (last !== value) lines[maxLines - 1] = `${last.trimEnd()}…`;
+        }
+        canvas.restore();
+        if (wrapTextCache.size > 256) wrapTextCache.clear();
+        wrapTextCache.set(cacheKey, lines);
       }
-      if (lines.length < maxLines && line) lines.push(line.trim());
-      if (lines.length === maxLines) {
-        let last = lines[maxLines - 1];
-        while (last && canvas.measureText(`${last}…`).width > maxWidth) last = last.slice(0, -1);
-        if (last !== value) lines[maxLines - 1] = `${last.trimEnd()}…`;
-      }
-      canvas.restore();
       lines.slice(0, maxLines).forEach((item, index) => {
-        write(item, x, y + index * lineHeight, size, color, weight);
+        write(item, x, y + index * lineHeight, size, color, weight, "left", canvas);
       });
     }
 
@@ -4493,10 +5006,6 @@
         --bcn-glow: rgba(233, 138, 164, 0.20);
       }
 
-      body.bcn-enabled #MainCanvas {
-        filter: saturate(1.06) brightness(1.03);
-      }
-
       #bcn-soft-paws {
         position: fixed;
         inset: 0;
@@ -4533,7 +5042,6 @@
         border-radius: 16px;
         background: var(--bcn-panel);
         box-shadow: 0 10px 28px var(--bcn-glow);
-        backdrop-filter: blur(8px);
         cursor: grab;
         transition: gap 0.22s ease;
       }
@@ -4607,7 +5115,6 @@
         border-radius: 16px;
         background: var(--bcn-panel);
         box-shadow: 0 10px 28px var(--bcn-glow);
-        backdrop-filter: blur(8px);
         transition: max-width 0.22s ease, opacity 0.22s ease, transform 0.22s ease, padding 0.22s ease;
         opacity: 0;
         transform: translateY(8px) scale(0.96);
@@ -4630,9 +5137,9 @@
 
       #bcn-wheel {
         display: none;
-        grid-template-columns: repeat(3, minmax(82px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
-        width: min(58vw, 360px);
+        width: min(360px, calc(100vw - 56px));
         max-width: 360px;
         align-items: center;
       }
@@ -4681,7 +5188,6 @@
       body.bcn-wheel-collapsed .bcn-wheel-blank {
         opacity: 0;
         transform: translateX(-10px) scale(0.92);
-        filter: blur(0.5px);
         pointer-events: none;
       }
 
@@ -4702,6 +5208,7 @@
 
       #bcn-kaomoji-picker {
         position: absolute;
+        box-sizing: border-box;
         right: 0;
         bottom: calc(100% + 10px);
         width: min(420px, calc(100vw - 24px));
@@ -4714,22 +5221,25 @@
         border-radius: 16px;
         background: var(--bcn-panel);
         box-shadow: 0 14px 32px var(--bcn-glow), 0 2px 10px rgba(80, 40, 60, 0.12);
-        backdrop-filter: blur(10px);
         opacity: 0;
+        visibility: hidden;
         transform: translateY(8px) scale(0.96);
         transform-origin: right bottom;
         pointer-events: none;
-        transition: opacity 0.2s ease, transform 0.2s ease;
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
       }
 
       #bcn-kaomoji-picker.is-open {
         opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
         transform: translateY(0) scale(1);
         pointer-events: auto;
       }
 
       .bcn-kaomoji-tabs {
         display: flex;
+        flex: 0 0 auto;
         gap: 6px;
         max-width: 100%;
         overflow-x: auto;
@@ -4764,6 +5274,7 @@
 
       .bcn-kaomoji-grid {
         display: grid;
+        min-height: 0;
         grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
         gap: 8px;
         overflow-y: auto;
@@ -4782,13 +5293,16 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        animation: bcn-pop 0.2s ease both;
-        animation-delay: calc(var(--i, 0) * 0.012s);
+        transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
       }
 
       .bcn-kaomoji-item.is-used {
         border-color: var(--bcn-accent);
-        box-shadow: 0 2px 0 var(--bcn-glow), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+      }
+
+      #bcn-panel button:focus-visible {
+        outline: 3px solid var(--bcn-accent);
+        outline-offset: 3px;
       }
 
       .bcn-kaomoji-tab:hover,
@@ -4798,6 +5312,13 @@
       }
 
       @media (max-width: 520px) {
+        #bcn-panel {
+          box-sizing: border-box;
+          max-width: calc(100vw - 24px);
+          flex-wrap: wrap;
+          justify-content: flex-end;
+        }
+
         #bcn-kaomoji-picker {
           width: min(330px, calc(100vw - 16px));
           max-height: min(360px, calc(100vh - 96px));
@@ -5314,6 +5835,8 @@
   }
 
   function init() {
+    if (runtimeInitialized) return;
+    runtimeInitialized = true;
     installStyles();
     createPanel();
     registerModSdk();
@@ -5324,21 +5847,9 @@
     syncScreenClass();
     registerNekoCommands();
 
-    const patchTimer = setInterval(() => {
-      const chatReady = patchBC();
-      const badgeReady = patchStatusBadge();
-      const roomReady = patchRoomEffects();
-      const commandReady = registerNekoCommands();
-      if (chatReady && badgeReady && roomReady && commandReady) {
-        clearInterval(patchTimer);
-        initializeNekoGameActivityOnce();
-        startMaintenance();
-        return;
-      }
-      runMaintenance();
-    }, 800);
+    startMaintenance();
 
-    console.log("[BC ??????] ?????");
+    console.log("[BC 猫娘增强] 正式版初始化完成");
   }
 
   if (document.readyState === "loading") {

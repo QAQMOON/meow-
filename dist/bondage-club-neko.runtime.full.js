@@ -209,6 +209,81 @@
   const PEER_ROSTER_CHECK_INTERVAL = 1000;
   const PEER_TTL = 300000;
   const ATMOSPHERE_KEYWORDS = /喵|蹭蹭|蹭|贴贴|抱抱|摸摸|摸头|亲亲|ฅ|🐾|💗|💕|💖/i;
+  const ACTIVITY_ATMOSPHERE_HEARTS = ["\uD83D\uDC95", "\uD83D\uDC97", "\uD83D\uDC96"];
+  const ACTIVITY_ATMOSPHERE_TARGET_ONLY = new Set([
+    "spank",
+    "spankitem",
+    "pinch",
+    "bite",
+    "slap",
+    "choke",
+  ]);
+  const ACTIVITY_ATMOSPHERE_AFFECTIONATE = new Set([
+    "frenchkiss",
+    "kiss",
+    "politekiss",
+    "smooch",
+    "peck",
+    "lick",
+    "suck",
+    "nibble",
+    "caress",
+    "fondle",
+    "rub",
+    "pet",
+    "massage",
+    "grope",
+    "hug",
+    "cuddle",
+    "snuggle",
+    "nuzzle",
+    "handhold",
+    "holdhands",
+    "tickle",
+    "resthead",
+    "stroke",
+    "squeeze",
+    "masturbatehand",
+    "masturbatetongue",
+    "masturbatefoot",
+    "masturbateitem",
+    "grind",
+    "bcneko_tailentwine",
+  ]);
+  const ACTIVITY_ATMOSPHERE_INTIMATE_GROUPS = new Set([
+    "itembreast",
+    "itemnipples",
+    "itemnipplespiercings",
+    "itemvulva",
+    "itemvulvapiercings",
+    "itembutt",
+    "itempelvis",
+    "itemmouth",
+    "itemears",
+    "itemneck",
+  ]);
+  const ACTIVITY_ATMOSPHERE_NON_CONTACT = new Set([
+    "look",
+    "stare",
+    "point",
+    "wink",
+    "nod",
+    "shake",
+    "smile",
+    "glare",
+    "blush",
+    "giggle",
+    "laugh",
+    "sigh",
+    "yawn",
+    "cough",
+    "wave",
+    "shrug",
+    "wiggle",
+    "struggle",
+    "chat",
+    "whisper",
+  ]);
   const DEFAULT_KAOMOJI = ["(=^･ω･^=)", "ฅ(•ㅅ•❀)ฅ", "(=｀ω´=)", "(ฅ´ω`ฅ)", "(=^･ｪ･^=)"];
   const ACTION_TARGET_MODE = {
     AUTO: "auto",
@@ -2115,31 +2190,194 @@
     }
   }
 
+  function isFriendOrWhitelisted(memberNumber) {
+    const target = memberNumberOf(memberNumber);
+    if (!target) return false;
+    const player = W.Player;
+    if (!player || typeof player !== "object") return false;
+    const lists = [player.FriendList, player.WhiteList];
+    for (const list of lists) {
+      if (!Array.isArray(list)) continue;
+      for (const entry of list) {
+        if (memberNumberOf(entry) === target) return true;
+      }
+    }
+    return false;
+  }
+
+  function getActivityRelationTier(otherMemberNumber) {
+    const other = memberNumberOf(otherMemberNumber);
+    const selfNumber = memberNumberOf(W.Player);
+    if (!other || !selfNumber) return "stranger";
+    if (other === selfNumber) return "self";
+    if (getRelationshipStatus(other)) return "bonded";
+    const relations = getPlayerRelations();
+    if (relations.owners.has(other) || relations.lovers.has(other)) return "bonded";
+    if (isFriendOrWhitelisted(other)) return "trusted";
+    return "stranger";
+  }
+
+  function parseActivityAtmosphereMeta(data) {
+    const dictionary = Array.isArray(data?.Dictionary) ? data.Dictionary : [];
+    let senderNumber = memberNumberOf(data?.Sender);
+    let targetNumber = null;
+    let activityName = "";
+    let focusGroupName = "";
+
+    for (const entry of dictionary) {
+      if (!entry || typeof entry !== "object") continue;
+      if (entry.SourceCharacter !== undefined) {
+        const parsed = memberNumberOf(entry.SourceCharacter);
+        if (parsed) senderNumber = parsed;
+      } else if (entry.Tag === "SourceCharacter" && entry.MemberNumber !== undefined) {
+        const parsed = memberNumberOf(entry.MemberNumber);
+        if (parsed) senderNumber = parsed;
+      }
+      if (entry.TargetCharacter !== undefined) {
+        const parsed = memberNumberOf(entry.TargetCharacter);
+        if (parsed) targetNumber = parsed;
+      } else if (entry.Tag === "TargetCharacter" && entry.MemberNumber !== undefined) {
+        const parsed = memberNumberOf(entry.MemberNumber);
+        if (parsed) targetNumber = parsed;
+      }
+      if (typeof entry.ActivityName === "string" && entry.ActivityName) {
+        activityName = entry.ActivityName;
+      } else if (entry.Tag === "ActivityName" && typeof entry.Text === "string" && entry.Text) {
+        activityName = entry.Text;
+      }
+      if (typeof entry.FocusGroupName === "string" && entry.FocusGroupName) {
+        focusGroupName = entry.FocusGroupName;
+      } else if (typeof entry.GroupName === "string" && entry.GroupName) {
+        focusGroupName = entry.GroupName;
+      } else if (entry.Tag === "FocusAssetGroup" && typeof entry.AssetGroupName === "string" && entry.AssetGroupName) {
+        focusGroupName = entry.AssetGroupName;
+      }
+    }
+
+    const content = String(data?.Content || "");
+    const contentMatch = /^Chat(?:Other|Self)-([A-Za-z0-9_]+)-([A-Za-z0-9_]+)$/.exec(content);
+    if (contentMatch) {
+      if (!focusGroupName) focusGroupName = contentMatch[1];
+      if (!activityName) activityName = contentMatch[2];
+    }
+    if (!targetNumber && senderNumber) {
+      if (content.startsWith("ChatSelf-") || !dictionary.some((entry) => entry && ("TargetCharacter" in entry || entry.Tag === "TargetCharacter"))) {
+        targetNumber = senderNumber;
+      }
+    }
+
+    return {
+      senderNumber,
+      targetNumber,
+      activityName,
+      focusGroupName,
+    };
+  }
+
+  function classifyActivityAtmosphere(activityName, focusGroupName) {
+    const normalizedActivity = String(activityName || "").trim().toLowerCase();
+    const normalizedGroup = String(focusGroupName || "").trim().toLowerCase();
+    if (!normalizedActivity) return null;
+
+    if (
+      ACTIVITY_ATMOSPHERE_TARGET_ONLY.has(normalizedActivity)
+      || /(?:spank|pinch|bite|slap|choke)/.test(normalizedActivity)
+    ) {
+      return "target-only";
+    }
+
+    if (
+      ACTIVITY_ATMOSPHERE_AFFECTIONATE.has(normalizedActivity)
+      || /(?:frenchkiss|kiss|lick|caress|fondle|cuddle|hug|snuggle|nuzzle|massage|grope|rub|suck|nibble|masturbate|tickle|grind)/.test(normalizedActivity)
+    ) {
+      return "affectionate";
+    }
+
+    const isIntimateGroup = ACTIVITY_ATMOSPHERE_INTIMATE_GROUPS.has(normalizedGroup)
+      || /(?:breast|nipple|vulva|clit|butt|pelvis)/.test(normalizedGroup);
+    if (isIntimateGroup && !ACTIVITY_ATMOSPHERE_NON_CONTACT.has(normalizedActivity)) {
+      return "affectionate";
+    }
+
+    return null;
+  }
+
+  function maybeSpawnActivityAtmosphere(data) {
+    const selfNumber = memberNumberOf(W.Player);
+    if (!selfNumber) return true;
+    const { senderNumber, targetNumber, activityName, focusGroupName } = parseActivityAtmosphereMeta(data);
+    if (!senderNumber || !targetNumber) return true;
+
+    const involvesSelf = senderNumber === selfNumber || targetNumber === selfNumber;
+    if (!involvesSelf) return true;
+
+    const category = classifyActivityAtmosphere(activityName, focusGroupName);
+    if (!category) return true;
+
+    const isSelfActivity = senderNumber === selfNumber && targetNumber === selfNumber;
+    const heartOptions = {
+      icons: ACTIVITY_ATMOSPHERE_HEARTS,
+      fallbackToPlayer: false,
+      countMin: 2,
+      countMax: 4,
+    };
+
+    if (isSelfActivity) {
+      atmosphereMessages.add(data);
+      spawnAtmosphereForMember(selfNumber, heartOptions);
+      return true;
+    }
+
+    const otherNumber = senderNumber === selfNumber ? targetNumber : senderNumber;
+    const tier = getActivityRelationTier(otherNumber);
+    if (tier === "stranger") return true;
+
+    atmosphereMessages.add(data);
+    if (category === "affectionate" && tier === "bonded") {
+      spawnAtmosphereForMember(senderNumber, heartOptions);
+      spawnAtmosphereForMember(targetNumber, heartOptions);
+      return true;
+    }
+
+    spawnAtmosphereForMember(targetNumber, heartOptions);
+    return true;
+  }
+
   function maybeSpawnAtmosphere(data, message) {
     if (!data || data.Type === "Hidden" || atmosphereMessages.has(data)) return;
     const type = data.Type;
-    if (!["Chat", "Whisper", "Emote", "Action", "Activity"].includes(type)) return;
+    if (type === "Activity") {
+      maybeSpawnActivityAtmosphere(data);
+      return;
+    }
+    if (!["Chat", "Whisper", "Emote", "Action"].includes(type)) return;
     const text = String(message || data.Content || "");
     if (!ATMOSPHERE_KEYWORDS.test(text)) return;
     atmosphereMessages.add(data);
     spawnAtmosphereForMember(data.Sender);
   }
 
-  function spawnAtmosphereForMember(sender) {
+  function spawnAtmosphereForMember(sender, options = {}) {
     if (document.hidden) return;
     const memberNumber = memberNumberOf(sender);
     const now = Date.now();
     const currentAnchor = characterAnchors.get(memberNumber);
+    const allowFallback = options.fallbackToPlayer !== false;
     const anchor = currentAnchor && now - currentAnchor.time <= 3000
-      ? currentAnchor : characterAnchors.get(memberNumberOf(W.Player));
+      ? currentAnchor
+      : (allowFallback ? characterAnchors.get(memberNumberOf(W.Player)) : null);
     if (!anchor || now - anchor.time > 3000) return;
 
     const zoom = clamp(Number(anchor.zoom) || 1, 0.35, 1.5);
     const baseCharX = Number.isFinite(anchor.charX) ? anchor.charX : anchor.x - 250 * zoom;
     const baseCharY = Number.isFinite(anchor.charY) ? anchor.charY : anchor.y - 65 * zoom;
     const centerX = baseCharX + 250 * zoom;
-    const icons = ["\uD83D\uDC3E", "\uD83D\uDC97", "\uD83D\uDC95"];
-    const count = 1 + Math.floor(Math.random() * 3);
+    const icons = Array.isArray(options.icons) && options.icons.length
+      ? options.icons
+      : ["\uD83D\uDC3E", "\uD83D\uDC97", "\uD83D\uDC95"];
+    const countMin = Math.max(1, Number(options.countMin) || 1);
+    const countMax = Math.max(countMin, Number(options.countMax) || 3);
+    const count = countMin + Math.floor(Math.random() * (countMax - countMin + 1));
     for (let i = 0; i < count; i++) {
       const side = (i % 2 === 0 ? -1 : 1) * (Math.random() < 0.18 ? -1 : 1);
       const offsetX = side * (68 + Math.random() * 58) * zoom + (Math.random() - 0.5) * 18 * zoom;

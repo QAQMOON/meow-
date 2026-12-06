@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Bondage Club Neko Chat Enhancer
 // @namespace    https://penyo.ru/
-// @version      2.13.6
+// @version      2.13.7
 // @description  Bondage Club 猫娘消息转换、聊天室美化、猫爪表情雨和动作快捷轮盘
 // @author       Penyo (Modified)
 // @match        *://www.bondageprojects.com/club_game*
@@ -39,7 +39,7 @@
   }
   W.__BCNekoEnhancerRuntimeActive = true;
   const BOOTSTRAP = W.BCNekoBootstrap && typeof W.BCNekoBootstrap === "object" ? W.BCNekoBootstrap : {};
-  const UI_MESSAGES = {"zh-CN":{"locale.name":"简体中文","toast.kaomojiUsageReset":"猫猫颜文字记忆已清空喵~","toast.privateMessage":"悄悄喵~ 有私聊来了！","toast.newMessage":"喵~ 新消息来啦！","toast.chatMissing":"还没找到聊天框，进入聊天室后再点喵~","toast.kaomojiInserted":"猫猫颜文字已插入喵~","toast.modeEnabled":"猫娘模式开启喵~","toast.modeDisabled":"猫娘模式已关闭","toast.actionCopied":"动作已复制，进聊天室后可直接发送喵~","toast.actionUnavailable":"当前姿势暂时做不了这个动作喵~","toast.actionUnavailableReason":"当前无法执行：{reason}","toast.composerUnavailable":"这个动作还没有编排器内容，仍可单击随机发送喵~","toast.composerFavorited":"已收藏这个动作组合喵~","toast.composerUnfavorited":"已取消收藏这个动作组合","toast.actionLibraryManaged":"动作库现在从 GitHub JSON 管理喵~","toast.mainHoldHint":"按住主猫猫 10 秒可切换猫娘模式喵~","toast.actionWheelHint":"点击动作猫猫可展开动作轮盘喵~","toast.themeChanged":"已切换到{theme}主题喵~","ui.mainButton.title":"展开猫猫菜单，按住可拖动，长按 10 秒切换猫娘模式","ui.kaomojiButton.open":"打开猫猫颜文字，长按 2 秒展开","ui.kaomojiButton.close":"收起猫猫颜文字","ui.kaomojiPicker.label":"猫猫颜文字选择器","ui.kaomojiGroup.show":"显示{group}颜文字","ui.kaomojiUsage.count":"{face} · 已使用 {count} 次","ui.mode.enable":"开启猫娘模式","ui.mode.disable":"关闭猫娘模式","ui.wheel.open":"展开动作轮盘","ui.wheel.close":"收起动作轮盘","settings.button":"猫娘设置","settings.back":"返回","settings.header":"猫 娘 聊 天 室 增 强","settings.uiLocale.button":"界面：{locale}","settings.uiLocale.auto":"自动","settings.uiLocale.tooltip":"切换界面语言：自动、简体中文、English","settings.contentLocale.button":"输出：{locale}","settings.contentLocale.zh-CN":"中文","settings.contentLocale.en":"English","settings.contentLocale.tooltip":"切换动作、猫娘语气和颜文字分类语言","toast.contentLocaleChanged":"猫娘输出语言已切换为{locale}喵~","settings.title.tone":"猫娘语气转换","settings.title.chat":"聊天相关","settings.title.notifications":"通知与提醒","settings.title.behavior":"行为设置","settings.title.theme":"主题设置","settings.enabled.title":"猫娘模式（enabled）","settings.enabled.on":"当前会转换语气并启用装饰～","settings.enabled.off":"当前暂停转换，只保留设置入口～","settings.nyanChance.title":"语气词插入概率（nyanChance）","settings.nyanChance.description":"控制句尾语气词出现的概率（0~100%）","settings.nyanChance.preview":"语气词让聊天更可爱哦～","settings.target.title":"互动目标模式","settings.target.description":"自动：优先当前选中角色，其次聊天目标。","settings.target.auto":"自动目标","settings.target.picker":"手动选择","settings.target.self":"仅自己","settings.actions.button":"动作库","settings.actions.source":"从 GitHub 动作库加载；","settings.actions.fallback":"失败时将使用缓存或内置动作。","settings.theme.choose":"选择你喜欢的主题颜色","settings.theme.saved":"主题设置将立即生效并保存","theme.sakura":"樱粉","theme.mint":"薄荷","theme.sky":"天空","theme.cream":"奶油","theme.lavender":"薰衣草","theme.tea":"白茶","settings.convertOutgoing.title":"转换发送语气（convertOutgoing）","settings.convertOutgoing.description":"发送的消息自动转换为猫娘语气～","settings.convertDisplayed.title":"转换显示语气（convertDisplayed）","settings.convertDisplayed.description":"接收的消息也会变成猫娘语气哦～","settings.decorateChat.title":"聊天室美化（decorateChat）","settings.decorateChat.description":"美化聊天界面，添加猫娘风格装饰～","settings.rainOnSend.title":"猫爪表情雨（rainOnSend）","settings.rainOnSend.description":"发送消息时，下起猫爪表情雨～","settings.quickWheel.title":"动作快捷轮盘（quickWheel）","settings.quickWheel.description":"右下角显示抱抱、摸头、喂食动作～","settings.notifyIncoming.title":"新消息通知（notifyIncoming）","settings.notifyIncoming.description":"有新消息时显示通知提醒～","common.none":"无","common.on":"开","common.off":"关","common.enabled":"开启","common.disabled":"关闭","common.yes":"有","common.no":"无","common.registered":"已注册","common.unregistered":"未注册","common.collapsed":"已收起","common.expanded":"已展开","common.armed":"已准备","common.idle":"未启用","speech.normal":"正常","speech.gag.light":"轻堵嘴","speech.gag.medium":"中堵嘴","speech.gag.heavy":"重堵嘴","peer.self":"猫娘插件 v{version}","peer.other":"猫娘 v{version}","status.capability":"手:{hands} | 嘴:{mouth} | 移动:{move} | 够到:{reach} | 姿态:{posture}","status.capability.available":"可用","status.capability.limited":"受限","status.capability.move":"可","status.posture.normal":"正常","status.posture.kneeling":"跪姿","status.posture.lying":"躺下","status.posture.suspended":"悬吊","status.posture.restrained":"束缚","status.posture.helpless":"无助","status.lines":["[猫娘状态] Bondage Club Neko Chat Enhancer v{version}（{channel}）","猫娘模式：{enabled}","发送转换：{outgoing} | 显示转换：{displayed}","聊天装饰：{decorate} | 发送猫爪雨：{rain} | 新消息提醒：{notify}","堵嘴说话：{speech}{gagSuffix}","主题：{theme}","动作目标：{targetMode}","当前选中：{selectedTarget} | 可互动目标：{actionTargetCount}","动作库：{activeActions}/{enabledActions} 当前可用 | 过滤：{filteredActions} | 缓存：{actionCache} | v{actionVersion}","动作能力：{capability}","颜文字：{kaomojiItems} 个 | 分组：{visibleGroups}/{totalGroups} | 缓存：{kaomojiCache}","同插件玩家：{peerCount} | SDK：{sdk} | hooks：{hooks}","命令注册：{commands}","逃脱辅助：pick {pick} | goddess {goddess}（单次生效）","猫猫菜单：{menu} | 快捷动作：{quickWheel}"],"status.command.registered":"已注册（{source}）","channel.stable":"正式版","channel.dev":"测试版","channel.bug":"Bug 版","status.command.fallback":"输入拦截兜底","status.pick.inactive":"未开启","escape.toast.pickTimeout":"猫猫单件移除已超时。","escape.toast.pickArmed":"猫猫单件移除已准备：请点击一个自己的物品栏位。","escape.toast.pickRemoved":"猫猫已移除 {group}。","escape.toast.unlocked":"猫猫已解锁 {count} 件束缚物品。","escape.toast.noLocked":"没有找到已上锁的束缚物品。","escape.toast.boostUnavailable":"当前环境无法启用逃脱技能强化。","escape.toast.boostActive":"逃脱技能强化已启用 1 小时。","escape.toast.leaveUnavailable":"当前环境无法立即离开房间。","escape.toast.goddessEnabled":"猫猫女神庇佑已触发（单次解锁降难 + 1 小时技能强化，非持续免绑）。","escape.toast.goddessDisabled":"猫猫女神状态标记已重置（单次效果不会持续自动解绑）。","escape.toast.easyChanged":"已将 {count} 件束缚物品的难度降低 {amount}。","escape.toast.easyNone":"没有找到可调整难度的束缚物品。","escape.statusLines":["[猫猫逃脱辅助]","女神模式（单次生效）：{goddess}","单件移除：{pick}","说明：goddess on 仅在执行当下立即解锁并降难一次（附带单次 1 小时技能 +10），不会持续自动解绑后续新束缚。","命令：","/neko escape release | unlock | boost | leave | goddess on | goddess off | status","/neko easy 99","/neko pick"],"escape.helpLines":["[猫猫逃脱辅助]","/neko escape release     - 解锁自己当前所有已上锁的束缚物品","/neko escape unlock      - release 的别名","/neko escape boost       - 逃脱相关技能 +5，持续 1 小时","/neko escape leave       - 立即离开当前房间","/neko escape goddess on  - 单次强力脱困（立即解锁并降难当前束缚 + 单次 1 小时技能 +10，非持续免绑）","/neko escape goddess off - 重置女神模式状态标记","/neko escape status      - 查看逃脱辅助状态","/neko easy 99            - 将当前大部分束缚物品难度降低 99","/neko pick               - 进入 5 秒单件物品移除模式"],"help.rp":["[猫娘帮助 / rp]","这一类用于猫娘 RP 语气和输出风格。","正式版暂不提供 /neko rp 切换指令，主要使用普通猫娘转换。","Bug 版提供独立 RP 人设切换，测试版提供状态和灵感系统。","堵嘴状态会在 RP 转换之后再做压制，保留人设味道。"],"help.action":["[猫娘帮助 / action]","右下角动作猫猫可快速发送抱抱、摸头、喂食、贴贴、亲亲。","当前目标模式：{targetMode}","左键优先对当前选中目标生效，菜单展开后可快捷使用。"],"help.emoji":["[猫娘帮助 / emoji]","颜文字猫猫可点击插入，长按打开颜文字选择器。","颜文字库会远程加载，分类更新后刷新即可生效。"],"help.mode":["[猫娘帮助 / mode]","主猫猫长按 10 秒可切换猫娘模式。","堵嘴说话联动会根据当前堵嘴程度自动压缩句子。","发送转换、接收显示转换、聊天室美化都可在猫娘设置页调整。"],"help.theme":["[猫娘帮助 / theme]","当前主题：{theme}","可用主题：{themes}","主题可在扩展组件设置页内切换。"],"help.spark":["[猫娘帮助 / spark]","测试版可用：/neko spark 会根据最近聊天、选中目标和角色状态生成 RP 灵感短句。","正式版当前未启用 spark 生成器，建议在测试版验证稳定后再合入。"],"help.voice":["[猫娘帮助 / voice]","测试版可用：/neko voice <text> 本地触发 NekoVoice，[NekoVoice] <text> 可从聊天内触发。","效果包括 *mew* / *purr* / *nyaa* 视觉声效、粉色闪光、声波圈、弹幕口癖和气息粒子。","正式版当前未启用 NekoVoice，避免视觉干扰过强。"],"help.reactions":["[猫娘帮助 / reactions]","测试版可用：/neko reactions 查看互动功能类目，/neko reactions <keyword> 搜索触发类目。","功能包括敏感部位反应、对方互动反应、角色状态反应和粒子反馈。","正式版当前保留基础动作轮盘，未启用 101 个测试互动类目。"],"help.mood":["[猫娘帮助 / mood]","测试版可用：/neko mood 查看状态，也可手动切换高兴、伤心、高冷、黏人、困困等状态。","状态会影响语气尾巴、粒子和互动反应。","正式版当前未启用状态持续系统。"],"help.systems":["[猫娘帮助 / systems]","测试版可用：/neko systems 或 /neko profile 查看敏感度档案、关系温度计、持续状态和事件计数。","敏感度：ear / tail / nape / chin / belly 会随互动累积。","关系温度：对方和你互动越多，warmth/trust/familiar 越高。","正式版当前未启用这些实验系统。"],"help.status":["[猫娘帮助 / status]","使用 /neko status 可查看插件开关、转换开关、聊天装饰、堵嘴说话档位、主题和动作目标。","还会显示动作库、颜文字库、当前选中目标、同插件玩家、SDK/hooks 和逃脱辅助状态。"],"help.main":["[猫娘命令帮助] /neko help <分类>","正式版可用：rp / action / emoji / mode / theme / status / escape","测试版说明：spark / voice / reactions / mood / systems","快捷例子：/neko help status | /neko help action | /neko status"],"command.description":"Bondage Club 猫娘增强命令。","targetPicker.title":"选择互动对象","targetPicker.self":"自己","wheel.actionTooltip":"{label}\n左键随机动作，右键选择目标","wheel.actionComposerTooltip":"{label}\n单击随机发送，长按 3 秒打开动作编排器，右键选择目标","composer.title":"动作编排器","composer.subtitle":"用受限制的自然片段编排动作；预览确认后才会发送","composer.close":"关闭动作编排器","composer.recent":"最近组合","composer.dice":"随机组合","composer.favorites":"收藏的动作组合","composer.noFavorites":"暂无收藏","composer.loadFavorite":"载入收藏","composer.field.action":"动作","composer.field.mood":"情绪","composer.field.style":"风格","composer.field.target":"目标","composer.field.extra":"附加","composer.target.auto":"自动（当前选中）","composer.target.self":"自己","composer.target.none":"无目标","composer.preview":"预览","composer.previewUnavailable":"当前组合暂时无法生成预览","composer.reroll":"换一句","composer.favorite":"收藏组合","composer.unfavorite":"取消收藏","composer.send":"发送","composer.unavailableTitle":"当前无法执行“{action}”","composer.alternatives":"可改用：{actions}","composer.requirement.hands":"需要可以使用双手","composer.requirement.mouth":"需要嘴部可以自由活动","composer.requirement.reach":"需要能够接近目标","composer.requirement.mobility":"需要能够移动","composer.requirement.gag":"当前堵嘴等级过高","composer.requirement.separator":"、","kaomoji.all":"全部","settings.nyanChance.sample":"喵～","dev.firstHint.title":"可用指令：","dev.firstHint.command":"/neko help 获取猫娘插件说明喵~","dev.suggestions.title":"猫猫回应建议","dev.suggestions.insertTitle":"点一下填入聊天框","dev.suggestions.chatMissing":"还没找到聊天框喵。","dev.suggestions.inserted":"把小回应放进聊天框啦喵。","dev.tailMeter.title":"尾巴心情 {count}/{max} | 习惯尾巴：{tail} | 动作偏好：{style}","dev.tailMeter.burst":"尾巴开心地晃个不停喵~","dev.tailMeter.burstReason":"尾巴开心地晃个不停喵，{reason}~","dev.affectionReactions":["猫耳轻轻抖了抖喵。","尾巴没忍住晃了一下喵。","心口像被轻轻蹭了一下喵。"],"dev.feature.triggered":"{label}：{effect} 喵~","dev.sceneList.header":["[猫娘场景功能包]","总数：{total} | 搜索：{query} | 命中：{matches}","用法：/neko spark <关键词>，例如 link / tail / aftercare / maid / 蒙眼"],"dev.featureList.header":["[猫娘互动功能类目]","总数：{total} | 当前状态：{mood} | 搜索：{query} | 命中：{matches}","用法：/neko mood 高兴 | 伤心 | 高冷 | 黏人 | 困困 | 女仆"],"dev.list.more":"... 还有 {count} 项，请加关键词继续筛选。","dev.mood.status":["[猫娘状态]","当前：{mood}","可用：高兴 / 伤心 / 高冷 / 黏人 / 困困 / 女仆 / 公主 / 护士"],"dev.mood.unknown":["[猫娘状态]","未知状态：{mood}","可用：高兴 / 伤心 / 高冷 / 黏人 / 困困 / 女仆 / 公主 / 护士"],"dev.mood.changed":"猫娘状态已切换：{mood}","dev.spark.disabled":["[猫娘灵感]","场景灵感系统当前关闭。","使用 /neko spark on 开启，/neko spark off 关闭。"],"dev.spark.added":"猫娘灵感已经放到快捷建议里喵~","dev.spark.empty":["[猫娘灵感]","暂时没有可用灵感，先选中一个目标或等聊天内容多一点喵。"],"dev.toggle.replySuggestions":"回应建议","dev.toggle.sceneSpark":"场景灵感","dev.toggle.changed":"{label}已切换为{state}。","dev.toggle.enabled":["[猫娘开关]","{label}：开启","关闭：/neko {command} off"],"dev.toggle.disabled":["[猫娘开关]","{label}：关闭","开启：/neko {command} on"],"dev.toggle.status":["[猫娘开关]","{label}：{state}","用法：/neko {command} on | off | status"],"dev.voice.queued":"NekoVoice 已加入队列。","dev.system.lines":["[Neko systems]","敏感度：ear={ear} tail={tail} nape={nape} chin={chin} belly={belly}","状态：{mood} source={source} 剩余={seconds}s","计数：events={events} reactions={reactions} voice={voice}","关系：{relations}","命令：/neko systems | /neko profile | /neko reactions <keyword> | /neko voice <text>"],"dev.status.experimental":["测试系统：灵感记忆 {memory}/{memoryMax} | 灵感包 {packs} | 互动功能 {features}","回应建议：{suggestions} | 场景灵感：{spark} | 当前状态：{mood}","事件：{events} | 关系：{relations} | NekoVoice 队列：{voiceQueue}/{voiceMax}"],"dev.init.complete":"测试版初始化完成","help.suggest":["[猫娘帮助 / suggest]","回应建议默认关闭。","使用 /neko suggest on 开启自动回应建议。","使用 /neko suggest off 关闭并隐藏建议面板。"],"bug.rp.builtin":"内置语言包","bug.rp.enabled":"Bug RP 已开启：{tone}","bug.rp.disabled":"Bug RP 已关闭。","bug.rp.changed":"Bug RP 人设已切换：{tone}","bug.rp.unknown":["[Bug RP]","未知人设：{tone}","可用 ID：{tones}"],"bug.rp.status":["[Bug RP 状态]","开关：{enabled}","当前人设：{tone}","输出语言：{locale}","词库：{library}","可用 ID：{tones}"],"bug.rp.help":["[猫娘帮助 / rp]","/neko rp on | off | status","/neko rp <人设 ID>，可用：{tones}","界面说明跟随 UI 语言；人设输出、动作和后缀跟随输出语言。","中文输出优先使用远程 RP 词库，英文输出使用内置英文人设。"],"bug.status.rp":["Bug RP：{enabled} | 人设：{tone} | 输出：{locale} | 词库：{library}"],"bug.init.complete":"Bug 版初始化完成","status.goddess.used":"已触发","status.goddess.idle":"未触发"},"en":{"locale.name":"English","toast.kaomojiUsageReset":"Kaomoji usage history cleared, meow~","toast.privateMessage":"Psst meow~ Private message incoming!","toast.newMessage":"Meow~ New message arrived!","toast.chatMissing":"Chat box not found. Try again after entering a chat room, meow~","toast.kaomojiInserted":"Catgirl kaomoji inserted, meow~","toast.modeEnabled":"Catgirl mode enabled, meow~","toast.modeDisabled":"Catgirl mode disabled","toast.actionCopied":"Action copied. Enter a chat room to send it directly, meow~","toast.actionUnavailable":"Your current pose cannot perform this action, meow~","toast.actionUnavailableReason":"This action is unavailable: {reason}","toast.composerUnavailable":"This action has no composer content yet. You can still click it for a random line, meow~","toast.composerFavorited":"Action combination saved to favorites, meow~","toast.composerUnfavorited":"Action combination removed from favorites","toast.actionLibraryManaged":"The action library is managed through GitHub JSON, meow~","toast.mainHoldHint":"Hold the main catgirl button for 10 seconds to toggle catgirl mode, meow~","toast.actionWheelHint":"Click the action catgirl button to expand the action wheel, meow~","toast.themeChanged":"Switched to the {theme} theme, meow~","ui.mainButton.title":"Expand the catgirl menu, drag to move, or hold for 10 seconds to toggle catgirl mode","ui.kaomojiButton.open":"Open catgirl kaomoji, hold for 2 seconds to expand","ui.kaomojiButton.close":"Close catgirl kaomoji","ui.kaomojiPicker.label":"Catgirl kaomoji picker","ui.kaomojiGroup.show":"Show {group} kaomoji","ui.kaomojiUsage.count":"{face} · used {count} times","ui.mode.enable":"Enable catgirl mode","ui.mode.disable":"Disable catgirl mode","ui.wheel.open":"Expand action wheel","ui.wheel.close":"Collapse action wheel","settings.button":"Neko settings","settings.back":"Back","settings.header":"NEKO CHAT ENHANCER","settings.uiLocale.button":"UI: {locale}","settings.uiLocale.auto":"Auto","settings.uiLocale.tooltip":"Switch UI language: Auto, Simplified Chinese, or English","settings.contentLocale.button":"Output: {locale}","settings.contentLocale.zh-CN":"Chinese","settings.contentLocale.en":"English","settings.contentLocale.tooltip":"Switch action, catgirl tone, and kaomoji-category language","toast.contentLocaleChanged":"Catgirl output language switched to {locale}, meow~","settings.title.tone":"Catgirl tone conversion","settings.title.chat":"Chat features","settings.title.notifications":"Notifications","settings.title.behavior":"Behavior settings","settings.title.theme":"Theme settings","settings.enabled.title":"Catgirl mode (enabled)","settings.enabled.on":"Tone conversion and decorations are active.","settings.enabled.off":"Conversion is paused; the settings entry remains available.","settings.nyanChance.title":"Tone suffix chance (nyanChance)","settings.nyanChance.description":"Controls the chance of adding a catgirl suffix (0–100%).","settings.nyanChance.preview":"Tone suffixes make chat more playful.","settings.target.title":"Interaction target mode","settings.target.description":"Auto prioritizes the selected character, then the current chat target.","settings.target.auto":"Automatic","settings.target.picker":"Manual pick","settings.target.self":"Self only","settings.actions.button":"Action library","settings.actions.source":"Loads from the GitHub action library.","settings.actions.fallback":"Falls back to cache or built-in actions if loading fails.","settings.theme.choose":"Choose your preferred theme color","settings.theme.saved":"Theme changes apply immediately and are saved","theme.sakura":"Sakura","theme.mint":"Mint","theme.sky":"Sky","theme.cream":"Cream","theme.lavender":"Lavender","theme.tea":"White Tea","settings.convertOutgoing.title":"Outgoing tone conversion (convertOutgoing)","settings.convertOutgoing.description":"Automatically rewrites sent messages in a catgirl tone.","settings.convertDisplayed.title":"Displayed tone conversion (convertDisplayed)","settings.convertDisplayed.description":"Also rewrites received chat messages in a catgirl tone.","settings.decorateChat.title":"Chat room styling (decorateChat)","settings.decorateChat.description":"Adds catgirl-themed styling and decorative touches.","settings.rainOnSend.title":"Paw reaction rain (rainOnSend)","settings.rainOnSend.description":"Drops a paw-and-heart effect when you send a message.","settings.quickWheel.title":"Quick action wheel (quickWheel)","settings.quickWheel.description":"Shows Hug, Pat, Feed, Cuddle, and Kiss actions in the corner.","settings.notifyIncoming.title":"New message notice (notifyIncoming)","settings.notifyIncoming.description":"Shows a small notification when a new message arrives.","common.none":"none","common.on":"on","common.off":"off","common.enabled":"enabled","common.disabled":"disabled","common.yes":"yes","common.no":"no","common.registered":"registered","common.unregistered":"not registered","common.collapsed":"collapsed","common.expanded":"expanded","common.armed":"armed","common.idle":"idle","speech.normal":"normal","speech.gag.light":"lightly gagged","speech.gag.medium":"moderately gagged","speech.gag.heavy":"heavily gagged","peer.self":"Neko plugin v{version}","peer.other":"Neko v{version}","status.capability":"Hands: {hands} | Mouth: {mouth} | Move: {move} | Reach: {reach} | Posture: {posture}","status.capability.available":"available","status.capability.limited":"limited","status.capability.move":"yes","status.posture.normal":"normal","status.posture.kneeling":"kneeling","status.posture.lying":"lying","status.posture.suspended":"suspended","status.posture.restrained":"restrained","status.posture.helpless":"helpless","status.lines":["[Neko status] Bondage Club Neko Chat Enhancer v{version} ({channel})","Catgirl mode: {enabled}","Outgoing conversion: {outgoing} | Display conversion: {displayed}","Chat styling: {decorate} | Paw rain: {rain} | Message notice: {notify}","Gag speech: {speech}{gagSuffix}","Theme: {theme}","Action target: {targetMode}","Selected target: {selectedTarget} | Available targets: {actionTargetCount}","Action library: {activeActions}/{enabledActions} available | Filtered: {filteredActions} | Cache: {actionCache} | v{actionVersion}","Action capability: {capability}","Kaomoji: {kaomojiItems} | Groups: {visibleGroups}/{totalGroups} | Cache: {kaomojiCache}","Plugin peers: {peerCount} | SDK: {sdk} | hooks: {hooks}","Command registration: {commands}","Escape helper: pick {pick} | goddess {goddess} (one-shot)","Cat menu: {menu} | Quick actions: {quickWheel}"],"status.command.registered":"registered ({source})","channel.stable":"stable","channel.dev":"dev","channel.bug":"bug","status.command.fallback":"input interception fallback","status.pick.inactive":"inactive","escape.toast.pickTimeout":"Neko single-item removal timed out.","escape.toast.pickArmed":"Neko single-item removal armed: click one of your item slots.","escape.toast.pickRemoved":"Neko removed {group}.","escape.toast.unlocked":"Neko unlocked {count} restraint item(s).","escape.toast.noLocked":"No locked restraint items were found.","escape.toast.boostUnavailable":"Escape skill boost is unavailable here.","escape.toast.boostActive":"Escape skill boost is active for 1 hour.","escape.toast.leaveUnavailable":"Leaving the room immediately is unavailable here.","escape.toast.goddessEnabled":"Neko goddess aid triggered (one-time unlock, difficulty drop & 1h boost; not continuous).","escape.toast.goddessDisabled":"Neko goddess status flag cleared (one-time effect does not auto-unlock new restraints).","escape.toast.easyChanged":"Lowered the difficulty of {count} restraint item(s) by {amount}.","escape.toast.easyNone":"No restraint items were available for difficulty adjustment.","escape.statusLines":["[Neko escape helper]","Goddess mode (one-shot): {goddess}","Single-item removal: {pick}","Note: goddess on applies once immediately (unlocks/lowers current restraints + one-time 1h +10 skill boost) and does not continuously auto-unlock new restraints.","Commands:","/neko escape release | unlock | boost | leave | goddess on | goddess off | status","/neko easy 99","/neko pick"],"escape.helpLines":["[Neko escape helper]","/neko escape release     - unlock every currently locked restraint item on yourself","/neko escape unlock      - alias of release","/neko escape boost       - +5 to escape-related skills for 1 hour","/neko escape leave       - leave the current room immediately","/neko escape goddess on  - one-time rescue (unlocks & lowers current restraints + one-time 1h +10 boost; not continuous)","/neko escape goddess off - clear the goddess status flag","/neko escape status      - view escape helper status","/neko easy 99            - lower most current restraint difficulties by 99","/neko pick               - enter 5-second single-item removal mode"],"help.rp":["[Neko help / rp]","This section covers catgirl RP tone and output style.","The stable build does not provide /neko rp switching; it mainly uses standard catgirl conversion.","The bug build provides separate RP personas, while the dev build provides state and inspiration systems.","Gag speech is applied after tone conversion so the character flavor remains readable."],"help.action":["[Neko help / action]","Use the action cat button for quick Hug, Pat, Feed, Cuddle, and Kiss actions.","Current target mode: {targetMode}","Left-click prioritizes the selected target; expand the menu for quick access."],"help.emoji":["[Neko help / emoji]","Click the kaomoji cat to insert a face; hold it to open the kaomoji picker.","The kaomoji library loads remotely, so category updates apply after refreshing the game."],"help.mode":["[Neko help / mode]","Hold the main cat button for 10 seconds to toggle catgirl mode.","Gag speech automatically compresses messages based on the current gag level.","Outgoing conversion, displayed conversion, and chat styling can be adjusted in Neko settings."],"help.theme":["[Neko help / theme]","Current theme: {theme}","Available themes: {themes}","Themes can be switched from the extension settings page."],"help.spark":["[Neko help / spark]","Available in dev: /neko spark generates short RP ideas from recent chat, the selected target, and character state.","The stable build does not currently enable the spark generator."],"help.voice":["[Neko help / voice]","Available in dev: /neko voice <text> triggers NekoVoice locally; [NekoVoice] <text> can trigger it from chat.","Effects include *mew* / *purr* / *nyaa* visuals, pink flashes, sound-wave rings, captions, and breath particles.","The stable build does not currently enable NekoVoice to avoid excessive visual noise."],"help.reactions":["[Neko help / reactions]","Available in dev: /neko reactions lists interaction categories; /neko reactions <keyword> searches them.","Features include sensitive-zone responses, partner interactions, character-state reactions, and particles.","Stable keeps the basic action wheel and does not enable the 101 experimental interaction categories."],"help.mood":["[Neko help / mood]","Available in dev: /neko mood shows state and can switch between happy, sad, aloof, clingy, sleepy, and more.","Mood affects tone tails, particles, and interaction responses.","The stable build does not currently enable persistent mood state."],"help.systems":["[Neko help / systems]","Available in dev: /neko systems or /neko profile shows sensitivity, relationship warmth, persistent state, and event counts.","Sensitivity for ear / tail / nape / chin / belly accumulates through interactions.","More interaction raises warmth, trust, and familiarity with that person.","The stable build does not currently enable these experimental systems."],"help.status":["[Neko help / status]","Use /neko status to view plugin switches, conversions, chat styling, gag speech, theme, and action targeting.","It also shows action and kaomoji libraries, selected targets, plugin peers, SDK/hooks, and escape-helper state."],"help.main":["[Neko command help] /neko help <section>","Stable sections: rp / action / emoji / mode / theme / status / escape","Dev documentation: spark / voice / reactions / mood / systems","Quick examples: /neko help status | /neko help action | /neko status"],"command.description":"Bondage Club Neko Chat Enhancer commands.","targetPicker.title":"Choose an interaction target","targetPicker.self":"Self","wheel.actionTooltip":"{label}\nLeft-click for a random action; right-click to choose a target","wheel.actionComposerTooltip":"{label}\nClick to send a random action, hold for 3 seconds to open the composer, or right-click to choose a target","composer.title":"Action Composer","composer.subtitle":"Build natural actions from compatible pieces; nothing is sent until you confirm the preview","composer.close":"Close action composer","composer.recent":"Recent combination","composer.dice":"Random combination","composer.favorites":"Favorite action combinations","composer.noFavorites":"No favorites yet","composer.loadFavorite":"Load favorite","composer.field.action":"Action","composer.field.mood":"Mood","composer.field.style":"Style","composer.field.target":"Target","composer.field.extra":"Extra","composer.target.auto":"Auto (current selection)","composer.target.self":"Self","composer.target.none":"No target","composer.preview":"Preview","composer.previewUnavailable":"A preview cannot be generated for this combination","composer.reroll":"Another line","composer.favorite":"Favorite combination","composer.unfavorite":"Remove favorite","composer.send":"Send","composer.unavailableTitle":"Cannot perform “{action}” right now","composer.alternatives":"Available alternatives: {actions}","composer.requirement.hands":"both hands must be usable","composer.requirement.mouth":"the mouth must be free","composer.requirement.reach":"the target must be reachable","composer.requirement.mobility":"movement is required","composer.requirement.gag":"the current gag level is too high","composer.requirement.separator":", ","kaomoji.all":"All","settings.nyanChance.sample":"Meow~","dev.firstHint.title":"Available command:","dev.firstHint.command":"/neko help shows the Neko Enhancer guide, meow~","dev.suggestions.title":"Neko reply suggestions","dev.suggestions.insertTitle":"Click to insert into chat","dev.suggestions.chatMissing":"The chat input is not available yet, meow.","dev.suggestions.inserted":"The reply was placed in the chat input, meow.","dev.tailMeter.title":"Tail mood {count}/{max} | Habit ending: {tail} | Action style: {style}","dev.tailMeter.burst":"Her tail cannot stop swaying happily, meow~","dev.tailMeter.burstReason":"Her tail cannot stop swaying happily—{reason}, meow~","dev.affectionReactions":["Her cat ears twitch softly, meow.","Her tail sways before she can stop it, meow.","The affection brushes warmly against her heart, meow."],"dev.feature.triggered":"{label}: {effect}, meow~","dev.sceneList.header":["[Neko scene packs]","Total: {total} | Query: {query} | Matches: {matches}","Usage: /neko spark <keyword>, for example link / tail / aftercare / maid / blindfold"],"dev.featureList.header":["[Neko interaction features]","Total: {total} | Current mood: {mood} | Query: {query} | Matches: {matches}","Usage: /neko mood happy | sad | cool | clingy | sleepy | maid"],"dev.list.more":"... {count} more items; add a keyword to narrow the list.","dev.mood.status":["[Neko mood]","Current: {mood}","Available: happy / sad / cool / clingy / sleepy / maid / princess / nurse"],"dev.mood.unknown":["[Neko mood]","Unknown mood: {mood}","Available: happy / sad / cool / clingy / sleepy / maid / princess / nurse"],"dev.mood.changed":"Neko mood changed to {mood}","dev.spark.disabled":["[Neko scene spark]","The scene spark system is currently disabled.","Use /neko spark on to enable it or /neko spark off to disable it."],"dev.spark.added":"Neko scene ideas were added to the quick suggestions, meow~","dev.spark.empty":["[Neko scene spark]","No idea is available yet. Select a target or wait for more chat context."],"dev.toggle.replySuggestions":"Reply suggestions","dev.toggle.sceneSpark":"Scene spark","dev.toggle.changed":"{label} is now {state}.","dev.toggle.enabled":["[Neko switch]","{label}: on","Disable with /neko {command} off"],"dev.toggle.disabled":["[Neko switch]","{label}: off","Enable with /neko {command} on"],"dev.toggle.status":["[Neko switch]","{label}: {state}","Usage: /neko {command} on | off | status"],"dev.voice.queued":"NekoVoice was added to the queue.","dev.system.lines":["[Neko systems]","Sensitivity: ear={ear} tail={tail} nape={nape} chin={chin} belly={belly}","Mood: {mood} source={source} remaining={seconds}s","Counters: events={events} reactions={reactions} voice={voice}","Relations: {relations}","Commands: /neko systems | /neko profile | /neko reactions <keyword> | /neko voice <text>"],"dev.status.experimental":["Experimental systems: scene memory {memory}/{memoryMax} | scene packs {packs} | interactions {features}","Reply suggestions: {suggestions} | Scene spark: {spark} | Mood: {mood}","Events: {events} | Relations: {relations} | NekoVoice queue: {voiceQueue}/{voiceMax}"],"dev.init.complete":"dev runtime initialization complete","help.suggest":["[Neko help / suggest]","Reply suggestions are disabled by default.","Use /neko suggest on to enable automatic reply suggestions.","Use /neko suggest off to disable and hide the suggestion panel."],"bug.rp.builtin":"embedded locale pack","bug.rp.enabled":"Bug RP enabled: {tone}","bug.rp.disabled":"Bug RP disabled.","bug.rp.changed":"Bug RP persona changed to {tone}","bug.rp.unknown":["[Bug RP]","Unknown persona: {tone}","Available IDs: {tones}"],"bug.rp.status":["[Bug RP status]","Enabled: {enabled}","Persona: {tone}","Output language: {locale}","Library: {library}","Available IDs: {tones}"],"bug.rp.help":["[Neko help / rp]","/neko rp on | off | status","/neko rp <persona ID>; available: {tones}","Instructions follow the UI language; persona output, actions, and suffixes follow the output language.","Chinese output prefers the remote RP library; English output uses embedded English personas."],"bug.status.rp":["Bug RP: {enabled} | Persona: {tone} | Output: {locale} | Library: {library}"],"bug.init.complete":"bug runtime initialization complete","status.goddess.used":"triggered","status.goddess.idle":"unused"}};
+  const UI_MESSAGES = {"zh-CN":{"locale.name":"简体中文","toast.kaomojiUsageReset":"猫猫颜文字记忆已清空喵~","toast.privateMessage":"悄悄喵~ 有私聊来了！","toast.newMessage":"喵~ 新消息来啦！","toast.chatMissing":"还没找到聊天框，进入聊天室后再点喵~","toast.kaomojiInserted":"猫猫颜文字已插入喵~","toast.modeEnabled":"猫娘模式开启喵~","toast.modeDisabled":"猫娘模式已关闭","toast.actionCopied":"动作已复制，进聊天室后可直接发送喵~","toast.actionUnavailable":"当前姿势暂时做不了这个动作喵~","toast.actionUnavailableReason":"当前无法执行：{reason}","toast.composerUnavailable":"这个动作还没有编排器内容，仍可单击随机发送喵~","toast.composerFavorited":"已收藏这个动作组合喵~","toast.composerUnfavorited":"已取消收藏这个动作组合","toast.actionLibraryManaged":"动作库现在从 GitHub JSON 管理喵~","toast.mainHoldHint":"按住主猫猫 10 秒可切换猫娘模式喵~","toast.actionWheelHint":"点击动作猫猫可展开动作轮盘喵~","toast.themeChanged":"已切换到{theme}主题喵~","ui.mainButton.title":"展开猫猫菜单，按住可拖动，长按 10 秒切换猫娘模式","ui.kaomojiButton.open":"打开猫猫颜文字，长按 2 秒展开","ui.kaomojiButton.close":"收起猫猫颜文字","ui.kaomojiPicker.label":"猫猫颜文字选择器","ui.kaomojiGroup.show":"显示{group}颜文字","ui.kaomojiUsage.count":"{face} · 已使用 {count} 次","ui.mode.enable":"开启猫娘模式","ui.mode.disable":"关闭猫娘模式","ui.wheel.open":"展开动作轮盘","ui.wheel.close":"收起动作轮盘","settings.button":"猫娘设置","settings.back":"返回","settings.header":"猫 娘 聊 天 室 增 强","settings.uiLocale.button":"界面：{locale}","settings.uiLocale.auto":"自动","settings.uiLocale.tooltip":"切换界面语言：自动、简体中文、English","settings.contentLocale.button":"输出：{locale}","settings.contentLocale.zh-CN":"中文","settings.contentLocale.en":"English","settings.contentLocale.tooltip":"切换动作、猫娘语气和颜文字分类语言","toast.contentLocaleChanged":"猫娘输出语言已切换为{locale}喵~","settings.title.tone":"猫娘语气转换","settings.title.chat":"聊天相关","settings.title.notifications":"通知与提醒","settings.title.behavior":"行为设置","settings.title.theme":"主题设置","settings.enabled.title":"猫娘模式（enabled）","settings.enabled.on":"当前会转换语气并启用装饰～","settings.enabled.off":"当前暂停转换，只保留设置入口～","settings.nyanChance.title":"语气词插入概率（nyanChance）","settings.nyanChance.description":"控制句尾语气词出现的概率（0~100%）","settings.nyanChance.preview":"语气词让聊天更可爱哦～","settings.target.title":"互动目标模式","settings.target.description":"自动：优先当前选中角色，其次聊天目标。","settings.target.auto":"自动目标","settings.target.picker":"手动选择","settings.target.self":"仅自己","settings.actions.button":"动作库","settings.actions.source":"从 GitHub 动作库加载；","settings.actions.fallback":"失败时将使用缓存或内置动作。","settings.theme.choose":"选择你喜欢的主题颜色","settings.theme.saved":"主题设置将立即生效并保存","settings.theme.active":"当前使用","theme.sakura":"樱粉","theme.mint":"薄荷","theme.sky":"天空","theme.cream":"奶油","theme.lavender":"薰衣草","theme.tea":"白茶","settings.convertOutgoing.title":"转换发送语气（convertOutgoing）","settings.convertOutgoing.description":"发送的消息自动转换为猫娘语气～","settings.convertDisplayed.title":"转换显示语气（convertDisplayed）","settings.convertDisplayed.description":"接收的消息也会变成猫娘语气哦～","settings.decorateChat.title":"聊天室美化（decorateChat）","settings.decorateChat.description":"美化聊天界面，添加猫娘风格装饰～","settings.rainOnSend.title":"猫爪表情雨（rainOnSend）","settings.rainOnSend.description":"发送消息时，下起猫爪表情雨～","settings.quickWheel.title":"动作快捷轮盘（quickWheel）","settings.quickWheel.description":"右下角显示抱抱、摸头、喂食动作～","settings.notifyIncoming.title":"新消息通知（notifyIncoming）","settings.notifyIncoming.description":"有新消息时显示通知提醒～","common.none":"无","common.on":"开","common.off":"关","common.enabled":"开启","common.disabled":"关闭","common.yes":"有","common.no":"无","common.registered":"已注册","common.unregistered":"未注册","common.collapsed":"已收起","common.expanded":"已展开","common.armed":"已准备","common.idle":"未启用","speech.normal":"正常","speech.gag.light":"轻堵嘴","speech.gag.medium":"中堵嘴","speech.gag.heavy":"重堵嘴","peer.self":"猫娘插件 v{version}","peer.other":"猫娘 v{version}","status.capability":"手:{hands} | 嘴:{mouth} | 移动:{move} | 够到:{reach} | 姿态:{posture}","status.capability.available":"可用","status.capability.limited":"受限","status.capability.move":"可","status.posture.normal":"正常","status.posture.kneeling":"跪姿","status.posture.lying":"躺下","status.posture.suspended":"悬吊","status.posture.restrained":"束缚","status.posture.helpless":"无助","status.lines":["[猫娘状态] Bondage Club Neko Chat Enhancer v{version}（{channel}）","猫娘模式：{enabled}","发送转换：{outgoing} | 显示转换：{displayed}","聊天装饰：{decorate} | 发送猫爪雨：{rain} | 新消息提醒：{notify}","堵嘴说话：{speech}{gagSuffix}","主题：{theme}","动作目标：{targetMode}","当前选中：{selectedTarget} | 可互动目标：{actionTargetCount}","动作库：{activeActions}/{enabledActions} 当前可用 | 过滤：{filteredActions} | 缓存：{actionCache} | v{actionVersion}","动作能力：{capability}","颜文字：{kaomojiItems} 个 | 分组：{visibleGroups}/{totalGroups} | 缓存：{kaomojiCache}","同插件玩家：{peerCount} | SDK：{sdk} | hooks：{hooks}","命令注册：{commands}","逃脱辅助：pick {pick} | goddess {goddess}（单次生效）","猫猫菜单：{menu} | 快捷动作：{quickWheel}"],"status.command.registered":"已注册（{source}）","channel.stable":"正式版","channel.dev":"测试版","channel.bug":"Bug 版","status.command.fallback":"输入拦截兜底","status.pick.inactive":"未开启","escape.toast.pickTimeout":"猫猫单件移除已超时。","escape.toast.pickArmed":"猫猫单件移除已准备：请点击一个自己的物品栏位。","escape.toast.pickRemoved":"猫猫已移除 {group}。","escape.toast.unlocked":"猫猫已解锁 {count} 件束缚物品。","escape.toast.noLocked":"没有找到已上锁的束缚物品。","escape.toast.boostUnavailable":"当前环境无法启用逃脱技能强化。","escape.toast.boostActive":"逃脱技能强化已启用 1 小时。","escape.toast.leaveUnavailable":"当前环境无法立即离开房间。","escape.toast.goddessEnabled":"猫猫女神庇佑已触发（单次解锁降难 + 1 小时技能强化，非持续免绑）。","escape.toast.goddessDisabled":"猫猫女神状态标记已重置（单次效果不会持续自动解绑）。","escape.toast.easyChanged":"已将 {count} 件束缚物品的难度降低 {amount}。","escape.toast.easyNone":"没有找到可调整难度的束缚物品。","escape.statusLines":["[猫猫逃脱辅助]","女神模式（单次生效）：{goddess}","单件移除：{pick}","说明：goddess on 仅在执行当下立即解锁并降难一次（附带单次 1 小时技能 +10），不会持续自动解绑后续新束缚。","命令：","/neko escape release | unlock | boost | leave | goddess on | goddess off | status","/neko easy 99","/neko pick"],"escape.helpLines":["[猫猫逃脱辅助]","/neko escape release     - 解锁自己当前所有已上锁的束缚物品","/neko escape unlock      - release 的别名","/neko escape boost       - 逃脱相关技能 +5，持续 1 小时","/neko escape leave       - 立即离开当前房间","/neko escape goddess on  - 单次强力脱困（立即解锁并降难当前束缚 + 单次 1 小时技能 +10，非持续免绑）","/neko escape goddess off - 重置女神模式状态标记","/neko escape status      - 查看逃脱辅助状态","/neko easy 99            - 将当前大部分束缚物品难度降低 99","/neko pick               - 进入 5 秒单件物品移除模式"],"help.rp":["[猫娘帮助 / rp]","这一类用于猫娘 RP 语气和输出风格。","正式版暂不提供 /neko rp 切换指令，主要使用普通猫娘转换。","Bug 版提供独立 RP 人设切换，测试版提供状态和灵感系统。","堵嘴状态会在 RP 转换之后再做压制，保留人设味道。"],"help.action":["[猫娘帮助 / action]","右下角动作猫猫可快速发送抱抱、摸头、喂食、贴贴、亲亲。","当前目标模式：{targetMode}","左键优先对当前选中目标生效，菜单展开后可快捷使用。"],"help.emoji":["[猫娘帮助 / emoji]","颜文字猫猫可点击插入，长按打开颜文字选择器。","颜文字库会远程加载，分类更新后刷新即可生效。"],"help.mode":["[猫娘帮助 / mode]","主猫猫长按 10 秒可切换猫娘模式。","堵嘴说话联动会根据当前堵嘴程度自动压缩句子。","发送转换、接收显示转换、聊天室美化都可在猫娘设置页调整。"],"help.theme":["[猫娘帮助 / theme]","当前主题：{theme}","可用主题：{themes}","主题可在扩展组件设置页内切换。"],"help.spark":["[猫娘帮助 / spark]","测试版可用：/neko spark 会根据最近聊天、选中目标和角色状态生成 RP 灵感短句。","正式版当前未启用 spark 生成器，建议在测试版验证稳定后再合入。"],"help.voice":["[猫娘帮助 / voice]","测试版可用：/neko voice <text> 本地触发 NekoVoice，[NekoVoice] <text> 可从聊天内触发。","效果包括 *mew* / *purr* / *nyaa* 视觉声效、粉色闪光、声波圈、弹幕口癖和气息粒子。","正式版当前未启用 NekoVoice，避免视觉干扰过强。"],"help.reactions":["[猫娘帮助 / reactions]","测试版可用：/neko reactions 查看互动功能类目，/neko reactions <keyword> 搜索触发类目。","功能包括敏感部位反应、对方互动反应、角色状态反应和粒子反馈。","正式版当前保留基础动作轮盘，未启用 101 个测试互动类目。"],"help.mood":["[猫娘帮助 / mood]","测试版可用：/neko mood 查看状态，也可手动切换高兴、伤心、高冷、黏人、困困等状态。","状态会影响语气尾巴、粒子和互动反应。","正式版当前未启用状态持续系统。"],"help.systems":["[猫娘帮助 / systems]","测试版可用：/neko systems 或 /neko profile 查看敏感度档案、关系温度计、持续状态和事件计数。","敏感度：ear / tail / nape / chin / belly 会随互动累积。","关系温度：对方和你互动越多，warmth/trust/familiar 越高。","正式版当前未启用这些实验系统。"],"help.status":["[猫娘帮助 / status]","使用 /neko status 可查看插件开关、转换开关、聊天装饰、堵嘴说话档位、主题和动作目标。","还会显示动作库、颜文字库、当前选中目标、同插件玩家、SDK/hooks 和逃脱辅助状态。"],"help.main":["[猫娘命令帮助] /neko help <分类>","正式版可用：rp / action / emoji / mode / theme / status / escape","测试版说明：spark / voice / reactions / mood / systems","快捷例子：/neko help status | /neko help action | /neko status"],"command.description":"Bondage Club 猫娘增强命令。","targetPicker.title":"选择互动对象","targetPicker.self":"自己","wheel.actionTooltip":"{label}\n左键随机动作，右键选择目标","wheel.actionComposerTooltip":"{label}\n单击随机发送，长按 3 秒打开动作编排器，右键选择目标","composer.title":"动作编排器","composer.subtitle":"用受限制的自然片段编排动作；预览确认后才会发送","composer.close":"关闭动作编排器","composer.recent":"最近组合","composer.dice":"随机组合","composer.favorites":"收藏的动作组合","composer.noFavorites":"暂无收藏","composer.loadFavorite":"载入收藏","composer.field.action":"动作","composer.field.mood":"情绪","composer.field.style":"风格","composer.field.target":"目标","composer.field.extra":"附加","composer.target.auto":"自动（当前选中）","composer.target.self":"自己","composer.target.none":"无目标","composer.preview":"预览","composer.previewUnavailable":"当前组合暂时无法生成预览","composer.reroll":"换一句","composer.favorite":"收藏组合","composer.unfavorite":"取消收藏","composer.send":"发送","composer.unavailableTitle":"当前无法执行“{action}”","composer.alternatives":"可改用：{actions}","composer.requirement.hands":"需要可以使用双手","composer.requirement.mouth":"需要嘴部可以自由活动","composer.requirement.reach":"需要能够接近目标","composer.requirement.mobility":"需要能够移动","composer.requirement.gag":"当前堵嘴等级过高","composer.requirement.separator":"、","kaomoji.all":"全部","settings.nyanChance.sample":"喵～","dev.firstHint.title":"可用指令：","dev.firstHint.command":"/neko help 获取猫娘插件说明喵~","dev.suggestions.title":"猫猫回应建议","dev.suggestions.insertTitle":"点一下填入聊天框","dev.suggestions.chatMissing":"还没找到聊天框喵。","dev.suggestions.inserted":"把小回应放进聊天框啦喵。","dev.tailMeter.title":"尾巴心情 {count}/{max} | 习惯尾巴：{tail} | 动作偏好：{style}","dev.tailMeter.burst":"尾巴开心地晃个不停喵~","dev.tailMeter.burstReason":"尾巴开心地晃个不停喵，{reason}~","dev.affectionReactions":["猫耳轻轻抖了抖喵。","尾巴没忍住晃了一下喵。","心口像被轻轻蹭了一下喵。"],"dev.feature.triggered":"{label}：{effect} 喵~","dev.sceneList.header":["[猫娘场景功能包]","总数：{total} | 搜索：{query} | 命中：{matches}","用法：/neko spark <关键词>，例如 link / tail / aftercare / maid / 蒙眼"],"dev.featureList.header":["[猫娘互动功能类目]","总数：{total} | 当前状态：{mood} | 搜索：{query} | 命中：{matches}","用法：/neko mood 高兴 | 伤心 | 高冷 | 黏人 | 困困 | 女仆"],"dev.list.more":"... 还有 {count} 项，请加关键词继续筛选。","dev.mood.status":["[猫娘状态]","当前：{mood}","可用：高兴 / 伤心 / 高冷 / 黏人 / 困困 / 女仆 / 公主 / 护士"],"dev.mood.unknown":["[猫娘状态]","未知状态：{mood}","可用：高兴 / 伤心 / 高冷 / 黏人 / 困困 / 女仆 / 公主 / 护士"],"dev.mood.changed":"猫娘状态已切换：{mood}","dev.spark.disabled":["[猫娘灵感]","场景灵感系统当前关闭。","使用 /neko spark on 开启，/neko spark off 关闭。"],"dev.spark.added":"猫娘灵感已经放到快捷建议里喵~","dev.spark.empty":["[猫娘灵感]","暂时没有可用灵感，先选中一个目标或等聊天内容多一点喵。"],"dev.toggle.replySuggestions":"回应建议","dev.toggle.sceneSpark":"场景灵感","dev.toggle.changed":"{label}已切换为{state}。","dev.toggle.enabled":["[猫娘开关]","{label}：开启","关闭：/neko {command} off"],"dev.toggle.disabled":["[猫娘开关]","{label}：关闭","开启：/neko {command} on"],"dev.toggle.status":["[猫娘开关]","{label}：{state}","用法：/neko {command} on | off | status"],"dev.voice.queued":"NekoVoice 已加入队列。","dev.system.lines":["[Neko systems]","敏感度：ear={ear} tail={tail} nape={nape} chin={chin} belly={belly}","状态：{mood} source={source} 剩余={seconds}s","计数：events={events} reactions={reactions} voice={voice}","关系：{relations}","命令：/neko systems | /neko profile | /neko reactions <keyword> | /neko voice <text>"],"dev.status.experimental":["测试系统：灵感记忆 {memory}/{memoryMax} | 灵感包 {packs} | 互动功能 {features}","回应建议：{suggestions} | 场景灵感：{spark} | 当前状态：{mood}","事件：{events} | 关系：{relations} | NekoVoice 队列：{voiceQueue}/{voiceMax}"],"dev.init.complete":"测试版初始化完成","help.suggest":["[猫娘帮助 / suggest]","回应建议默认关闭。","使用 /neko suggest on 开启自动回应建议。","使用 /neko suggest off 关闭并隐藏建议面板。"],"bug.rp.builtin":"内置语言包","bug.rp.enabled":"Bug RP 已开启：{tone}","bug.rp.disabled":"Bug RP 已关闭。","bug.rp.changed":"Bug RP 人设已切换：{tone}","bug.rp.unknown":["[Bug RP]","未知人设：{tone}","可用 ID：{tones}"],"bug.rp.status":["[Bug RP 状态]","开关：{enabled}","当前人设：{tone}","输出语言：{locale}","词库：{library}","可用 ID：{tones}"],"bug.rp.help":["[猫娘帮助 / rp]","/neko rp on | off | status","/neko rp <人设 ID>，可用：{tones}","界面说明跟随 UI 语言；人设输出、动作和后缀跟随输出语言。","中文输出优先使用远程 RP 词库，英文输出使用内置英文人设。"],"bug.status.rp":["Bug RP：{enabled} | 人设：{tone} | 输出：{locale} | 词库：{library}"],"bug.init.complete":"Bug 版初始化完成","status.goddess.used":"已触发","status.goddess.idle":"未触发"},"en":{"locale.name":"English","toast.kaomojiUsageReset":"Kaomoji usage history cleared, meow~","toast.privateMessage":"Psst meow~ Private message incoming!","toast.newMessage":"Meow~ New message arrived!","toast.chatMissing":"Chat box not found. Try again after entering a chat room, meow~","toast.kaomojiInserted":"Catgirl kaomoji inserted, meow~","toast.modeEnabled":"Catgirl mode enabled, meow~","toast.modeDisabled":"Catgirl mode disabled","toast.actionCopied":"Action copied. Enter a chat room to send it directly, meow~","toast.actionUnavailable":"Your current pose cannot perform this action, meow~","toast.actionUnavailableReason":"This action is unavailable: {reason}","toast.composerUnavailable":"This action has no composer content yet. You can still click it for a random line, meow~","toast.composerFavorited":"Action combination saved to favorites, meow~","toast.composerUnfavorited":"Action combination removed from favorites","toast.actionLibraryManaged":"The action library is managed through GitHub JSON, meow~","toast.mainHoldHint":"Hold the main catgirl button for 10 seconds to toggle catgirl mode, meow~","toast.actionWheelHint":"Click the action catgirl button to expand the action wheel, meow~","toast.themeChanged":"Switched to the {theme} theme, meow~","ui.mainButton.title":"Expand the catgirl menu, drag to move, or hold for 10 seconds to toggle catgirl mode","ui.kaomojiButton.open":"Open catgirl kaomoji, hold for 2 seconds to expand","ui.kaomojiButton.close":"Close catgirl kaomoji","ui.kaomojiPicker.label":"Catgirl kaomoji picker","ui.kaomojiGroup.show":"Show {group} kaomoji","ui.kaomojiUsage.count":"{face} · used {count} times","ui.mode.enable":"Enable catgirl mode","ui.mode.disable":"Disable catgirl mode","ui.wheel.open":"Expand action wheel","ui.wheel.close":"Collapse action wheel","settings.button":"Neko settings","settings.back":"Back","settings.header":"NEKO CHAT ENHANCER","settings.uiLocale.button":"UI: {locale}","settings.uiLocale.auto":"Auto","settings.uiLocale.tooltip":"Switch UI language: Auto, Simplified Chinese, or English","settings.contentLocale.button":"Output: {locale}","settings.contentLocale.zh-CN":"Chinese","settings.contentLocale.en":"English","settings.contentLocale.tooltip":"Switch action, catgirl tone, and kaomoji-category language","toast.contentLocaleChanged":"Catgirl output language switched to {locale}, meow~","settings.title.tone":"Catgirl tone conversion","settings.title.chat":"Chat features","settings.title.notifications":"Notifications","settings.title.behavior":"Behavior settings","settings.title.theme":"Theme settings","settings.enabled.title":"Catgirl mode (enabled)","settings.enabled.on":"Tone conversion and decorations are active.","settings.enabled.off":"Conversion is paused; the settings entry remains available.","settings.nyanChance.title":"Tone suffix chance (nyanChance)","settings.nyanChance.description":"Controls the chance of adding a catgirl suffix (0–100%).","settings.nyanChance.preview":"Tone suffixes make chat more playful.","settings.target.title":"Interaction target mode","settings.target.description":"Auto prioritizes the selected character, then the current chat target.","settings.target.auto":"Automatic","settings.target.picker":"Manual pick","settings.target.self":"Self only","settings.actions.button":"Action library","settings.actions.source":"Loads from the GitHub action library.","settings.actions.fallback":"Falls back to cache or built-in actions if loading fails.","settings.theme.choose":"Choose your preferred theme color","settings.theme.saved":"Theme changes apply immediately and are saved","settings.theme.active":"Active","theme.sakura":"Sakura","theme.mint":"Mint","theme.sky":"Sky","theme.cream":"Cream","theme.lavender":"Lavender","theme.tea":"White Tea","settings.convertOutgoing.title":"Outgoing tone conversion (convertOutgoing)","settings.convertOutgoing.description":"Automatically rewrites sent messages in a catgirl tone.","settings.convertDisplayed.title":"Displayed tone conversion (convertDisplayed)","settings.convertDisplayed.description":"Also rewrites received chat messages in a catgirl tone.","settings.decorateChat.title":"Chat room styling (decorateChat)","settings.decorateChat.description":"Adds catgirl-themed styling and decorative touches.","settings.rainOnSend.title":"Paw reaction rain (rainOnSend)","settings.rainOnSend.description":"Drops a paw-and-heart effect when you send a message.","settings.quickWheel.title":"Quick action wheel (quickWheel)","settings.quickWheel.description":"Shows Hug, Pat, Feed, Cuddle, and Kiss actions in the corner.","settings.notifyIncoming.title":"New message notice (notifyIncoming)","settings.notifyIncoming.description":"Shows a small notification when a new message arrives.","common.none":"none","common.on":"on","common.off":"off","common.enabled":"enabled","common.disabled":"disabled","common.yes":"yes","common.no":"no","common.registered":"registered","common.unregistered":"not registered","common.collapsed":"collapsed","common.expanded":"expanded","common.armed":"armed","common.idle":"idle","speech.normal":"normal","speech.gag.light":"lightly gagged","speech.gag.medium":"moderately gagged","speech.gag.heavy":"heavily gagged","peer.self":"Neko plugin v{version}","peer.other":"Neko v{version}","status.capability":"Hands: {hands} | Mouth: {mouth} | Move: {move} | Reach: {reach} | Posture: {posture}","status.capability.available":"available","status.capability.limited":"limited","status.capability.move":"yes","status.posture.normal":"normal","status.posture.kneeling":"kneeling","status.posture.lying":"lying","status.posture.suspended":"suspended","status.posture.restrained":"restrained","status.posture.helpless":"helpless","status.lines":["[Neko status] Bondage Club Neko Chat Enhancer v{version} ({channel})","Catgirl mode: {enabled}","Outgoing conversion: {outgoing} | Display conversion: {displayed}","Chat styling: {decorate} | Paw rain: {rain} | Message notice: {notify}","Gag speech: {speech}{gagSuffix}","Theme: {theme}","Action target: {targetMode}","Selected target: {selectedTarget} | Available targets: {actionTargetCount}","Action library: {activeActions}/{enabledActions} available | Filtered: {filteredActions} | Cache: {actionCache} | v{actionVersion}","Action capability: {capability}","Kaomoji: {kaomojiItems} | Groups: {visibleGroups}/{totalGroups} | Cache: {kaomojiCache}","Plugin peers: {peerCount} | SDK: {sdk} | hooks: {hooks}","Command registration: {commands}","Escape helper: pick {pick} | goddess {goddess} (one-shot)","Cat menu: {menu} | Quick actions: {quickWheel}"],"status.command.registered":"registered ({source})","channel.stable":"stable","channel.dev":"dev","channel.bug":"bug","status.command.fallback":"input interception fallback","status.pick.inactive":"inactive","escape.toast.pickTimeout":"Neko single-item removal timed out.","escape.toast.pickArmed":"Neko single-item removal armed: click one of your item slots.","escape.toast.pickRemoved":"Neko removed {group}.","escape.toast.unlocked":"Neko unlocked {count} restraint item(s).","escape.toast.noLocked":"No locked restraint items were found.","escape.toast.boostUnavailable":"Escape skill boost is unavailable here.","escape.toast.boostActive":"Escape skill boost is active for 1 hour.","escape.toast.leaveUnavailable":"Leaving the room immediately is unavailable here.","escape.toast.goddessEnabled":"Neko goddess aid triggered (one-time unlock, difficulty drop & 1h boost; not continuous).","escape.toast.goddessDisabled":"Neko goddess status flag cleared (one-time effect does not auto-unlock new restraints).","escape.toast.easyChanged":"Lowered the difficulty of {count} restraint item(s) by {amount}.","escape.toast.easyNone":"No restraint items were available for difficulty adjustment.","escape.statusLines":["[Neko escape helper]","Goddess mode (one-shot): {goddess}","Single-item removal: {pick}","Note: goddess on applies once immediately (unlocks/lowers current restraints + one-time 1h +10 skill boost) and does not continuously auto-unlock new restraints.","Commands:","/neko escape release | unlock | boost | leave | goddess on | goddess off | status","/neko easy 99","/neko pick"],"escape.helpLines":["[Neko escape helper]","/neko escape release     - unlock every currently locked restraint item on yourself","/neko escape unlock      - alias of release","/neko escape boost       - +5 to escape-related skills for 1 hour","/neko escape leave       - leave the current room immediately","/neko escape goddess on  - one-time rescue (unlocks & lowers current restraints + one-time 1h +10 boost; not continuous)","/neko escape goddess off - clear the goddess status flag","/neko escape status      - view escape helper status","/neko easy 99            - lower most current restraint difficulties by 99","/neko pick               - enter 5-second single-item removal mode"],"help.rp":["[Neko help / rp]","This section covers catgirl RP tone and output style.","The stable build does not provide /neko rp switching; it mainly uses standard catgirl conversion.","The bug build provides separate RP personas, while the dev build provides state and inspiration systems.","Gag speech is applied after tone conversion so the character flavor remains readable."],"help.action":["[Neko help / action]","Use the action cat button for quick Hug, Pat, Feed, Cuddle, and Kiss actions.","Current target mode: {targetMode}","Left-click prioritizes the selected target; expand the menu for quick access."],"help.emoji":["[Neko help / emoji]","Click the kaomoji cat to insert a face; hold it to open the kaomoji picker.","The kaomoji library loads remotely, so category updates apply after refreshing the game."],"help.mode":["[Neko help / mode]","Hold the main cat button for 10 seconds to toggle catgirl mode.","Gag speech automatically compresses messages based on the current gag level.","Outgoing conversion, displayed conversion, and chat styling can be adjusted in Neko settings."],"help.theme":["[Neko help / theme]","Current theme: {theme}","Available themes: {themes}","Themes can be switched from the extension settings page."],"help.spark":["[Neko help / spark]","Available in dev: /neko spark generates short RP ideas from recent chat, the selected target, and character state.","The stable build does not currently enable the spark generator."],"help.voice":["[Neko help / voice]","Available in dev: /neko voice <text> triggers NekoVoice locally; [NekoVoice] <text> can trigger it from chat.","Effects include *mew* / *purr* / *nyaa* visuals, pink flashes, sound-wave rings, captions, and breath particles.","The stable build does not currently enable NekoVoice to avoid excessive visual noise."],"help.reactions":["[Neko help / reactions]","Available in dev: /neko reactions lists interaction categories; /neko reactions <keyword> searches them.","Features include sensitive-zone responses, partner interactions, character-state reactions, and particles.","Stable keeps the basic action wheel and does not enable the 101 experimental interaction categories."],"help.mood":["[Neko help / mood]","Available in dev: /neko mood shows state and can switch between happy, sad, aloof, clingy, sleepy, and more.","Mood affects tone tails, particles, and interaction responses.","The stable build does not currently enable persistent mood state."],"help.systems":["[Neko help / systems]","Available in dev: /neko systems or /neko profile shows sensitivity, relationship warmth, persistent state, and event counts.","Sensitivity for ear / tail / nape / chin / belly accumulates through interactions.","More interaction raises warmth, trust, and familiarity with that person.","The stable build does not currently enable these experimental systems."],"help.status":["[Neko help / status]","Use /neko status to view plugin switches, conversions, chat styling, gag speech, theme, and action targeting.","It also shows action and kaomoji libraries, selected targets, plugin peers, SDK/hooks, and escape-helper state."],"help.main":["[Neko command help] /neko help <section>","Stable sections: rp / action / emoji / mode / theme / status / escape","Dev documentation: spark / voice / reactions / mood / systems","Quick examples: /neko help status | /neko help action | /neko status"],"command.description":"Bondage Club Neko Chat Enhancer commands.","targetPicker.title":"Choose an interaction target","targetPicker.self":"Self","wheel.actionTooltip":"{label}\nLeft-click for a random action; right-click to choose a target","wheel.actionComposerTooltip":"{label}\nClick to send a random action, hold for 3 seconds to open the composer, or right-click to choose a target","composer.title":"Action Composer","composer.subtitle":"Build natural actions from compatible pieces; nothing is sent until you confirm the preview","composer.close":"Close action composer","composer.recent":"Recent combination","composer.dice":"Random combination","composer.favorites":"Favorite action combinations","composer.noFavorites":"No favorites yet","composer.loadFavorite":"Load favorite","composer.field.action":"Action","composer.field.mood":"Mood","composer.field.style":"Style","composer.field.target":"Target","composer.field.extra":"Extra","composer.target.auto":"Auto (current selection)","composer.target.self":"Self","composer.target.none":"No target","composer.preview":"Preview","composer.previewUnavailable":"A preview cannot be generated for this combination","composer.reroll":"Another line","composer.favorite":"Favorite combination","composer.unfavorite":"Remove favorite","composer.send":"Send","composer.unavailableTitle":"Cannot perform “{action}” right now","composer.alternatives":"Available alternatives: {actions}","composer.requirement.hands":"both hands must be usable","composer.requirement.mouth":"the mouth must be free","composer.requirement.reach":"the target must be reachable","composer.requirement.mobility":"movement is required","composer.requirement.gag":"the current gag level is too high","composer.requirement.separator":", ","kaomoji.all":"All","settings.nyanChance.sample":"Meow~","dev.firstHint.title":"Available command:","dev.firstHint.command":"/neko help shows the Neko Enhancer guide, meow~","dev.suggestions.title":"Neko reply suggestions","dev.suggestions.insertTitle":"Click to insert into chat","dev.suggestions.chatMissing":"The chat input is not available yet, meow.","dev.suggestions.inserted":"The reply was placed in the chat input, meow.","dev.tailMeter.title":"Tail mood {count}/{max} | Habit ending: {tail} | Action style: {style}","dev.tailMeter.burst":"Her tail cannot stop swaying happily, meow~","dev.tailMeter.burstReason":"Her tail cannot stop swaying happily—{reason}, meow~","dev.affectionReactions":["Her cat ears twitch softly, meow.","Her tail sways before she can stop it, meow.","The affection brushes warmly against her heart, meow."],"dev.feature.triggered":"{label}: {effect}, meow~","dev.sceneList.header":["[Neko scene packs]","Total: {total} | Query: {query} | Matches: {matches}","Usage: /neko spark <keyword>, for example link / tail / aftercare / maid / blindfold"],"dev.featureList.header":["[Neko interaction features]","Total: {total} | Current mood: {mood} | Query: {query} | Matches: {matches}","Usage: /neko mood happy | sad | cool | clingy | sleepy | maid"],"dev.list.more":"... {count} more items; add a keyword to narrow the list.","dev.mood.status":["[Neko mood]","Current: {mood}","Available: happy / sad / cool / clingy / sleepy / maid / princess / nurse"],"dev.mood.unknown":["[Neko mood]","Unknown mood: {mood}","Available: happy / sad / cool / clingy / sleepy / maid / princess / nurse"],"dev.mood.changed":"Neko mood changed to {mood}","dev.spark.disabled":["[Neko scene spark]","The scene spark system is currently disabled.","Use /neko spark on to enable it or /neko spark off to disable it."],"dev.spark.added":"Neko scene ideas were added to the quick suggestions, meow~","dev.spark.empty":["[Neko scene spark]","No idea is available yet. Select a target or wait for more chat context."],"dev.toggle.replySuggestions":"Reply suggestions","dev.toggle.sceneSpark":"Scene spark","dev.toggle.changed":"{label} is now {state}.","dev.toggle.enabled":["[Neko switch]","{label}: on","Disable with /neko {command} off"],"dev.toggle.disabled":["[Neko switch]","{label}: off","Enable with /neko {command} on"],"dev.toggle.status":["[Neko switch]","{label}: {state}","Usage: /neko {command} on | off | status"],"dev.voice.queued":"NekoVoice was added to the queue.","dev.system.lines":["[Neko systems]","Sensitivity: ear={ear} tail={tail} nape={nape} chin={chin} belly={belly}","Mood: {mood} source={source} remaining={seconds}s","Counters: events={events} reactions={reactions} voice={voice}","Relations: {relations}","Commands: /neko systems | /neko profile | /neko reactions <keyword> | /neko voice <text>"],"dev.status.experimental":["Experimental systems: scene memory {memory}/{memoryMax} | scene packs {packs} | interactions {features}","Reply suggestions: {suggestions} | Scene spark: {spark} | Mood: {mood}","Events: {events} | Relations: {relations} | NekoVoice queue: {voiceQueue}/{voiceMax}"],"dev.init.complete":"dev runtime initialization complete","help.suggest":["[Neko help / suggest]","Reply suggestions are disabled by default.","Use /neko suggest on to enable automatic reply suggestions.","Use /neko suggest off to disable and hide the suggestion panel."],"bug.rp.builtin":"embedded locale pack","bug.rp.enabled":"Bug RP enabled: {tone}","bug.rp.disabled":"Bug RP disabled.","bug.rp.changed":"Bug RP persona changed to {tone}","bug.rp.unknown":["[Bug RP]","Unknown persona: {tone}","Available IDs: {tones}"],"bug.rp.status":["[Bug RP status]","Enabled: {enabled}","Persona: {tone}","Output language: {locale}","Library: {library}","Available IDs: {tones}"],"bug.rp.help":["[Neko help / rp]","/neko rp on | off | status","/neko rp <persona ID>; available: {tones}","Instructions follow the UI language; persona output, actions, and suffixes follow the output language.","Chinese output prefers the remote RP library; English output uses embedded English personas."],"bug.status.rp":["Bug RP: {enabled} | Persona: {tone} | Output: {locale} | Library: {library}"],"bug.init.complete":"bug runtime initialization complete","status.goddess.used":"triggered","status.goddess.idle":"unused"}};
   const CONTENT_FALLBACKS = {"zh-CN":{"actions":[{"id":"hug","label":"抱抱","self":"抱住自己软软地蹭了蹭尾巴喵~","target":"轻轻抱住{target}，把脸颊贴过去蹭了蹭喵~"},{"id":"pat","label":"摸头","self":"摸了摸自己的头，假装被夸奖得很开心喵~","target":"踮起脚摸了摸{target}的头，认真夸奖了一句：好乖喵~"},{"id":"feed","label":"喂食","self":"捧着小点心小口吃掉，满足地眯起眼睛喵~","target":"把小点心递到{target}嘴边，期待地晃了晃尾巴：啊呜喵~"}],"kaomojiGroupLabel":"猫猫","actionLabelFallback":"动作","kaomojiLabelFallback":"颜文字","actionTargetFallback":"{target}靠近了一点喵~","actionSelfFallback":"轻轻晃了晃尾巴喵~","nearbyTarget":"身边的猫猫","unknownCharacter":"对方"},"en":{"actions":[{"id":"hug","label":"Hug","self":"Hugs herself and softly nuzzles her own tail, meow~","target":"Gently hugs {target} and nuzzles them cheek-to-cheek, meow~"},{"id":"pat","label":"Pat","self":"Pats her own head, pretending to glow from the praise, meow~","target":"Tiptoes to pat {target}'s head and earnestly praises them: Good kitty, meow~"},{"id":"feed","label":"Feed","self":"Nibbles a small treat and narrows her eyes contentedly, meow~","target":"Brings a small treat to {target}'s lips, tail wagging expectantly: Ahm, meow~"}],"kaomojiGroupLabel":"Cats","actionLabelFallback":"Action","kaomojiLabelFallback":"Kaomoji","actionTargetFallback":"{target} moves a little closer, meow~","actionSelfFallback":"Her tail sways softly, meow~","nearbyTarget":"the nearby kitty","unknownCharacter":"the other person"}};
   const CONTENT_LABELS = {"zh-CN":{"cat":"猫猫","cute":"可爱","heart":"爱心","shy":"害羞","happy":"开心","sleepy":"困困","clingy":"撒娇","kiss":"亲亲","pleading":"求求","surprised":"惊讶","smug":"得意","comfort":"安慰"},"en":{"cat":"Cats","cute":"Cute","heart":"Hearts","shy":"Shy","happy":"Happy","sleepy":"Sleepy","clingy":"Clingy","kiss":"Kisses","pleading":"Pleading","surprised":"Surprised","smug":"Smug","comfort":"Comfort"}};
   const CONTENT_PROCESSORS = ({
@@ -178,7 +178,7 @@
   const SUPPORTED_CONTENT_LOCALES = ["zh-CN", "en"];
   const INITIAL_CONTENT_LOCALE = normalizeLocale(BOOTSTRAP.defaultContentLocale) || "zh-CN";
   const MOD_ID = "BCNekoEnhancer";
-  const VERSION = "2.13.6";
+  const VERSION = "2.13.7";
   const STORE_KEY = "bcNekoEnhancer.config.v2";
   const MOD_SDK_URL = "https://cdn.jsdelivr.net/npm/bondage-club-mod-sdk@1.2.0/dist/bcmodsdk.js";
   const CONTENT_BASE_URL = "https://cdn.jsdelivr.net/gh/QAQMOON/meow-@main/content";
@@ -1195,6 +1195,7 @@
     if (!document.body) return;
     applyTheme();
     document.body.classList.toggle("bcn-enabled", config.enabled);
+    document.body.classList.toggle("bcn-decorate-chat", !!config.decorateChat);
     document.body.classList.toggle("bcn-wheel-on", config.quickWheel);
     document.body.classList.toggle("bcn-menu-collapsed", config.menuCollapsed);
     document.body.classList.toggle("bcn-wheel-collapsed", config.wheelCollapsed);
@@ -1776,12 +1777,41 @@
     return true;
   }
 
-  function getCanvasGlyphSprite(icon, rawSize, glowColor = "rgba(255, 201, 40, 0.35)") {
+  function drawVectorHeart(ctx, cx, cy, radius, topColor, bottomColor, strokeColor) {
+    ctx.save();
+    ctx.beginPath();
+    const topY = cy - radius * 0.34;
+    const bottomY = cy + radius * 0.78;
+    ctx.moveTo(cx, bottomY);
+    ctx.bezierCurveTo(cx - radius * 1.18, cy + radius * 0.16, cx - radius * 1.08, cy - radius * 0.86, cx - radius * 0.48, cy - radius * 0.86);
+    ctx.bezierCurveTo(cx - radius * 0.16, cy - radius * 0.86, cx, cy - radius * 0.56, cx, topY);
+    ctx.bezierCurveTo(cx, cy - radius * 0.56, cx + radius * 0.16, cy - radius * 0.86, cx + radius * 0.48, cy - radius * 0.86);
+    ctx.bezierCurveTo(cx + radius * 1.08, cy - radius * 0.86, cx + radius * 1.18, cy + radius * 0.16, cx, bottomY);
+    ctx.closePath();
+    const grad = ctx.createLinearGradient(cx, cy - radius, cx, bottomY);
+    grad.addColorStop(0, topColor);
+    grad.addColorStop(1, bottomColor);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    if (strokeColor) {
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = Math.max(1.2, radius * 0.1);
+      ctx.stroke();
+    }
+    // Soft glossy specular highlight on upper-left lobe
+    ctx.beginPath();
+    ctx.ellipse(cx - radius * 0.42, cy - radius * 0.44, radius * 0.22, radius * 0.12, -0.48, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.68)";
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function getCanvasParticleSprite(icon, rawSize, glowColor = "rgba(255, 162, 198, 0.42)") {
     if (typeof document === "undefined" || typeof document.createElement !== "function") return null;
     const bucket = Math.max(14, Math.min(72, Math.round(Number(rawSize || 24) / 2) * 2));
     const key = `${icon}|${bucket}|${glowColor}`;
     if (canvasSpriteCache.has(key)) return canvasSpriteCache.get(key);
-    const pad = Math.ceil(bucket * 0.45);
+    const pad = Math.ceil(bucket * 0.48);
     const dim = bucket + pad * 2;
     const sprite = document.createElement("canvas");
     sprite.width = dim;
@@ -1791,12 +1821,36 @@
 
     const center = dim / 2;
     ctx.save();
-    ctx.font = `${bucket}px "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
     ctx.shadowColor = glowColor;
-    ctx.shadowBlur = Math.max(3, bucket * 0.2);
-    ctx.fillText(icon, center, center);
+    ctx.shadowBlur = Math.max(4, bucket * 0.24);
+    if (icon === "💗") {
+      drawVectorHeart(ctx, center, center, bucket * 0.46, "#ffd6e7", "#f07ca8", "rgba(255, 255, 255, 0.88)");
+    } else if (icon === "💕") {
+      drawVectorHeart(ctx, center - bucket * 0.14, center + bucket * 0.06, bucket * 0.36, "#ffdbe9", "#f285b0", "rgba(255, 255, 255, 0.86)");
+      drawVectorHeart(ctx, center + bucket * 0.24, center - bucket * 0.18, bucket * 0.24, "#ffe6f1", "#f69ec1", "rgba(255, 255, 255, 0.9)");
+    } else if (icon === "💖") {
+      drawVectorHeart(ctx, center, center, bucket * 0.46, "#ffc8e1", "#eb5f97", "rgba(255, 255, 255, 0.92)");
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#fff9d6";
+      ctx.beginPath();
+      const sx = center + bucket * 0.34;
+      const sy = center - bucket * 0.32;
+      const sr = Math.max(3, bucket * 0.15);
+      ctx.moveTo(sx, sy - sr);
+      ctx.quadraticCurveTo(sx, sy, sx + sr, sy);
+      ctx.quadraticCurveTo(sx, sy, sx, sy + sr);
+      ctx.quadraticCurveTo(sx, sy, sx - sr, sy);
+      ctx.quadraticCurveTo(sx, sy, sx, sy - sr);
+      ctx.closePath();
+      ctx.fill();
+    } else if (icon === "💛") {
+      drawVectorHeart(ctx, center, center, bucket * 0.45, "#fff0b3", "#f0b43e", "rgba(255, 255, 255, 0.9)");
+    } else {
+      ctx.font = `${bucket}px "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(icon, center, center);
+    }
     ctx.restore();
 
     if (canvasSpriteCache.size >= 72) {
@@ -1829,7 +1883,7 @@
   function drawCatBadge(x, y, size) {
     const canvas = getDrawCanvas();
     if (canvas && typeof canvas.drawImage === "function") {
-      const sprite = getCanvasGlyphSprite("\uD83D\uDC31", size, "rgba(255, 201, 40, 0.46)");
+      const sprite = getCanvasParticleSprite("\uD83D\uDC31", size, "rgba(255, 201, 40, 0.46)");
       if (sprite) {
         const scale = size / sprite.bucket;
         const drawDim = sprite.dim * scale;
@@ -1881,6 +1935,8 @@
     characterAnchors.set(memberNumber, {
       x: charX + 250 * zoom,
       y: charY + 65 * zoom,
+      charX,
+      charY,
       zoom,
       time: Date.now(),
     });
@@ -2077,18 +2133,30 @@
     const anchor = currentAnchor && now - currentAnchor.time <= 3000
       ? currentAnchor : characterAnchors.get(memberNumberOf(W.Player));
     if (!anchor || now - anchor.time > 3000) return;
+
+    const zoom = clamp(Number(anchor.zoom) || 1, 0.35, 1.5);
+    const baseCharX = Number.isFinite(anchor.charX) ? anchor.charX : anchor.x - 250 * zoom;
+    const baseCharY = Number.isFinite(anchor.charY) ? anchor.charY : anchor.y - 65 * zoom;
+    const centerX = baseCharX + 250 * zoom;
     const icons = ["\uD83D\uDC3E", "\uD83D\uDC97", "\uD83D\uDC95"];
     const count = 1 + Math.floor(Math.random() * 3);
     for (let i = 0; i < count; i++) {
+      const side = (i % 2 === 0 ? -1 : 1) * (Math.random() < 0.18 ? -1 : 1);
+      const offsetX = side * (68 + Math.random() * 58) * zoom + (Math.random() - 0.5) * 18 * zoom;
+      const startX = clamp(centerX + offsetX, 34, 1966);
+      const startY = clamp(baseCharY + (190 + Math.random() * 78) * zoom, 152, 930);
       atmosphereParticles.push({
         text: icons[Math.floor(Math.random() * icons.length)],
-        x: anchor.x + (Math.random() - 0.5) * 90 * anchor.zoom,
-        y: anchor.y + (Math.random() - 0.5) * 30 * anchor.zoom,
-        vx: (Math.random() - 0.5) * 0.18 * anchor.zoom,
-        vy: -(0.55 + Math.random() * 0.35) * anchor.zoom,
-        size: (22 + Math.random() * 10) * anchor.zoom,
-        born: now,
-        life: 1400 + Math.random() * 500,
+        x: startX,
+        y: startY,
+        driftX: side * (8 + Math.random() * 14) * zoom,
+        sway: (7 + Math.random() * 10) * zoom,
+        phase: Math.random() * Math.PI * 2,
+        rise: (92 + Math.random() * 48) * zoom,
+        size: (21 + Math.random() * 11) * zoom,
+        glow: "rgba(238, 146, 182, 0.38)",
+        born: now + (i === 0 ? 0 : i * (85 + Math.floor(Math.random() * 40))),
+        life: 1650 + Math.random() * 550,
       });
     }
     if (atmosphereParticles.length > 48) {
@@ -2107,20 +2175,33 @@
     for (let i = atmosphereParticles.length - 1; i >= 0; i--) {
       const particle = atmosphereParticles[i];
       const age = now - particle.born;
+      if (age < 0) continue;
       if (age >= particle.life) {
         atmosphereParticles.splice(i, 1);
         continue;
       }
       const progress = age / particle.life;
-      const drawX = particle.x + particle.vx * age;
-      const drawY = particle.y + particle.vy * age;
-      canvas.globalAlpha = Math.max(0, 1 - progress);
-      const sprite = canBlit ? getCanvasGlyphSprite(particle.text, particle.size, "rgba(255, 201, 40, 0.35)") : null;
+      const easedRise = 1 - Math.pow(1 - progress, 1.65);
+      const drawX = particle.x + (particle.driftX || 0) * progress
+        + Math.sin(progress * Math.PI * 2.1 + (particle.phase || 0)) * (particle.sway || 0);
+      const drawY = particle.y - (particle.rise || 110) * easedRise;
+      const alpha = progress < 0.16
+        ? (progress / 0.16) * 0.94
+        : progress > 0.62
+          ? Math.max(0, ((1 - progress) / 0.38) * 0.94)
+          : 0.94;
+      const scale = progress < 0.18
+        ? 0.54 + (progress / 0.18) * 0.52
+        : 1.06 - ((progress - 0.18) / 0.82) * 0.16;
+      const size = Math.max(12, particle.size * scale);
+
+      canvas.globalAlpha = alpha;
+      const sprite = canBlit ? getCanvasParticleSprite(particle.text, size, particle.glow) : null;
       if (sprite) {
-        const drawDim = sprite.dim * (particle.size / sprite.bucket);
+        const drawDim = sprite.dim * (size / sprite.bucket);
         canvas.drawImage(sprite.canvas, drawX - drawDim / 2, drawY - drawDim / 2, drawDim, drawDim);
       } else {
-        canvas.font = `${Math.round(particle.size)}px "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif`;
+        canvas.font = `${Math.round(size)}px "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif`;
         canvas.textAlign = "center";
         canvas.textBaseline = "middle";
         canvas.fillText(particle.text, drawX, drawY);
@@ -4230,14 +4311,33 @@
   function createPanel() {
     if (document.getElementById("bcn-panel")) return;
 
+    const AMBIENT_HEART_PAW_SLOTS = [
+      { x: 3.0, y: 6.2, size: 24, rot: -16, icon: "💗", alpha: 0.16 },
+      { x: 9.8, y: 3.8, size: 20, rot: 14, icon: "🐾", alpha: 0.13 },
+      { x: 2.6, y: 44.0, size: 19, rot: -12, icon: "🐾", alpha: 0.11 },
+      { x: 3.2, y: 86.5, size: 25, rot: 12, icon: "💕", alpha: 0.15 },
+      { x: 11.4, y: 92.2, size: 20, rot: -18, icon: "🐾", alpha: 0.12 },
+      { x: 47.2, y: 5.2, size: 22, rot: 10, icon: "💗", alpha: 0.14 },
+      { x: 47.8, y: 91.5, size: 19, rot: -14, icon: "🐾", alpha: 0.12 },
+      { x: 53.6, y: 4.0, size: 21, rot: -10, icon: "💕", alpha: 0.14 },
+      { x: 74.5, y: 3.4, size: 19, rot: 15, icon: "🐾", alpha: 0.11 },
+      { x: 94.6, y: 5.5, size: 25, rot: 16, icon: "💗", alpha: 0.16 },
+      { x: 96.6, y: 31.0, size: 18, rot: -15, icon: "🐾", alpha: 0.11 },
+      { x: 96.4, y: 63.5, size: 21, rot: 12, icon: "♡", alpha: 0.15 },
+      { x: 54.2, y: 93.2, size: 20, rot: 14, icon: "🐾", alpha: 0.12 },
+      { x: 86.2, y: 93.4, size: 23, rot: -12, icon: "💕", alpha: 0.14 },
+    ];
+
     const decor = document.createElement("div");
     decor.id = "bcn-soft-paws";
-    decor.innerHTML = Array.from({ length: 18 }, (_, i) => {
-      const icon = i % 3 === 0 ? "💗" : "🐾";
-      const left = 3 + Math.random() * 92;
-      const top = 4 + Math.random() * 88;
-      const scale = 0.65 + Math.random() * 1.05;
-      return `<span style="left:${left}%;top:${top}%;transform:scale(${scale})">${icon}</span>`;
+    decor.setAttribute("aria-hidden", "true");
+    decor.innerHTML = AMBIENT_HEART_PAW_SLOTS.map((slot) => {
+      const left = clamp(slot.x + (Math.random() - 0.5) * 2.2, 1.4, 97.4).toFixed(2);
+      const top = clamp(slot.y + (Math.random() - 0.5) * 2.2, 1.8, 95.5).toFixed(2);
+      const size = Math.round(slot.size * (0.92 + Math.random() * 0.18));
+      const rot = Math.round(slot.rot + (Math.random() - 0.5) * 10);
+      const isHeart = slot.icon === "💗" || slot.icon === "💕" || slot.icon === "♡";
+      return `<span class="${isHeart ? "is-heart" : "is-paw"}" style="left:${left}%;top:${top}%;font-size:${size}px;opacity:${slot.alpha};transform:translate(-50%,-50%) rotate(${rot}deg)">${slot.icon}</span>`;
     }).join("");
     document.body.appendChild(decor);
 
@@ -4440,334 +4540,582 @@
   }
 
   const NekoSettingsUI = (() => {
-    const exitButton = { x: 1830, y: 62, w: 72, h: 72 };
-    const localeButton = { x: 1610, y: 62, w: 190, h: 72 };
-    const contentLocaleButton = { x: 1390, y: 62, w: 200, h: 72 };
-    const slider = { x: 800, y: 356, w: 386, h: 14 };
+    const exitButton = { x: 1838, y: 48, w: 68, h: 68 };
+    const localeButton = { x: 1612, y: 50, w: 208, h: 64 };
+    const contentLocaleButton = { x: 1386, y: 50, w: 212, h: 64 };
     const cards = {
-      left: { x: 62, y: 150, w: 610, h: 740 },
-      middle: { x: 695, y: 150, w: 640, h: 740 },
-      right: { x: 1360, y: 150, w: 580, h: 740 },
+      left: { x: 52, y: 146, w: 616, h: 810 },
+      middle: { x: 692, y: 146, w: 616, h: 810 },
+      right: { x: 1332, y: 146, w: 616, h: 810 },
     };
     const featureRows = [
-      { key: "convertOutgoing", y: 250, titleKey: "settings.convertOutgoing.title", descKey: "settings.convertOutgoing.description" },
-      { key: "convertDisplayed", y: 348, titleKey: "settings.convertDisplayed.title", descKey: "settings.convertDisplayed.description" },
-      { key: "decorateChat", y: 524, titleKey: "settings.decorateChat.title", descKey: "settings.decorateChat.description" },
-      { key: "rainOnSend", y: 622, titleKey: "settings.rainOnSend.title", descKey: "settings.rainOnSend.description" },
-      { key: "quickWheel", y: 720, titleKey: "settings.quickWheel.title", descKey: "settings.quickWheel.description" },
-      { key: "notifyIncoming", y: 842, titleKey: "settings.notifyIncoming.title", descKey: "settings.notifyIncoming.description" },
+      { key: "convertOutgoing", x: 78, y: 222, w: 564, h: 84, titleKey: "settings.convertOutgoing.title", descKey: "settings.convertOutgoing.description" },
+      { key: "convertDisplayed", x: 78, y: 316, w: 564, h: 84, titleKey: "settings.convertDisplayed.title", descKey: "settings.convertDisplayed.description" },
+      { key: "decorateChat", x: 78, y: 472, w: 564, h: 84, titleKey: "settings.decorateChat.title", descKey: "settings.decorateChat.description" },
+      { key: "rainOnSend", x: 78, y: 566, w: 564, h: 84, titleKey: "settings.rainOnSend.title", descKey: "settings.rainOnSend.description" },
+      { key: "quickWheel", x: 78, y: 660, w: 564, h: 84, titleKey: "settings.quickWheel.title", descKey: "settings.quickWheel.description" },
+      { key: "notifyIncoming", x: 78, y: 816, w: 564, h: 88, titleKey: "settings.notifyIncoming.title", descKey: "settings.notifyIncoming.description" },
     ];
-    const enabledRow = { key: "enabled", x: 750, y: 250 };
-    const targetButton = { x: 725, y: 660, w: 230, h: 78 };
-    const actionButton = { x: 725, y: 775, w: 230, h: 78 };
+    const enabledCard = { x: 718, y: 222, w: 564, h: 108 };
+    const nyanPanel = { x: 718, y: 348, w: 564, h: 296 };
+    const slider = { x: 748, y: 452, w: 504, h: 16 };
+    const sliderPresets = [0, 0.25, 0.5, 0.75, 1].map((value, idx) => ({
+      value,
+      label: `${Math.round(value * 100)}%`,
+      x: 748 + idx * 103,
+      y: 486,
+      w: 92,
+      h: 34,
+    }));
+    const targetCard = { x: 718, y: 662, w: 564, h: 120 };
+    const targetButton = { x: 1086, y: 692, w: 174, h: 60 };
+    const actionCard = { x: 718, y: 798, w: 564, h: 120 };
+    const actionButton = { x: 1086, y: 828, w: 174, h: 60 };
     const themeRows = THEME_ORDER.map((id, index) => ({
       id,
-      x: 1405,
-      y: 286 + index * 92,
-      w: 490,
-      h: 72,
+      x: 1358,
+      y: 262 + index * 96,
+      w: 564,
+      h: 82,
     }));
 
     const fitTextCache = new Map();
     const wrapTextCache = new Map();
     let staticLayerCanvas = null;
     let staticLayerKey = "";
+    let draggingSlider = false;
+    let pointerHandlersBound = false;
 
-    function invalidateStaticLayer() {
-      staticLayerKey = "";
+    function updateSliderFromMouse() {
+      const mouseX = Number(W.MouseX ?? 0);
+      if (!Number.isFinite(mouseX)) return;
+      const nextValue = Math.round(clamp((mouseX - slider.x) / slider.w, 0, 1) * 100) / 100;
+      if (Math.abs(nextValue - config.nyanChance) >= 0.005) {
+        config.nyanChance = nextValue;
+      }
+    }
+
+    function onSliderPointerMove() {
+      if (!draggingSlider) return;
+      updateSliderFromMouse();
+    }
+
+    function onSliderPointerUp() {
+      if (!draggingSlider) return;
+      draggingSlider = false;
+      saveConfig();
+    }
+
+    function bindSliderDragListeners() {
+      if (pointerHandlersBound || typeof window === "undefined") return;
+      pointerHandlersBound = true;
+      window.addEventListener("pointermove", onSliderPointerMove);
+      window.addEventListener("pointerup", onSliderPointerUp);
+      window.addEventListener("pointercancel", onSliderPointerUp);
+      window.addEventListener("blur", onSliderPointerUp);
+    }
+
+    function unbindSliderDragListeners() {
+      if (!pointerHandlersBound || typeof window === "undefined") return;
+      pointerHandlersBound = false;
+      draggingSlider = false;
+      window.removeEventListener("pointermove", onSliderPointerMove);
+      window.removeEventListener("pointerup", onSliderPointerUp);
+      window.removeEventListener("pointercancel", onSliderPointerUp);
+      window.removeEventListener("blur", onSliderPointerUp);
     }
 
     function load() {
       hideTargetPicker();
-      invalidateStaticLayer();
+      bindSliderDragListeners();
     }
 
     function unload() {
+      unbindSliderDragListeners();
       hideTargetPicker();
     }
 
     function exit() {
+      unbindSliderDragListeners();
       hideTargetPicker();
     }
 
-    function renderStaticChrome(target) {
-      const theme = currentTheme();
-      drawSettingsBackground(target);
-      write("🐾", 690, 92, 42, theme.icon, 700, "center", target);
-      writeFit(t("settings.header"), 1000, 91, 660, 48, 30, theme.text, 800, "center", target);
-      write("🐾", 1310, 92, 42, theme.icon, 700, "center", target);
-      write(`v${VERSION}`, 1210, 134, 22, theme.muted, 700, "left", target);
-
-      drawCard(cards.left, target);
-      drawCardTitle(cards.left.x + 62, cards.left.y + 60, "💬", t("settings.title.tone"), target);
-      drawDivider(cards.left.x + 32, 444, cards.left.w - 64, target);
-      drawCardTitle(cards.left.x + 62, 493, "🐾", t("settings.title.chat"), target);
-      drawDivider(cards.left.x + 32, 788, cards.left.w - 64, target);
-      drawCardTitle(cards.left.x + 62, 835, "🔔", t("settings.title.notifications"), target);
-
-      drawCard(cards.middle, target);
-      drawCardTitle(cards.middle.x + 62, cards.middle.y + 60, "⚙", t("settings.title.behavior"), target);
-
-      drawCard(cards.right, target);
-      drawCardTitle(cards.right.x + 62, cards.right.y + 60, "🎨", t("settings.title.theme"), target);
-      writeFit(t("settings.theme.choose"), cards.right.x + 105, cards.right.y + 103, 420, 17, 13, theme.muted, 500, "left", target);
-      writeFit(t("settings.theme.saved"), cards.right.x + 48, cards.right.y + cards.right.h - 62, cards.right.w - 96, 18, 13, theme.muted, 500, "left", target);
+    function isInRect(rect) {
+      return !!W.MouseIn?.(rect.x, rect.y, rect.w, rect.h);
     }
 
-    function drawStaticLayer() {
-      const canvas = getDrawCanvas();
-      if (!canvas) return false;
+    function renderStaticChrome(targetCtx) {
+      const theme = currentTheme();
+      targetCtx.save();
+      const gradient = targetCtx.createLinearGradient(0, 0, 2000, 1000);
+      gradient.addColorStop(0, lighten(theme.soft, 0.65));
+      gradient.addColorStop(0.48, "#ffffff");
+      gradient.addColorStop(1, theme.soft);
+      targetCtx.fillStyle = gradient;
+      targetCtx.fillRect(0, 0, 2000, 1000);
+
+      // Soft ambient corner halos
+      const topGlow = targetCtx.createRadialGradient(220, 110, 20, 220, 110, 420);
+      topGlow.addColorStop(0, withAlpha(theme.icon, 0.2));
+      topGlow.addColorStop(1, "rgba(255, 255, 255, 0)");
+      targetCtx.fillStyle = topGlow;
+      targetCtx.fillRect(0, 0, 700, 520);
+
+      const bottomGlow = targetCtx.createRadialGradient(1780, 900, 20, 1780, 900, 460);
+      bottomGlow.addColorStop(0, withAlpha(theme.icon, 0.18));
+      bottomGlow.addColorStop(1, "rgba(255, 255, 255, 0)");
+      targetCtx.fillStyle = bottomGlow;
+      targetCtx.fillRect(1260, 440, 740, 560);
+
+      roundedRect(targetCtx, 20, 16, 1960, 968, 44, "rgba(255, 255, 255, 0.54)", withAlpha(theme.border, 0.9), 2);
+
+      // Subtle corner-only paw & heart accents
+      writeOn(targetCtx, "🐾", 82, 74, 42, withAlpha(theme.icon, 0.2), 700, "center");
+      writeOn(targetCtx, "💗", 142, 54, 24, withAlpha(theme.accent, 0.18), 700, "center");
+      writeOn(targetCtx, "🐾", 1930, 938, 36, withAlpha(theme.icon, 0.18), 700, "center");
+
+      // Header centerpiece pill with cat-ear silhouette crest
+      const banner = { x: 540, y: 34, w: 808, h: 94 };
+      drawCatEarCrest(targetCtx, 608, 81, 28, theme);
+      roundedRect(targetCtx, banner.x, banner.y, banner.w, banner.h, 47, "rgba(255, 255, 255, 0.86)", theme.border, 2);
+      drawCatEarCrest(targetCtx, 608, 81, 26, theme);
+      writeFitOn(targetCtx, t("settings.header"), 958, 66, 610, 38, 25, theme.text, 800, "center");
+      const versionBadge = `v${VERSION} · ${t("channel.stable")}`;
+      roundedRect(targetCtx, 838, 90, 240, 28, 14, withAlpha(theme.soft, 0.95), withAlpha(theme.border, 0.9), 1.2);
+      writeFitOn(targetCtx, versionBadge, 958, 105, 220, 16, 13, theme.accent, 700, "center");
+
+      // Three main glass cards
+      drawCardOn(targetCtx, cards.left, theme);
+      drawCardOn(targetCtx, cards.middle, theme);
+      drawCardOn(targetCtx, cards.right, theme);
+
+      // Left card section pills & dividers
+      drawSectionHeaderOn(targetCtx, cards.left.x + 26, 170, "💬", t("settings.title.tone"), theme);
+      drawDividerOn(targetCtx, cards.left.x + 28, 412, cards.left.w - 56, theme);
+      drawSectionHeaderOn(targetCtx, cards.left.x + 26, 422, "🐾", t("settings.title.chat"), theme);
+      drawDividerOn(targetCtx, cards.left.x + 28, 756, cards.left.w - 56, theme);
+      drawSectionHeaderOn(targetCtx, cards.left.x + 26, 766, "🔔", t("settings.title.notifications"), theme);
+
+      // Middle card section pill & sub-panels
+      drawSectionHeaderOn(targetCtx, cards.middle.x + 26, 170, "⚙", t("settings.title.behavior"), theme);
+      roundedRect(targetCtx, nyanPanel.x, nyanPanel.y, nyanPanel.w, nyanPanel.h, 22, "rgba(255, 255, 255, 0.86)", withAlpha(theme.border, 0.92), 1.5);
+      writeFitOn(targetCtx, t("settings.nyanChance.title"), nyanPanel.x + 26, nyanPanel.y + 34, 410, 22, 16, theme.text, 800);
+      writeFitOn(targetCtx, t("settings.nyanChance.description"), nyanPanel.x + 26, nyanPanel.y + 68, 510, 17, 13, theme.muted, 500);
+
+      // Right card section pill & footer
+      drawSectionHeaderOn(targetCtx, cards.right.x + 26, 170, "🎨", t("settings.title.theme"), theme);
+      writeFitOn(targetCtx, t("settings.theme.choose"), cards.right.x + 32, 234, cards.right.w - 64, 18, 14, theme.muted, 600);
+      roundedRect(targetCtx, cards.right.x + 26, 862, cards.right.w - 52, 58, 18, withAlpha(theme.soft, 0.78), withAlpha(theme.border, 0.85), 1.2);
+      writeFitOn(targetCtx, `✨ ${t("settings.theme.saved")}`, cards.right.x + cards.right.w / 2, 891, cards.right.w - 84, 18, 13, theme.muted, 600, "center");
+
+      targetCtx.restore();
+    }
+
+    function drawStaticLayer(canvas) {
       const nextKey = `${config.theme}|${resolveUiLocale()}`;
-      if (typeof canvas.drawImage === "function" && typeof document !== "undefined" && typeof document.createElement === "function") {
+      if (typeof document !== "undefined" && typeof document.createElement === "function" && typeof canvas.drawImage === "function") {
         if (!staticLayerCanvas) {
           staticLayerCanvas = document.createElement("canvas");
           staticLayerCanvas.width = 2000;
           staticLayerCanvas.height = 1000;
         }
-        const offCtx = staticLayerCanvas.getContext?.("2d");
-        if (offCtx && typeof offCtx.save === "function") {
-          if (staticLayerKey !== nextKey) {
+        if (staticLayerKey !== nextKey) {
+          const offCtx = staticLayerCanvas.getContext?.("2d");
+          if (offCtx && typeof offCtx.save === "function") {
             offCtx.clearRect(0, 0, 2000, 1000);
             renderStaticChrome(offCtx);
             staticLayerKey = nextKey;
           }
+        }
+        if (staticLayerKey === nextKey) {
           canvas.drawImage(staticLayerCanvas, 0, 0);
-          return true;
+          return;
         }
       }
       renderStaticChrome(canvas);
-      return true;
     }
 
     function run() {
       try {
-        drawStaticLayer();
-        drawHeaderButtons();
-        drawFeatureCard();
-        drawBehaviorCard();
-        drawThemeCard();
+        const canvas = getDrawCanvas();
+        if (!canvas) return;
+        drawStaticLayer(canvas);
+        drawHeaderControls(canvas);
+        drawFeatureRows(canvas);
+        drawBehaviorControls(canvas);
+        drawThemeRows(canvas);
       } catch (err) {
         console.error("[BCNekoSettings] render failed:", err);
       }
     }
 
     function click() {
-      if (W.MouseIn?.(exitButton.x, exitButton.y, exitButton.w, exitButton.h)) {
+      if (isInRect(exitButton)) {
         W.PreferenceExit?.();
         return;
       }
 
-      if (W.MouseIn?.(localeButton.x, localeButton.y, localeButton.w, localeButton.h)) {
+      if (isInRect(localeButton)) {
         cycleUiLocale();
-        invalidateStaticLayer();
         return;
       }
 
-      if (W.MouseIn?.(contentLocaleButton.x, contentLocaleButton.y, contentLocaleButton.w, contentLocaleButton.h)) {
+      if (isInRect(contentLocaleButton)) {
         void cycleContentLocale();
         return;
       }
 
       for (const row of featureRows) {
-        if (W.MouseIn?.(104, row.y - 18, 42, 42)) {
+        if (isInRect(row)) {
           toggleConfig(row.key);
           return;
         }
       }
 
-      if (W.MouseIn?.(slider.x - 12, slider.y - 28, slider.w + 130, 72)) {
-        const mouseX = Number(W.MouseX ?? 0);
-        config.nyanChance = clamp((mouseX - slider.x) / slider.w, 0, 1);
-        saveConfig();
-        return;
-      }
-
-      if (W.MouseIn?.(enabledRow.x, enabledRow.y - 18, 42, 42)) {
+      if (isInRect(enabledCard)) {
         toggleConfig("enabled");
         return;
       }
 
-      if (W.MouseIn?.(targetButton.x, targetButton.y, targetButton.w, targetButton.h)) {
+      for (const preset of sliderPresets) {
+        if (isInRect(preset)) {
+          config.nyanChance = preset.value;
+          saveConfig();
+          return;
+        }
+      }
+
+      if (W.MouseIn?.(slider.x - 16, slider.y - 24, slider.w + 32, 56)) {
+        draggingSlider = true;
+        updateSliderFromMouse();
+        saveConfig();
+        return;
+      }
+
+      if (isInRect(targetCard)) {
         cycleActionTargetMode();
         return;
       }
 
-      if (W.MouseIn?.(actionButton.x, actionButton.y, actionButton.w, actionButton.h)) {
+      if (isInRect(actionCard)) {
         editActions();
         return;
       }
 
       for (const row of themeRows) {
-        if (W.MouseIn?.(row.x, row.y, row.w, row.h)) {
+        if (isInRect(row)) {
           config.theme = row.id;
           saveConfig();
           syncBodyState();
-          invalidateStaticLayer();
           showToast(t("toast.themeChanged", { theme: t(`theme.${row.id}`) }));
           return;
         }
       }
     }
 
-    function drawSettingsBackground(target = getDrawCanvas()) {
-      const canvas = target;
-      if (!canvas) return;
+    function drawHeaderControls(canvas) {
       const theme = currentTheme();
-      canvas.save();
-      const gradient = canvas.createLinearGradient(0, 0, 2000, 1000);
-      gradient.addColorStop(0, lighten(theme.soft, 0.72));
-      gradient.addColorStop(0.54, "#ffffff");
-      gradient.addColorStop(1, theme.soft);
-      canvas.fillStyle = gradient;
-      canvas.fillRect(0, 0, 2000, 1000);
-      roundedRect(canvas, 10, 10, 1980, 950, 54, "rgba(255,255,255,0.56)", theme.border, 2);
-      write("🐾", 108, 92, 70, withAlpha(theme.icon, 0.14), 700, "center", canvas);
-      write("🐾", 620, 105, 30, withAlpha(theme.icon, 0.82), 700, "center", canvas);
-      write("🐾", 1280, 105, 30, withAlpha(theme.icon, 0.82), 700, "center", canvas);
-      canvas.restore();
-    }
-
-    function drawHeaderButtons() {
+      drawPillButton(canvas, contentLocaleButton, "🐾", contentLocaleButtonLabel(), isInRect(contentLocaleButton), theme);
+      drawPillButton(canvas, localeButton, "🌐", uiLocaleButtonLabel(), isInRect(localeButton), theme);
       W.DrawButton?.(exitButton.x, exitButton.y, exitButton.w, exitButton.h, "", "White", "Icons/Exit.png", t("settings.back"));
-      W.DrawButton?.(
-        contentLocaleButton.x,
-        contentLocaleButton.y,
-        contentLocaleButton.w,
-        contentLocaleButton.h,
-        contentLocaleButtonLabel(),
-        "White",
-        "",
-        t("settings.contentLocale.tooltip"),
-      );
-      W.DrawButton?.(
-        localeButton.x,
-        localeButton.y,
-        localeButton.w,
-        localeButton.h,
-        uiLocaleButtonLabel(),
-        "White",
-        "",
-        t("settings.uiLocale.tooltip"),
-      );
     }
 
-    function drawFeatureCard() {
+    function drawFeatureRows(canvas) {
       const theme = currentTheme();
-      drawFeatureRow(featureRows[0], theme);
-      drawFeatureRow(featureRows[1], theme);
-      drawFeatureRow(featureRows[2], theme);
-      drawFeatureRow(featureRows[3], theme);
-      drawFeatureRow(featureRows[4], theme);
-      drawFeatureRow(featureRows[5], theme);
+      for (const row of featureRows) {
+        const checked = !!config[row.key];
+        const hovered = isInRect(row);
+        const fill = checked
+          ? withAlpha(theme.soft, hovered ? 0.96 : 0.78)
+          : hovered
+            ? "rgba(255, 255, 255, 0.98)"
+            : "rgba(255, 255, 255, 0.84)";
+        const stroke = hovered ? theme.accent : checked ? withAlpha(theme.accent, 0.55) : withAlpha(theme.border, 0.85);
+        roundedRect(canvas, row.x, row.y, row.w, row.h, 18, fill, stroke, hovered ? 2.2 : 1.5);
+        if (checked) {
+          roundedRect(canvas, row.x + 8, row.y + 16, 5, row.h - 32, 999, theme.accent, "transparent", 0);
+        }
+        writeFitOn(canvas, t(row.titleKey), row.x + 24, row.y + 27, row.w - 118, 21, 15, theme.text, 800);
+        writeWrappedOn(canvas, t(row.descKey), row.x + 24, row.y + 54, row.w - 118, 16, 20, theme.muted, 500, 2);
+        drawToggleSwitch(canvas, row.x + row.w - 82, row.y + (row.h - 36) / 2, 64, 36, checked, theme);
+      }
     }
 
-    function drawBehaviorCard() {
+    function drawBehaviorControls(canvas) {
       const theme = currentTheme();
       const percent = Math.round(config.nyanChance * 100);
 
-      drawCheckBox(enabledRow.x, enabledRow.y, !!config.enabled);
-      writeFit(t("settings.enabled.title"), enabledRow.x + 70, enabledRow.y + 2, 500, 24, 18, theme.text, 700);
-      writeFit(t(config.enabled ? "settings.enabled.on" : "settings.enabled.off"), enabledRow.x + 70, enabledRow.y + 38, 500, 18, 14, theme.muted, 500);
+      // 1. Master Neko Mode Hero Card
+      const masterHovered = isInRect(enabledCard);
+      const masterFill = config.enabled
+        ? withAlpha(theme.soft, masterHovered ? 0.98 : 0.88)
+        : masterHovered
+          ? "rgba(255, 255, 255, 0.96)"
+          : "rgba(250, 248, 250, 0.88)";
+      roundedRect(
+        canvas,
+        enabledCard.x,
+        enabledCard.y,
+        enabledCard.w,
+        enabledCard.h,
+        22,
+        masterFill,
+        config.enabled || masterHovered ? theme.accent : theme.border,
+        config.enabled ? 2.4 : 1.6,
+      );
+      circle(canvas, enabledCard.x + 44, enabledCard.y + enabledCard.h / 2, 26, "#ffffff", withAlpha(theme.accent, 0.5), 2);
+      writeOn(canvas, config.enabled ? "🐱" : "💤", enabledCard.x + 44, enabledCard.y + enabledCard.h / 2 + 2, 28, theme.accent, 700, "center");
+      writeFitOn(canvas, t("settings.enabled.title"), enabledCard.x + 84, enabledCard.y + 38, 376, 23, 17, theme.text, 800);
+      writeFitOn(
+        canvas,
+        t(config.enabled ? "settings.enabled.on" : "settings.enabled.off"),
+        enabledCard.x + 84,
+        enabledCard.y + 72,
+        376,
+        17,
+        13,
+        theme.muted,
+        600,
+      );
+      drawToggleSwitch(canvas, enabledCard.x + enabledCard.w - 92, enabledCard.y + 34, 72, 40, !!config.enabled, theme);
 
-      drawSlider();
-      write(`${percent}%`, slider.x + slider.w + 48, slider.y + 5, 25, theme.accent, 700, "left");
-      writeFit(t("settings.nyanChance.title"), cards.middle.x + 40, 447, cards.middle.w - 80, 23, 17, theme.text, 700);
-      writeFit(t("settings.nyanChance.description"), cards.middle.x + 40, 485, cards.middle.w - 80, 18, 14, theme.muted, 500);
+      // 2. Nyan probability badge, slider, presets, and bubble preview
+      roundedRect(canvas, nyanPanel.x + nyanPanel.w - 104, nyanPanel.y + 16, 82, 36, 18, withAlpha(theme.soft, 0.95), theme.accent, 1.8);
+      writeOn(canvas, `${percent}%`, nyanPanel.x + nyanPanel.w - 63, nyanPanel.y + 35, 20, theme.accent, 800, "center");
 
-      roundedRect(getDrawCanvas(), cards.middle.x + 30, 540, cards.middle.w - 60, 108, 16, withAlpha(theme.soft, 0.9), theme.border, 2);
-      write(t("settings.nyanChance.sample"), cards.middle.x + 60, 581, 28, theme.accent, 800);
-      writeFit(t("settings.nyanChance.preview"), cards.middle.x + 60, 622, cards.middle.w - 190, 18, 14, theme.muted, 500);
-      write("ฅ^•ω•^ฅ", cards.middle.x + cards.middle.w - 52, 590, 44, theme.accent, 800, "right");
+      drawSlider(canvas, theme);
 
-      drawLargeButton(targetButton, "◎", targetModeLabel());
-      writeFit(t("settings.target.title"), targetButton.x + 265, targetButton.y + 24, 320, 22, 16, theme.accent, 800);
-      writeFit(t("settings.target.description"), targetButton.x + 265, targetButton.y + 59, 320, 17, 13, theme.muted, 500);
+      for (const preset of sliderPresets) {
+        const active = Math.abs(config.nyanChance - preset.value) < 0.015;
+        const hovered = isInRect(preset);
+        roundedRect(
+          canvas,
+          preset.x,
+          preset.y,
+          preset.w,
+          preset.h,
+          12,
+          active ? theme.accent : hovered ? withAlpha(theme.soft, 0.95) : "rgba(255, 255, 255, 0.9)",
+          active || hovered ? theme.accent : theme.border,
+          1.4,
+        );
+        writeOn(canvas, preset.label, preset.x + preset.w / 2, preset.y + preset.h / 2 + 1, 16, active ? "#ffffff" : theme.text, 700, "center");
+      }
 
-      drawLargeButton(actionButton, "⚡", t("settings.actions.button"));
-      writeFit(t("settings.actions.source"), actionButton.x + 265, actionButton.y + 24, 320, 18, 13, theme.muted, 500);
-      writeFit(t("settings.actions.fallback"), actionButton.x + 265, actionButton.y + 56, 320, 18, 13, theme.muted, 500);
+      // Cute speech bubble preview card
+      const previewBox = { x: nyanPanel.x + 22, y: nyanPanel.y + 188, w: nyanPanel.w - 44, h: 90 };
+      roundedRect(canvas, previewBox.x, previewBox.y, previewBox.w, previewBox.h, 18, withAlpha(theme.soft, 0.85), theme.border, 1.5);
+      circle(canvas, previewBox.x + 36, previewBox.y + previewBox.h / 2, 22, "#ffffff", theme.border, 1.5);
+      writeOn(canvas, "🐾", previewBox.x + 36, previewBox.y + previewBox.h / 2 + 1, 22, theme.icon, 700, "center");
+      const sampleSuffix = config.contentLocale === "en"
+        ? (percent >= 50 ? " nya" : "")
+        : (percent >= 50 ? "です" : "");
+      writeFitOn(canvas, `${t("settings.nyanChance.sample")}${sampleSuffix}`, previewBox.x + 72, previewBox.y + 32, 280, 24, 18, theme.accent, 800);
+      writeFitOn(canvas, t("settings.nyanChance.preview"), previewBox.x + 72, previewBox.y + 64, 300, 16, 13, theme.muted, 500);
+      writeOn(canvas, "ฅ^•ω•^ฅ", previewBox.x + previewBox.w - 20, previewBox.y + previewBox.h / 2 + 2, 30, theme.accent, 800, "right");
+
+      // 3. Target Mode Card
+      drawActionSettingCard(
+        canvas,
+        targetCard,
+        targetButton,
+        "◎",
+        t("settings.target.title"),
+        [t("settings.target.description")],
+        targetModeLabel(),
+        isInRect(targetCard),
+        theme,
+      );
+
+      // 4. Action Library Card
+      drawActionSettingCard(
+        canvas,
+        actionCard,
+        actionButton,
+        "⚡",
+        t("settings.actions.button"),
+        [t("settings.actions.source"), t("settings.actions.fallback")],
+        t("settings.actions.button"),
+        isInRect(actionCard),
+        theme,
+      );
     }
 
-    function drawThemeCard() {
-      themeRows.forEach((row) => {
+    function drawThemeRows(canvas) {
+      for (const row of themeRows) {
         const option = THEME_PRESETS[row.id];
         const selected = config.theme === row.id;
-        roundedRect(getDrawCanvas(), row.x, row.y, row.w, row.h, 16, selected ? withAlpha(option.soft, 0.86) : "rgba(255,255,255,0.82)", selected ? option.accent : "#e8e8e8", selected ? 3 : 1);
-        write("🐾", row.x + 48, row.y + row.h / 2 + 1, 31, option.icon, 700, "center");
-        writeFit(t(`theme.${row.id}`), row.x + 90, row.y + row.h / 2 + 1, 330, 24, 17, selected ? option.text : "#2f2f2f", selected ? 800 : 600);
+        const hovered = isInRect(row);
+        const fill = selected
+          ? withAlpha(option.soft, 0.94)
+          : hovered
+            ? withAlpha(option.soft, 0.55)
+            : "rgba(255, 255, 255, 0.88)";
+        roundedRect(
+          canvas,
+          row.x,
+          row.y,
+          row.w,
+          row.h,
+          18,
+          fill,
+          selected ? option.accent : hovered ? option.icon : "#eadfe4",
+          selected ? 2.6 : 1.5,
+        );
+
+        // 3-circle color palette swatch
+        const cy = row.y + row.h / 2;
+        circle(canvas, row.x + 34, cy, 13, option.soft, option.border, 1.5);
+        circle(canvas, row.x + 52, cy, 13, option.icon, "#ffffff", 1.8);
+        circle(canvas, row.x + 70, cy, 13, option.accent, "#ffffff", 1.8);
+        writeOn(canvas, "🐾", row.x + 108, cy + 1, 24, option.accent, 700, "center");
+        writeFitOn(canvas, t(`theme.${row.id}`), row.x + 136, cy + 1, 260, 23, 17, selected ? option.text : "#3d3338", selected ? 800 : 650);
+
         if (selected) {
-          circle(getDrawCanvas(), row.x + row.w - 16, row.y + 2, 20, option.accent, option.accent, 0);
-          write("✓", row.x + row.w - 16, row.y + 3, 24, "#fff", 900, "center");
+          const pillW = 124;
+          const pillH = 36;
+          const pillX = row.x + row.w - pillW - 18;
+          const pillY = cy - pillH / 2;
+          roundedRect(canvas, pillX, pillY, pillW, pillH, 18, option.accent, "transparent", 0);
+          writeFitOn(canvas, `✓ ${t("settings.theme.active")}`, pillX + pillW / 2, cy + 1, pillW - 18, 16, 13, "#ffffff", 800, "center");
+        } else {
+          circle(canvas, row.x + row.w - 36, cy, 12, "#ffffff", hovered ? option.accent : "#d8ccd2", 2);
         }
-      });
+      }
     }
 
-    function drawFeatureRow(row, theme) {
-      drawCheckBox(104, row.y, !!config[row.key]);
-      writeFit(t(row.titleKey), 172, row.y + 2, 450, 23, 16, theme.text, 700);
-      writeWrapped(t(row.descKey), 172, row.y + 36, 450, 18, 23, theme.muted, 500, 2);
+    function drawCatEarCrest(ctx, cx, cy, r, theme) {
+      ctx.save();
+      ctx.fillStyle = theme.accent;
+      // Left ear
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.82, cy - r * 0.35);
+      ctx.lineTo(cx - r * 0.95, cy - r * 1.18);
+      ctx.lineTo(cx - r * 0.18, cy - r * 0.78);
+      ctx.closePath();
+      ctx.fill();
+      // Right ear
+      ctx.beginPath();
+      ctx.moveTo(cx + r * 0.82, cy - r * 0.35);
+      ctx.lineTo(cx + r * 0.95, cy - r * 1.18);
+      ctx.lineTo(cx + r * 0.18, cy - r * 0.78);
+      ctx.closePath();
+      ctx.fill();
+      circle(ctx, cx, cy, r, withAlpha(theme.soft, 0.98), theme.accent, 2.2);
+      writeOn(ctx, "🐾", cx, cy + 2, Math.round(r * 1.05), theme.accent, 800, "center");
+      ctx.restore();
     }
 
-    function drawSlider() {
-      const canvas = getDrawCanvas();
-      if (!canvas) return;
-      const theme = currentTheme();
-      canvas.save();
-      roundedRect(canvas, slider.x, slider.y, slider.w, slider.h, 999, withAlpha(theme.accent, 0.28), "transparent", 0);
-      roundedRect(canvas, slider.x, slider.y, slider.w * config.nyanChance, slider.h, 999, theme.accent, "transparent", 0);
-      circle(canvas, slider.x + slider.w * config.nyanChance, slider.y + slider.h / 2, 17, "#fff", theme.accent, 3);
-      canvas.restore();
+    function drawPillButton(ctx, rect, icon, label, hovered, theme) {
+      roundedRect(
+        ctx,
+        rect.x,
+        rect.y,
+        rect.w,
+        rect.h,
+        rect.h / 2,
+        hovered ? withAlpha(theme.soft, 0.98) : "rgba(255, 255, 255, 0.92)",
+        hovered ? theme.accent : theme.border,
+        hovered ? 2.4 : 1.8,
+      );
+      writeOn(ctx, icon, rect.x + 28, rect.y + rect.h / 2 + 1, 21, theme.accent, 700, "center");
+      writeFitOn(ctx, label, rect.x + 50, rect.y + rect.h / 2 + 1, rect.w - 66, 20, 14, theme.text, 700);
     }
 
-    function drawCard(rect, target = getDrawCanvas()) {
-      const theme = currentTheme();
-      roundedRect(target, rect.x, rect.y, rect.w, rect.h, 28, "rgba(255,255,255,0.78)", withAlpha(theme.border, 0.78), 1.5);
-      shadowHint(rect.x, rect.y, rect.w, rect.h, theme.glow, target);
+    function drawToggleSwitch(ctx, x, y, w, h, checked, theme) {
+      const r = h / 2;
+      roundedRect(
+        ctx,
+        x,
+        y,
+        w,
+        h,
+        r,
+        checked ? theme.accent : "#e8dde2",
+        checked ? theme.accent : "#d6c7ce",
+        1.5,
+      );
+      const knobR = r - 4;
+      const knobX = checked ? x + w - r : x + r;
+      const knobY = y + r;
+      circle(ctx, knobX, knobY, knobR, "#ffffff", "rgba(0,0,0,0.06)", 1);
+      if (checked) {
+        circle(ctx, knobX, knobY, 4, theme.accent, "transparent", 0);
+      }
     }
 
-    function drawCardTitle(x, y, icon, title, target = getDrawCanvas()) {
-      const theme = currentTheme();
-      write(icon, x - 5, y, 34, theme.icon, 800, "center", target);
-      write(title, x + 40, y, 28, theme.accent, 800, "left", target);
+    function drawActionSettingCard(ctx, cardRect, btnRect, icon, title, descLines, btnLabel, hovered, theme) {
+      roundedRect(
+        ctx,
+        cardRect.x,
+        cardRect.y,
+        cardRect.w,
+        cardRect.h,
+        20,
+        hovered ? "rgba(255, 255, 255, 0.98)" : "rgba(255, 255, 255, 0.86)",
+        hovered ? theme.accent : withAlpha(theme.border, 0.92),
+        hovered ? 2.2 : 1.5,
+      );
+      circle(ctx, cardRect.x + 38, cardRect.y + cardRect.h / 2, 22, withAlpha(theme.soft, 0.95), theme.border, 1.5);
+      writeOn(ctx, icon, cardRect.x + 38, cardRect.y + cardRect.h / 2 + 1, 24, theme.accent, 800, "center");
+      const textMaxW = btnRect.x - (cardRect.x + 74) - 14;
+      writeFitOn(ctx, title, cardRect.x + 74, cardRect.y + 36, textMaxW, 21, 16, theme.text, 800);
+      if (descLines.length === 1) {
+        writeWrappedOn(ctx, descLines[0], cardRect.x + 74, cardRect.y + 66, textMaxW, 16, 20, theme.muted, 500, 2);
+      } else {
+        writeFitOn(ctx, descLines[0], cardRect.x + 74, cardRect.y + 66, textMaxW, 16, 13, theme.muted, 500);
+        writeFitOn(ctx, descLines[1], cardRect.x + 74, cardRect.y + 89, textMaxW, 16, 13, theme.muted, 500);
+      }
+      roundedRect(
+        ctx,
+        btnRect.x,
+        btnRect.y,
+        btnRect.w,
+        btnRect.h,
+        16,
+        hovered ? theme.accent : withAlpha(theme.soft, 0.95),
+        theme.accent,
+        1.8,
+      );
+      writeFitOn(ctx, btnLabel, btnRect.x + btnRect.w / 2, btnRect.y + btnRect.h / 2 + 1, btnRect.w - 24, 20, 14, hovered ? "#ffffff" : theme.text, 800, "center");
     }
 
-    function drawLargeButton(rect, icon, label) {
-      const theme = currentTheme();
-      roundedRect(getDrawCanvas(), rect.x, rect.y, rect.w, rect.h, 14, withAlpha(theme.soft, 0.76), theme.border, 1.5);
-      write(icon, rect.x + 45, rect.y + rect.h / 2 + 1, 32, theme.icon, 800, "center");
-      write(label, rect.x + 85, rect.y + rect.h / 2 + 1, 24, theme.text, 800);
+    function drawSlider(canvas, theme) {
+      const fillW = Math.max(slider.h, slider.w * config.nyanChance);
+      roundedRect(canvas, slider.x, slider.y, slider.w, slider.h, 999, withAlpha(theme.accent, 0.2), withAlpha(theme.border, 0.8), 1);
+      if (config.nyanChance > 0.005) {
+        roundedRect(canvas, slider.x, slider.y, fillW, slider.h, 999, theme.accent, "transparent", 0);
+      }
+      const knobX = slider.x + slider.w * config.nyanChance;
+      const knobY = slider.y + slider.h / 2;
+      circle(canvas, knobX, knobY, 20, withAlpha(theme.accent, 0.18), "transparent", 0);
+      circle(canvas, knobX, knobY, 14, "#ffffff", theme.accent, 3.2);
     }
 
-    function drawCheckBox(x, y, checked) {
-      const theme = currentTheme();
-      roundedRect(getDrawCanvas(), x, y - 18, 40, 40, 8, checked ? theme.accent : "#fff", checked ? theme.accent : theme.border, 2);
-      if (checked) write("✓", x + 20, y + 2, 32, "#fff", 900, "center");
+    function drawCardOn(ctx, rect, theme) {
+      ctx.save();
+      ctx.shadowColor = theme.glow;
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 8;
+      roundedRect(ctx, rect.x, rect.y, rect.w, rect.h, 30, "rgba(255, 255, 255, 0.80)", withAlpha(theme.border, 0.9), 1.8);
+      ctx.restore();
     }
 
-    function drawDivider(x, y, w, target = getDrawCanvas()) {
-      const canvas = target;
-      if (!canvas) return;
-      const theme = currentTheme();
-      canvas.save();
-      canvas.strokeStyle = withAlpha(theme.border, 0.7);
-      canvas.lineWidth = 2;
-      canvas.beginPath();
-      canvas.moveTo(x, y);
-      canvas.lineTo(x + w, y);
-      canvas.stroke();
-      canvas.restore();
+    function drawSectionHeaderOn(ctx, x, y, icon, title, theme) {
+      roundedRect(ctx, x, y, 260, 40, 20, withAlpha(theme.soft, 0.92), withAlpha(theme.border, 0.85), 1.2);
+      writeOn(ctx, icon, x + 26, y + 21, 22, theme.icon, 800, "center");
+      writeFitOn(ctx, title, x + 48, y + 21, 196, 21, 15, theme.accent, 800);
     }
 
-    function shadowHint(x, y, w, h, color, target = getDrawCanvas()) {
-      const canvas = target;
-      if (!canvas) return;
-      canvas.save();
-      canvas.shadowColor = color;
-      canvas.shadowBlur = 18;
-      canvas.shadowOffsetY = 8;
-      canvas.strokeStyle = "rgba(255,255,255,0.1)";
-      canvas.strokeRect(x + 2, y + 2, w - 4, h - 4);
-      canvas.restore();
+    function drawDividerOn(ctx, x, y, w, theme) {
+      ctx.save();
+      ctx.strokeStyle = withAlpha(theme.border, 0.65);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + w, y);
+      ctx.stroke();
+      ctx.restore();
     }
 
     function roundedRect(canvas, x, y, w, h, radius, fill, stroke, lineWidth = 1) {
@@ -4802,11 +5150,11 @@
       canvas.save();
       canvas.beginPath();
       canvas.arc(x, y, radius, 0, Math.PI * 2);
-      if (fill) {
+      if (fill && fill !== "transparent") {
         canvas.fillStyle = fill;
         canvas.fill();
       }
-      if (stroke && lineWidth > 0) {
+      if (stroke && stroke !== "transparent" && lineWidth > 0) {
         canvas.strokeStyle = stroke;
         canvas.lineWidth = lineWidth;
         canvas.stroke();
@@ -4814,8 +5162,7 @@
       canvas.restore();
     }
 
-    function write(text, x, y, size, color, weight = 500, align = "left", target = getDrawCanvas()) {
-      const canvas = target;
+    function writeOn(canvas, text, x, y, size, color, weight = 500, align = "left") {
       if (!canvas) return;
       canvas.save();
       canvas.font = `${weight} ${size}px Arial, "Microsoft YaHei", sans-serif`;
@@ -4826,13 +5173,12 @@
       canvas.restore();
     }
 
-    function writeFit(text, x, y, maxWidth, size, minSize, color, weight = 500, align = "left", target = getDrawCanvas()) {
-      const canvas = target;
+    function writeFitOn(canvas, text, x, y, maxWidth, size, minSize, color, weight = 500, align = "left") {
       if (!canvas) return;
       const value = String(text || "");
-      const cacheKey = `${value}|${maxWidth}|${size}|${minSize}|${weight}`;
-      let fittedSize = fitTextCache.get(cacheKey);
-      if (fittedSize === undefined) {
+      const key = `${weight}|${size}|${minSize}|${maxWidth}|${value}`;
+      let fittedSize = fitTextCache.get(key);
+      if (!fittedSize) {
         fittedSize = size;
         canvas.save();
         while (fittedSize > minSize) {
@@ -4841,18 +5187,17 @@
           fittedSize -= 1;
         }
         canvas.restore();
-        if (fitTextCache.size > 256) fitTextCache.clear();
-        fitTextCache.set(cacheKey, fittedSize);
+        if (fitTextCache.size >= 256) fitTextCache.clear();
+        fitTextCache.set(key, fittedSize);
       }
-      write(value, x, y, fittedSize, color, weight, align, canvas);
+      writeOn(canvas, value, x, y, fittedSize, color, weight, align);
     }
 
-    function writeWrapped(text, x, y, maxWidth, size, lineHeight, color, weight = 500, maxLines = 2, target = getDrawCanvas()) {
-      const canvas = target;
+    function writeWrappedOn(canvas, text, x, y, maxWidth, size, lineHeight, color, weight = 500, maxLines = 2) {
       if (!canvas) return;
       const value = String(text || "");
-      const cacheKey = `${value}|${maxWidth}|${size}|${weight}|${maxLines}`;
-      let lines = wrapTextCache.get(cacheKey);
+      const key = `${weight}|${size}|${maxWidth}|${maxLines}|${value}`;
+      let lines = wrapTextCache.get(key);
       if (!lines) {
         const tokens = /\s/.test(value) ? value.split(/(\s+)/).filter(Boolean) : Array.from(value);
         lines = [];
@@ -4873,14 +5218,15 @@
         if (lines.length === maxLines) {
           let last = lines[maxLines - 1];
           while (last && canvas.measureText(`${last}…`).width > maxWidth) last = last.slice(0, -1);
-          if (last !== value) lines[maxLines - 1] = `${last.trimEnd()}…`;
+          if (last !== value && lines.join("") !== value) lines[maxLines - 1] = `${last.trimEnd()}…`;
         }
         canvas.restore();
-        if (wrapTextCache.size > 256) wrapTextCache.clear();
-        wrapTextCache.set(cacheKey, lines);
+        lines = lines.slice(0, maxLines);
+        if (wrapTextCache.size >= 256) wrapTextCache.clear();
+        wrapTextCache.set(key, lines);
       }
-      lines.slice(0, maxLines).forEach((item, index) => {
-        write(item, x, y + index * lineHeight, size, color, weight, "left", canvas);
+      lines.forEach((item, index) => {
+        writeOn(canvas, item, x, y + index * lineHeight, size, color, weight);
       });
     }
 
@@ -5014,16 +5360,28 @@
         overflow: hidden;
       }
 
-      body:not(.bcn-enabled) #bcn-soft-paws {
+      body:not(.bcn-enabled) #bcn-soft-paws,
+      body:not(.bcn-decorate-chat) #bcn-soft-paws,
+      body:not(.bcn-chatroom) #bcn-soft-paws {
         display: none !important;
       }
 
       #bcn-soft-paws span {
         position: absolute;
-        opacity: 0.14;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
         color: var(--bcn-icon);
-        font-size: 54px;
-        text-shadow: 0 8px 24px var(--bcn-glow);
+        user-select: none;
+        text-shadow: 0 2px 10px var(--bcn-glow), 0 0 2px rgba(255, 255, 255, 0.72);
+      }
+
+      #bcn-soft-paws span.is-heart {
+        color: var(--bcn-accent);
+        padding: 5px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 72%);
       }
 
       #bcn-panel {

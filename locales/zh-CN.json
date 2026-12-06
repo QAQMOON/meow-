@@ -59,6 +59,7 @@
   "settings.actions.fallback": "失败时将使用缓存或内置动作。",
   "settings.theme.choose": "选择你喜欢的主题颜色",
   "settings.theme.saved": "主题设置将立即生效并保存",
+  "settings.theme.active": "当前使用",
   "theme.sakura": "樱粉",
   "theme.mint": "薄荷",
   "theme.sky": "天空",

@@ -59,6 +59,7 @@
   "settings.actions.fallback": "Falls back to cache or built-in actions if loading fails.",
   "settings.theme.choose": "Choose your preferred theme color",
   "settings.theme.saved": "Theme changes apply immediately and are saved",
+  "settings.theme.active": "Active",
   "theme.sakura": "Sakura",
   "theme.mint": "Mint",
   "theme.sky": "Sky",

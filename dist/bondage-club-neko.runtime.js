@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Bondage Club Neko Chat Enhancer
 // @namespace    https://penyo.ru/
-// @version      2.13.7
+// @version      2.13.8
 // @description  Bondage Club 猫娘插件 FUSAM/CDN 跳板；从 CDN 加载完整正式版核心
 // @author       Penyo (Modified)
 // @match        *://www.bondageprojects.com/club_game*
@@ -31,11 +31,11 @@
 (function () {
   "use strict";
 
-  const VERSION = "2.13.7";
+  const VERSION = "2.13.8";
   const SOURCES = [
-    `https://cdn.jsdelivr.net/gh/QAQMOON/meow-@main/dist/bondage-club-neko.runtime.full.js?v=2.13.7`,
-    `https://fastly.jsdelivr.net/gh/QAQMOON/meow-@main/dist/bondage-club-neko.runtime.full.js?v=2.13.7`,
-    `https://gcore.jsdelivr.net/gh/QAQMOON/meow-@main/dist/bondage-club-neko.runtime.full.js?v=2.13.7`,
+    `https://cdn.jsdelivr.net/gh/QAQMOON/meow-@main/dist/bondage-club-neko.runtime.full.js?v=2.13.8`,
+    `https://fastly.jsdelivr.net/gh/QAQMOON/meow-@main/dist/bondage-club-neko.runtime.full.js?v=2.13.8`,
+    `https://gcore.jsdelivr.net/gh/QAQMOON/meow-@main/dist/bondage-club-neko.runtime.full.js?v=2.13.8`,
   ];
 
   function fetchText(url) {

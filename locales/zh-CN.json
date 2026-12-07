@@ -70,6 +70,8 @@
   "settings.convertOutgoing.description": "发送的消息自动转换为猫娘语气～",
   "settings.convertDisplayed.title": "转换显示语气（convertDisplayed）",
   "settings.convertDisplayed.description": "接收的消息也会变成猫娘语气哦～",
+  "settings.memeReplace.title": "梗词替换（memeReplace）",
+  "settings.memeReplace.description": "将部分网络梗词替换为猫娘风格趣味词～",
   "settings.decorateChat.title": "聊天室美化（decorateChat）",
   "settings.decorateChat.description": "美化聊天界面，添加猫娘风格装饰～",
   "settings.rainOnSend.title": "猫爪表情雨（rainOnSend）",

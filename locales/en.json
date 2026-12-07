@@ -70,6 +70,8 @@
   "settings.convertOutgoing.description": "Automatically rewrites sent messages in a catgirl tone.",
   "settings.convertDisplayed.title": "Displayed tone conversion (convertDisplayed)",
   "settings.convertDisplayed.description": "Also rewrites received chat messages in a catgirl tone.",
+  "settings.memeReplace.title": "Meme word replacement (memeReplace)",
+  "settings.memeReplace.description": "Rewrites selected slang/meme terms into playful catgirl phrasing.",
   "settings.decorateChat.title": "Chat room styling (decorateChat)",
   "settings.decorateChat.description": "Adds catgirl-themed styling and decorative touches.",
   "settings.rainOnSend.title": "Paw reaction rain (rainOnSend)",

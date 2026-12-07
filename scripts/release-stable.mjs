@@ -1102,11 +1102,33 @@ async function purgeAndVerifyCdn({ waitSeconds, version }) {
   console.log(`[pass] CDN verification passed (${checkUrls.length} URLs matched byte-for-byte)`);
 }
 
+function checkBookmarkletSync() {
+  const src = readRepoFile("bondage-club-neko.bookmarklet.js");
+  const collapsed = src.replace(/\r?\n/g, " ").replace(/[ \t]+/g, " ").trim();
+  const expectedHref = `javascript:void%20${encodeURIComponent(collapsed)}`;
+
+  const html = readRepoFile("bondage-club-neko.bookmarks.html");
+  const m = html.match(/HREF="(javascript:[^"]+)"/);
+  assert(m && m[1], "bondage-club-neko.bookmarks.html missing javascript: HREF");
+  assert(m[1] === expectedHref, "bondage-club-neko.bookmarks.html is out of sync with bondage-club-neko.bookmarklet.js");
+
+  const decoded = decodeURIComponent(m[1].replace(/^javascript:/, ""));
+  // Verify decoded bookmarklet parses cleanly
+  new Function(decoded);
+
+  for (const docPath of ["README.md", "README.zh-CN.md"]) {
+    const doc = readRepoFile(docPath);
+    assert(doc.includes(expectedHref), `${docPath} bookmarklet line is out of sync with bondage-club-neko.bookmarklet.js`);
+  }
+  console.log(`[pass] Stage 4b: Bookmarklet sync OK (bookmarklet.js / bookmarks.html / README*.md, ${expectedHref.length} chars)`);
+}
+
 async function runCheckSuite() {
   checkJsSyntax();
   checkJsonFiles();
   const version = checkVersionConsistency();
   checkLocaleSync();
+  checkBookmarkletSync();
   await runRuntimeSmokeTests(version);
   console.log(`\nALL CHECKS PASSED for stable v${version}`);
   return version;

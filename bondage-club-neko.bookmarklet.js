@@ -5,6 +5,17 @@
     alert("请先打开 Bondage Club 游戏页面，再点击猫娘书签。");
     return;
   }
+  if (/^(?:www\.)?bondageprojects\.com$/i.test(location.hostname) && !window.MainCanvas && !window.ServerSend && !document.getElementById("MainCanvas")) {
+    const frame = Array.from(document.querySelectorAll("iframe[src]")).find((el) => /^https:\/\/(?:www\.)?(?:bondageprojects\.elementfx\.com|bondage-?europe\.com|bondage-asia\.com)\//i.test(el.src));
+    if (frame) {
+      if (confirm("检测到当前是外层套壳页（游戏运行在跨域 iframe 中），书签无法直接注入。\n点击“确定”跳转到游戏实际页面后再点一次猫娘书签。")) {
+        location.href = frame.src;
+      }
+    } else {
+      alert("检测到当前是外层入口页，请直接打开游戏实际页面（如 bondageprojects.elementfx.com / bondage-europe.com / bondage-asia.com）后再点击猫娘书签。");
+    }
+    return;
+  }
   if (window.BCNekoEnhancer || window.BCNekoBookmarkletLoading) return;
   window.BCNekoBookmarkletLoading = true;
 

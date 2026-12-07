@@ -189,6 +189,11 @@
   const VERSION = "2.13.9";
   const STORE_KEY = "bcNekoEnhancer.config.v2";
   const MOD_SDK_URL = "https://cdn.jsdelivr.net/npm/bondage-club-mod-sdk@1.2.0/dist/bcmodsdk.js";
+  const MOD_SDK_URLS = [
+    MOD_SDK_URL,
+    "https://fastly.jsdelivr.net/npm/bondage-club-mod-sdk@1.2.0/dist/bcmodsdk.js",
+    "https://gcore.jsdelivr.net/npm/bondage-club-mod-sdk@1.2.0/dist/bcmodsdk.js",
+  ];
   const CONTENT_BASE_URL = "https://cdn.jsdelivr.net/gh/QAQMOON/meow-@main/content";
   const ACTION_LIBRARY_URLS = {
     "zh-CN": `${CONTENT_BASE_URL}/zh-CN/actions.json`,
@@ -432,6 +437,10 @@
   let roomEffectsPatched = false;
   let bcModApi = null;
   let sdkLoadingPromise = null;
+  let sdkRetryCount = 0;
+  let lastSdkRetryAt = 0;
+  const SDK_MAX_RETRIES = 6;
+  const SDK_RETRY_INTERVAL = 5000;
   let settingsRegistered = false;
   let runtimeInitialized = false;
   let nekoActivityInitializationAttempted = false;
@@ -1233,17 +1242,41 @@
       return Promise.resolve(W.bcModSdk);
     }
     if (sdkLoadingPromise) return sdkLoadingPromise;
-    sdkLoadingPromise = requestText(MOD_SDK_URL).then((code) => new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.textContent = `${code}\n//# sourceURL=${MOD_SDK_URL}`;
-      script.onload = () => script.remove();
-      (document.head || document.documentElement).appendChild(script);
-      setTimeout(() => {
-        script.remove();
-        if (W.bcModSdk?.registerMod) resolve(W.bcModSdk);
-        else reject(new Error("BC mod SDK loaded without bcModSdk"));
-      }, 0);
-    }));
+    sdkLoadingPromise = (async () => {
+      const errors = [];
+      let code = "";
+      let sourceUrl = MOD_SDK_URL;
+      for (const url of MOD_SDK_URLS) {
+        try {
+          const text = await requestText(url);
+          if (!text || !text.includes("bcModSdk")) {
+            throw new Error("SDK signature missing");
+          }
+          code = text;
+          sourceUrl = url;
+          break;
+        } catch (error) {
+          errors.push(`${url}: ${error?.message || error}`);
+        }
+      }
+      if (!code) {
+        throw new Error(errors.join(" | ") || "BC mod SDK fetch failed");
+      }
+      return await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.textContent = `${code}\n//# sourceURL=${sourceUrl}`;
+        script.onload = () => script.remove();
+        (document.head || document.documentElement).appendChild(script);
+        setTimeout(() => {
+          script.remove();
+          if (W.bcModSdk?.registerMod) resolve(W.bcModSdk);
+          else reject(new Error("BC mod SDK loaded without bcModSdk"));
+        }, 0);
+      });
+    })().catch((error) => {
+      sdkLoadingPromise = null;
+      throw error;
+    });
     return sdkLoadingPromise;
   }
 
@@ -4777,6 +4810,14 @@
 
   function retryHostHooks() {
     if (document.hidden) return;
+    if (!bcModApi && !sdkLoadingPromise && sdkRetryCount < SDK_MAX_RETRIES) {
+      const now = Date.now();
+      if (now - lastSdkRetryAt >= SDK_RETRY_INTERVAL) {
+        lastSdkRetryAt = now;
+        sdkRetryCount += 1;
+        registerModSdk();
+      }
+    }
     const chatReady = patchBC();
     const badgeReady = patchStatusBadge();
     const roomReady = patchRoomEffects();

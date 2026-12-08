@@ -385,7 +385,7 @@
     },
   };
   const THEME_ORDER = ["sakura", "mint", "sky", "cream", "lavender", "tea"];
-  const CHAT_FONT_SIZE_OPTIONS = ["auto", "13", "14", "16"];
+  const CHAT_FONT_SIZE_OPTIONS = ["auto", "14", "16", "18"];
 
   const defaults = {
     uiLocale: BOOTSTRAP.defaultUiLocale || "auto",
@@ -394,7 +394,7 @@
     convertOutgoing: true,
     convertDisplayed: true,
     memeReplace: true,
-    chatFontSize: "14",
+    chatFontSize: "18",
     decorateChat: true,
     rainOnSend: false,
     quickWheel: true,
@@ -1318,7 +1318,7 @@
   }
 
   function chatFontSizeLabel(value = config.chatFontSize) {
-    const normalized = String(value || "14");
+    const normalized = String(value || defaults.chatFontSize);
     return normalized === "auto" ? t("settings.chatFontSize.auto") : `${normalized}px`;
   }
 
@@ -6111,20 +6111,20 @@
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85), 0 8px 22px var(--bcn-glow);
       }
 
-      body[data-bcn-chat-font="13"] #TextAreaChatLog,
       body[data-bcn-chat-font="14"] #TextAreaChatLog,
       body[data-bcn-chat-font="16"] #TextAreaChatLog,
-      body[data-bcn-chat-font="13"] #InputChat,
+      body[data-bcn-chat-font="18"] #TextAreaChatLog,
       body[data-bcn-chat-font="14"] #InputChat,
-      body[data-bcn-chat-font="16"] #InputChat {
-        font-size: var(--bcn-chat-font-size, 14px) !important;
+      body[data-bcn-chat-font="16"] #InputChat,
+      body[data-bcn-chat-font="18"] #InputChat {
+        font-size: var(--bcn-chat-font-size, 18px) !important;
         line-height: 1.42 !important;
       }
 
-      body[data-bcn-chat-font="13"] #TextAreaChatLog .ChatMessage:not(.ChatMessageEmote):not(.ChatMessageAction):not(.ChatMessageActivity),
       body[data-bcn-chat-font="14"] #TextAreaChatLog .ChatMessage:not(.ChatMessageEmote):not(.ChatMessageAction):not(.ChatMessageActivity),
-      body[data-bcn-chat-font="16"] #TextAreaChatLog .ChatMessage:not(.ChatMessageEmote):not(.ChatMessageAction):not(.ChatMessageActivity) {
-        font-size: var(--bcn-chat-font-size, 14px) !important;
+      body[data-bcn-chat-font="16"] #TextAreaChatLog .ChatMessage:not(.ChatMessageEmote):not(.ChatMessageAction):not(.ChatMessageActivity),
+      body[data-bcn-chat-font="18"] #TextAreaChatLog .ChatMessage:not(.ChatMessageEmote):not(.ChatMessageAction):not(.ChatMessageActivity) {
+        font-size: var(--bcn-chat-font-size, 18px) !important;
         line-height: 1.42 !important;
       }
 

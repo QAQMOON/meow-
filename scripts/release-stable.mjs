@@ -771,9 +771,9 @@ async function runRuntimeSmokeTests(expectedVersion) {
   );
   assert(api.config.rainOnSend === false, `Expected default rainOnSend=false, got ${api.config.rainOnSend}`);
   assert(api.config.memeReplace === true, `Expected default memeReplace=true, got ${api.config.memeReplace}`);
-  assert(api.config.chatFontSize === "14", `Expected default chatFontSize="14", got ${api.config.chatFontSize}`);
-  assert(body.dataset.bcnChatFont === "14", `Expected body.dataset.bcnChatFont="14", got ${body.dataset.bcnChatFont}`);
-  assert(body.style["--bcn-chat-font-size"] === "14px", `Expected --bcn-chat-font-size="14px", got ${body.style["--bcn-chat-font-size"]}`);
+  assert(api.config.chatFontSize === "18", `Expected default chatFontSize="18", got ${api.config.chatFontSize}`);
+  assert(body.dataset.bcnChatFont === "18", `Expected body.dataset.bcnChatFont="18", got ${body.dataset.bcnChatFont}`);
+  assert(body.style["--bcn-chat-font-size"] === "18px", `Expected --bcn-chat-font-size="18px", got ${body.style["--bcn-chat-font-size"]}`);
   assert(api.status().patched === true, "Expected bcModSdk hooks to be patched");
 
   const genMsg = invokeHooked("ChatRoomGenerateChatRoomChatMessage", sandbox.ChatRoomGenerateChatRoomChatMessage);
@@ -792,12 +792,12 @@ async function runRuntimeSmokeTests(expectedVersion) {
   assert(api.config.memeReplace === false, "Clicking memeReplace row should toggle memeReplace to false");
   registeredExtension.click();
   assert(api.config.memeReplace === true, "Clicking memeReplace row again should toggle memeReplace back to true");
-  // fontSizeButtons are at y=644..686, x=737 + idx*134 (idx 0=auto, 1=13, 2=14, 3=16)
+  // fontSizeButtons are at y=644..686, x=737 + idx*134 (idx 0=auto, 1=14, 2=16, 3=18)
   for (const [idx, expectedVal, expectedCss] of [
     [0, "auto", undefined],
-    [1, "13", "13px"],
-    [3, "16", "16px"],
-    [2, "14", "14px"],
+    [1, "14", "14px"],
+    [2, "16", "16px"],
+    [3, "18", "18px"],
   ]) {
     sandbox.MouseX = 737 + idx * 134 + 60;
     sandbox.MouseY = 665;

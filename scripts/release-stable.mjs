@@ -347,6 +347,9 @@ function checkLocaleSync() {
     "settings.theme.active",
     "settings.memeReplace.title",
     "settings.memeReplace.description",
+    "settings.chatFontSize.title",
+    "settings.chatFontSize.auto",
+    "toast.chatFontSizeChanged",
   ]) {
     assert(requiredKey in zhFile && requiredKey in enFile, `locales/*.json missing ${requiredKey}`);
     assert(
@@ -768,6 +771,9 @@ async function runRuntimeSmokeTests(expectedVersion) {
   );
   assert(api.config.rainOnSend === false, `Expected default rainOnSend=false, got ${api.config.rainOnSend}`);
   assert(api.config.memeReplace === true, `Expected default memeReplace=true, got ${api.config.memeReplace}`);
+  assert(api.config.chatFontSize === "14", `Expected default chatFontSize="14", got ${api.config.chatFontSize}`);
+  assert(body.dataset.bcnChatFont === "14", `Expected body.dataset.bcnChatFont="14", got ${body.dataset.bcnChatFont}`);
+  assert(body.style["--bcn-chat-font-size"] === "14px", `Expected --bcn-chat-font-size="14px", got ${body.style["--bcn-chat-font-size"]}`);
   assert(api.status().patched === true, "Expected bcModSdk hooks to be patched");
 
   const genMsg = invokeHooked("ChatRoomGenerateChatRoomChatMessage", sandbox.ChatRoomGenerateChatRoomChatMessage);
@@ -775,7 +781,7 @@ async function runRuntimeSmokeTests(expectedVersion) {
   const drawStatus = invokeHooked("ChatRoomDrawCharacterStatusIcons", sandbox.ChatRoomDrawCharacterStatusIcons);
   const runRoom = invokeHooked("ChatRoomRun", sandbox.ChatRoomRun);
 
-  // --- Test A: Settings UI lifecycle & memeReplace toggle click ---
+  // --- Test A: Settings UI lifecycle, memeReplace toggle & chatFontSize 4-option selector ---
   assert(registeredExtension, "PreferenceRegisterExtensionSetting was not called");
   registeredExtension.load();
   registeredExtension.run();
@@ -786,6 +792,25 @@ async function runRuntimeSmokeTests(expectedVersion) {
   assert(api.config.memeReplace === false, "Clicking memeReplace row should toggle memeReplace to false");
   registeredExtension.click();
   assert(api.config.memeReplace === true, "Clicking memeReplace row again should toggle memeReplace back to true");
+  // fontSizeButtons are at y=644..686, x=737 + idx*134 (idx 0=auto, 1=13, 2=14, 3=16)
+  for (const [idx, expectedVal, expectedCss] of [
+    [0, "auto", undefined],
+    [1, "13", "13px"],
+    [3, "16", "16px"],
+    [2, "14", "14px"],
+  ]) {
+    sandbox.MouseX = 737 + idx * 134 + 60;
+    sandbox.MouseY = 665;
+    registeredExtension.click();
+    assert(
+      api.config.chatFontSize === expectedVal && body.dataset.bcnChatFont === expectedVal,
+      `Clicking chatFontSize button[${idx}] expected "${expectedVal}", got config=${api.config.chatFontSize} dataset=${body.dataset.bcnChatFont}`
+    );
+    assert(
+      body.style["--bcn-chat-font-size"] === expectedCss,
+      `chatFontSize="${expectedVal}" expected CSS var ${expectedCss}, got ${body.style["--bcn-chat-font-size"]}`
+    );
+  }
   // Click another feature row, theme card, and exit cleanly
   sandbox.MouseX = 160;
   sandbox.MouseY = 240;

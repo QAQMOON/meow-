@@ -5804,14 +5804,14 @@
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         width: fit-content;
         height: fit-content;
-        padding: 6px 8px;
+        padding: 5px;
         border: 2px solid var(--bcn-border);
-        border-radius: 16px;
+        border-radius: 12px;
         background: var(--bcn-panel);
-        box-shadow: 0 10px 28px var(--bcn-glow);
+        box-shadow: 0 8px 20px var(--bcn-glow);
         cursor: grab;
         transition: gap 0.22s ease;
       }
@@ -5827,23 +5827,23 @@
 
       .bcn-btn,
       .bcn-wheel-btn {
-        min-width: 42px;
-        min-height: 42px;
+        min-width: 32px;
+        min-height: 32px;
         border: 2px solid var(--bcn-border);
-        border-radius: 14px;
+        border-radius: 11px;
         background: linear-gradient(180deg, var(--bcn-panel) 0%, var(--bcn-soft) 100%);
         color: var(--bcn-text);
         font-weight: 700;
         cursor: pointer;
-        box-shadow: 0 3px 0 var(--bcn-glow);
+        box-shadow: 0 2px 0 var(--bcn-glow);
       }
 
       #bcn-submenu {
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 8px;
-        max-width: 130px;
+        gap: 6px;
+        max-width: 100px;
         opacity: 1;
         transform: translateX(0) scale(1);
         overflow: hidden;
@@ -5854,18 +5854,24 @@
       body.bcn-menu-collapsed #bcn-submenu {
         max-width: 0;
         opacity: 0;
-        transform: translateX(-8px) scale(0.96);
+        transform: translateX(-6px) scale(0.96);
         pointer-events: none;
       }
 
       #bcn-main-cat,
       #bcn-wheel-handle,
       #bcn-face {
-        width: 52px;
-        height: 52px;
-        min-width: 52px;
-        min-height: 52px;
-        font-size: 25px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        line-height: 1;
+        width: 39px;
+        height: 39px;
+        min-width: 39px;
+        min-height: 39px;
+        border-radius: 10px;
+        font-size: 19px;
       }
 
       .bcn-btn:hover,

@@ -1,94 +1,117 @@
 # Bondage Club Neko Chat Enhancer
 
-一个给 Bondage Club 用的猫娘主题。
+简体中文 | [English](README.md)
 
-## 功能
+[![Version](https://img.shields.io/badge/stable-v2.13.11-ff85b3?style=flat-square)](release-fusam.json)
+[![Platform](https://img.shields.io/badge/Bondage%20Club-FUSAM%20%7C%20Userscript%20%7C%20Bookmarklet-9bb9aa?style=flat-square)](#安装方式)
+[![Mobile](https://img.shields.io/badge/Mobile-iOS%20%26%20Android-69aef7?style=flat-square)](#方式三书签启动电脑--ios--安卓通用)
+[![License](https://img.shields.io/badge/license-WTFPL-f2d087?style=flat-square)](bondage-club-neko.user.js)
 
-- 聊天消息可自动转换成猫娘语气，发送方本地记录和接收方显示都可生效
-- 聊天室美化、猫爪表情雨和新消息提醒，让界面更有猫娘主题感
-- 右下角猫猫菜单支持拖动、展开/收起、动作轮盘和颜文字选择器
-- 抱抱、摸头、喂食、贴贴、亲亲等动作支持自动目标、手动目标或只对自己
-- GitHub 远程动作库与颜文字库，方便后续继续扩展内容
-- 扩展组件设置页支持功能开关、概率调节和主题颜色切换
+一个轻量、可高度定制的 **Bondage Club** 猫娘聊天与互动增强插件：支持猫娘语气转换、句中 OOC 保护、关系分层互动爱心特效、6 套猫娘主题、紧凑气泡与字号切换、悬浮动作轮盘 / 编排器与颜文字选择器，支持 **FUSAM、油猴与手机/电脑短书签** 启动。
 
-## 预览
+---
 
-### 猫娘可爱主题聊天室
+## 核心功能
 
-粉色猫娘主题聊天室，自动将发送消息转换成猫娘语气，并同步美化本地聊天显示。搭配猫爪装饰、表情雨和便捷颜文字面板，让聊天更可爱、更顺手，喵~
+### 💬 猫娘语气转换与 OOC 保护
+- **双端可选转换**：支持发送转换（`convertOutgoing`）与接收显示转换（`convertDisplayed`），语气词概率（`nyanChance`）可自由滑动调节。
+- **整句 + 句中局部 OOC 保护**：整句括号以及句中局部中英文括号 `(...)` / `（...）`（含嵌套括号与链接）均自动保持原样不转换，只转换括号外的 RP 文本。
+- **梗词替换可控**：提供独立开关（`memeReplace`），可随时关闭网络梗词替换。
+- **堵嘴状态联动**：根据当前堵嘴程度自动压缩发言风格，保留猫娘人设味道。
 
-<!-- ![猫娘可爱主题聊天室](assets/preview-chat-kaomoji.png) -->
+### 💗 互动爱心氛围特效
+- 使用游戏原生互动动作（亲吻、法式热吻、贴贴、抚摸敏感部位、轻拍/轻咬等）时，会在角色周围飘起柔和的矢量爱心粒子。
+- **按关系分层触发**（仅限与自己有关的互动，陌生人与路人之间不触发）：
+  - **主人 / 恋人**：亲密及敏感部位互动**双方**飘起 `💕 / 💖 / 💗`；轻痛/调教类动作（如 `Spank / Pinch / Bite / Slap / Choke`）仅在**被互动者**身上触发。
+  - **好友 / 白名单 / 自己**：仅在**被互动者（或自己）**身上触发柔和粉心 `💗 / 💕`。
+- **关闭猫娘模式也能触发**：即使关闭语气转换，互动爱心特效依然可用。
 
-### 便捷动作轮盘
+### 🎨 6 套主题、紧凑气泡与字号切换
+- 内置 **樱粉 / 薄荷 / 天空 / 奶油 / 薰衣草 / 白茶** 6 套主题，立即生效并保存。
+- 紧凑清爽的聊天室气泡排版，支持在设置页直接切换聊天字号：**`跟随游戏（默认）/ 14px / 16px / 18px`**，兼顾不同屏幕与长文 RP 阅读。
+- 支持可选猫爪表情雨（新安装默认关闭，可按需开启）与新消息提醒。
 
-内置抱抱、摸头、喂食等快捷动作，适合日常互动和 RP 使用。动作文案支持通过 GitHub 远程动作库持续扩展，之后想增加亲亲、贴贴等动作也更方便。
+### 🐾 悬浮菜单、动作轮盘与颜文字库
+- 右下角可拖动猫猫菜单：单击展开/收起，**长按主猫猫 10 秒**快捷切换猫娘模式。
+- **动作快捷轮盘 & 编排器**：内置抱抱、摸头、喂食、贴贴、亲亲等快捷动作，支持自动目标 / 手动选择 / 仅自己；**长按动作按钮 3 秒**打开动作编排器自由组合并收藏。
+- **颜文字选择器**：点击快速插入，长按打开分类选择器，自动记录常用频次。
+- **游戏原生互动动作**：在原生角色互动菜单中新增 **尾巴互缠（`BCNeko_TailEntwine`）**，未装插件的玩家也能正常看到完整文本。
+- **中英文双语独立切换**：设置页支持分别切换 **界面语言（自动 / 中文 / English）** 与 **输出语言（中文 / English）**。
 
-<!-- ![便捷动作轮盘](assets/preview-actions.png) -->
+---
 
-## 安装
+## 安装方式
 
-### 推荐使用：FUSAM 插件管理器
+| 方式 | 适用设备 | 自动更新 | 推荐程度 |
+| --- | --- | --- | --- |
+| **FUSAM 插件管理器** | 电脑 / 支持扩展的浏览器 | 自动拉取最新正式版 | ⭐⭐⭐⭐⭐ 长期使用首选 |
+| **油猴（Tampermonkey）** | 电脑 / 安卓扩展浏览器 | 每次刷新自动拉取最新核心 | ⭐⭐⭐⭐ 适合切换测试版/英文版 |
+| **短书签启动（无需装扩展）** | **电脑 / iOS / 安卓通用** | 每次点击自动拉取最新正式版 | ⭐⭐⭐⭐ 手机端 & 零安装首选 |
 
-FUSAM Integration:
-https://sidiousious.gitlab.io/bc-addon-loader/
+### 方式一：FUSAM 插件管理器（推荐）
+1. 打开 FUSAM 插件管理器：https://sidiousious.gitlab.io/bc-addon-loader/
+2. 搜索 `BCNeko` 或 `Bondage Club Neko Chat Enhancer` 并启用即可。
 
-在 FUSAM 插件管理器里搜索 `BCNeko` 或 `Bondage Club Neko Chat Enhancer`，即可启用/禁用猫娘插件。FUSAM 可以在同一个地方管理多个 Bondage Club 插件，更适合长期使用。
+### 方式二：油猴（Userscript）安装
+安装 Tampermonkey / Violentmonkey 后，点击下方对应版本链接安装：
 
-### 油猴安装
+- **正式版（中文默认）**：https://github.com/QAQMOON/meow-/raw/main/bondage-club-neko.user.js
+- **正式版（英文默认）**：https://github.com/QAQMOON/meow-/raw/main/bondage-club-neko.en.user.js
+- **测试版（Dev）**：https://github.com/QAQMOON/meow-/raw/main/bondage-club-neko-dev.user.js
+- **Bug 版（实验 RP 语气包，不加入 FUSAM）**：https://github.com/QAQMOON/meow-/raw/main/bondage-club-neko-bug.user.js
 
-也可以先安装油猴或其他 userscript 管理器，然后选择一个版本安装：
+### 方式三：书签启动（电脑 / iOS / 安卓通用）
+无需安装任何浏览器扩展，**仅 198 字符**，手机上也能轻松粘贴，每次点击都会自动拉取最新正式版（含三镜像 CDN 容灾与防重复加载）：
 
-正式版：
-https://github.com/QAQMOON/meow-/raw/main/bondage-club-neko.user.js
-
-测试版：
-https://github.com/QAQMOON/meow-/raw/main/bondage-club-neko-dev.user.js
-
-Bug 版：
-https://github.com/QAQMOON/meow-/raw/main/bondage-club-neko-bug.user.js
-
-英文版（UI 英文化）：
-https://github.com/QAQMOON/meow-/raw/main/bondage-club-neko.en.user.js
-
-Bug 版只建议用油猴安装，用来测试 RP 语气包等实验功能；不加入 FUSAM。英文版将所有 UI 文本和设置翻译为英文。
-
-### 书签启动（默认正式版）
-
-无需安装油猴或 FUSAM，也可以通过浏览器书签手动启动正式版：
-
-1. 下载 [正式版书签文件](bondage-club-neko.bookmarks.html)（在 GitHub 文件页点击下载原始文件）。
-2. 在 Chrome、Edge 或 Firefox 的书签管理器中选择“导入书签”，导入下载的 HTML 文件。
-3. 打开 Bondage Club 游戏页面，点击“猫娘插件（正式版）”书签。
-
-每次刷新游戏后，需要再次点击书签。若猫娘插件已经通过书签、油猴或 FUSAM 启动，会跳过重复加载。默认使用正式版，加载失败时自动尝试备用 CDN。
-
-也可以手动新建书签，将下面整行代码粘贴到书签的网址栏，保留开头的 `javascript:`：
+**手动创建书签（推荐，手机电脑通用）**  
+新建一个书签，名称随意（例如 `猫娘插件`），把下面整行原样粘贴到书签的 **网址（URL）** 栏（注意保留开头的 `javascript:`）：
 
 ```javascript
-javascript:void%20(async%20function%20()%20%7B%20%22use%20strict%22%3B%20if%20(!%2F%5E(%3F%3Awww%5C.)%3F(%3F%3Abondageprojects%5C.com%7Cbondageprojects%5C.elementfx%5C.com%7Cbondage-%3Feurope%5C.com%7Cbondage-asia%5C.com)%24%2Fi.test(location.hostname))%20%7B%20alert(%22%E8%AF%B7%E5%85%88%E6%89%93%E5%BC%80%20Bondage%20Club%20%E6%B8%B8%E6%88%8F%E9%A1%B5%E9%9D%A2%EF%BC%8C%E5%86%8D%E7%82%B9%E5%87%BB%E7%8C%AB%E5%A8%98%E4%B9%A6%E7%AD%BE%E3%80%82%22)%3B%20return%3B%20%7D%20if%20(%2F%5E(%3F%3Awww%5C.)%3Fbondageprojects%5C.com%24%2Fi.test(location.hostname)%20%26%26%20!window.MainCanvas%20%26%26%20!window.ServerSend%20%26%26%20!document.getElementById(%22MainCanvas%22))%20%7B%20const%20frame%20%3D%20Array.from(document.querySelectorAll(%22iframe%5Bsrc%5D%22)).find((el)%20%3D%3E%20%2F%5Ehttps%3A%5C%2F%5C%2F(%3F%3Awww%5C.)%3F(%3F%3Abondageprojects%5C.elementfx%5C.com%7Cbondage-%3Feurope%5C.com%7Cbondage-asia%5C.com)%5C%2F%2Fi.test(el.src))%3B%20if%20(frame)%20%7B%20if%20(confirm(%22%E6%A3%80%E6%B5%8B%E5%88%B0%E5%BD%93%E5%89%8D%E6%98%AF%E5%A4%96%E5%B1%82%E5%A5%97%E5%A3%B3%E9%A1%B5%EF%BC%88%E6%B8%B8%E6%88%8F%E8%BF%90%E8%A1%8C%E5%9C%A8%E8%B7%A8%E5%9F%9F%20iframe%20%E4%B8%AD%EF%BC%89%EF%BC%8C%E4%B9%A6%E7%AD%BE%E6%97%A0%E6%B3%95%E7%9B%B4%E6%8E%A5%E6%B3%A8%E5%85%A5%E3%80%82%5Cn%E7%82%B9%E5%87%BB%E2%80%9C%E7%A1%AE%E5%AE%9A%E2%80%9D%E8%B7%B3%E8%BD%AC%E5%88%B0%E6%B8%B8%E6%88%8F%E5%AE%9E%E9%99%85%E9%A1%B5%E9%9D%A2%E5%90%8E%E5%86%8D%E7%82%B9%E4%B8%80%E6%AC%A1%E7%8C%AB%E5%A8%98%E4%B9%A6%E7%AD%BE%E3%80%82%22))%20%7B%20location.href%20%3D%20frame.src%3B%20%7D%20%7D%20else%20%7B%20alert(%22%E6%A3%80%E6%B5%8B%E5%88%B0%E5%BD%93%E5%89%8D%E6%98%AF%E5%A4%96%E5%B1%82%E5%85%A5%E5%8F%A3%E9%A1%B5%EF%BC%8C%E8%AF%B7%E7%9B%B4%E6%8E%A5%E6%89%93%E5%BC%80%E6%B8%B8%E6%88%8F%E5%AE%9E%E9%99%85%E9%A1%B5%E9%9D%A2%EF%BC%88%E5%A6%82%20bondageprojects.elementfx.com%20%2F%20bondage-europe.com%20%2F%20bondage-asia.com%EF%BC%89%E5%90%8E%E5%86%8D%E7%82%B9%E5%87%BB%E7%8C%AB%E5%A8%98%E4%B9%A6%E7%AD%BE%E3%80%82%22)%3B%20%7D%20return%3B%20%7D%20if%20(window.BCNekoEnhancer%20%7C%7C%20window.BCNekoBookmarkletLoading)%20return%3B%20window.BCNekoBookmarkletLoading%20%3D%20true%3B%20const%20mirrors%20%3D%20%5B%22cdn%22%2C%20%22fastly%22%2C%20%22gcore%22%5D%3B%20const%20errors%20%3D%20%5B%5D%3B%20let%20code%20%3D%20%22%22%3B%20let%20source%20%3D%20%22%22%3B%20try%20%7B%20for%20(const%20mirror%20of%20mirrors)%20%7B%20const%20url%20%3D%20%60https%3A%2F%2F%24%7Bmirror%7D.jsdelivr.net%2Fgh%2FQAQMOON%2Fmeow-%40main%2Fdist%2Fbondage-club-neko.runtime.full.js%60%3B%20const%20controller%20%3D%20new%20AbortController()%3B%20const%20timeout%20%3D%20setTimeout(()%20%3D%3E%20controller.abort()%2C%2015000)%3B%20try%20%7B%20const%20response%20%3D%20await%20fetch(url%2C%20%7B%20cache%3A%20%22no-cache%22%2C%20signal%3A%20controller.signal%20%7D)%3B%20if%20(!response.ok)%20throw%20new%20Error(%60HTTP%20%24%7Bresponse.status%7D%60)%3B%20const%20text%20%3D%20await%20response.text()%3B%20if%20(!text.includes(%22BCNekoEnhancer%22))%20throw%20new%20Error(%22runtime%20signature%20missing%22)%3B%20code%20%3D%20text%3B%20source%20%3D%20url%3B%20break%3B%20%7D%20catch%20(error)%20%7B%20errors.push(%60%24%7Bmirror%7D%3A%20%24%7Berror.message%7D%60)%3B%20%7D%20finally%20%7B%20clearTimeout(timeout)%3B%20%7D%20%7D%20if%20(!code)%20throw%20new%20Error(errors.join(%22%5Cn%22))%3B%20if%20(window.BCNekoEnhancer)%20return%3B%20new%20Function(%60%24%7Bcode%7D%5Cn%2F%2F%23%20sourceURL%3D%24%7Bsource%7D%60)()%3B%20if%20(!window.BCNekoEnhancer)%20throw%20new%20Error(%22runtime%20did%20not%20initialize%22)%3B%20console.info(%22%5BBC%20%E7%8C%AB%E5%A8%98%E4%B9%A6%E7%AD%BE%5D%20%E6%AD%A3%E5%BC%8F%E7%89%88%E5%B7%B2%E5%90%AF%E5%8A%A8%E5%96%B5~%22)%3B%20%7D%20catch%20(error)%20%7B%20console.error(%22%5BBC%20%E7%8C%AB%E5%A8%98%E4%B9%A6%E7%AD%BE%5D%20%E5%90%AF%E5%8A%A8%E5%A4%B1%E8%B4%A5%22%2C%20error)%3B%20alert(%60%E7%8C%AB%E5%A8%98%E6%8F%92%E4%BB%B6%E5%90%AF%E5%8A%A8%E5%A4%B1%E8%B4%A5%EF%BC%8C%E8%AF%B7%E5%88%B7%E6%96%B0%E6%B8%B8%E6%88%8F%E5%90%8E%E9%87%8D%E8%AF%95%E3%80%82%5Cn%24%7Berror.message%7D%60)%3B%20%7D%20finally%20%7B%20delete%20window.BCNekoBookmarkletLoading%3B%20%7D%20%7D)()%3B
+javascript:(()=>{document.head.appendChild(Object.assign(document.createElement("script"),{src:"https://cdn.jsdelivr.net/gh/QAQMOON/meow-@main/bondage-club-neko.bookmarklet.js?t="+Date.now()}))})();
 ```
 
-可读的启动代码见 [书签启动脚本](bondage-club-neko.bookmarklet.js)。
+> 如果你的网络环境无法访问 `cdn.jsdelivr.net`，可使用带三镜像兜底的书签版本：
+> ```javascript
+> javascript:(()=>{var m=["cdn","fastly","gcore"],f=i=>{if(i>2)return alert("Neko load failed");var s=document.createElement("script");s.src="https://"+m[i]+".jsdelivr.net/gh/QAQMOON/meow-@main/bondage-club-neko.bookmarklet.js?t="+Date.now();s.onerror=()=>{s.remove();f(i+1)};document.head.appendChild(s)};f(0)})();
+> ```
 
-## 更新
+**或直接导入 HTML 书签文件（适合电脑端）**  
+1. 下载 [bondage-club-neko.bookmarks.html](bondage-club-neko.bookmarks.html)（在 GitHub 文件页点击 `Download raw file`）。
+2. 在 Chrome / Edge / Firefox 书签管理器中选择“导入书签”。
+3. 进入 Bondage Club 游戏页面后，点击“猫娘插件（正式版）”书签即可。
 
-插件现在使用动态加载。安装正式版、测试版或 Bug 版入口后，每次刷新游戏、重新进入游戏时，都会自动从 GitHub 拉取对应版本的最新插件主体。
+**手机端使用说明**
+- **iOS（Safari / Chrome）**：先收藏任意网页 → 编辑该书签 → 将网址替换为上面的 `javascript:...` 代码 → 打开游戏页面后点击书签启动。
+- **安卓（Chrome / Edge）**：进入游戏页面后，**在地址栏输入书签名称**（如 `猫娘插件`），点击下拉列表里带星标的书签项即可执行（直接从书签菜单点击会被 Chrome 拦截）；Firefox / Via 等浏览器可直接点击书签。
+- **注意**：如果打开的是 `bondageprojects.com/club_game` 外层套壳页，点击书签会自动提示并帮你跳转到游戏实际页面，跳转后再点一次书签即可启动。每次刷新游戏页面后需重新点击一次书签。
 
-- 正式版会加载 `dist/bondage-club-neko.runtime.js`
-- 测试版会加载 `dist/bondage-club-neko.dev.runtime.js`
-- Bug 版会加载 `dist/bondage-club-neko.bug.runtime.js`
+可读的书签启动源码见 [bondage-club-neko.bookmarklet.js](bondage-club-neko.bookmarklet.js)。
 
-如果 GitHub 暂时无法访问，插件会尝试使用上一次成功加载的缓存版本。loader 入口本身很少变化；只有入口脚本更新时，才需要在油猴里检查更新。
+---
 
-## 动作库
+## 游戏内设置与常用指令
 
-动作文案放在：
+- **打开设置页**：进入游戏 **设置（Preferences） → 扩展组件（Extensions） → 猫娘设置**。
+- **常用 `/neko` 指令**：
+  - `/neko status` — 查看当前版本、开关、主题、钩子与同插件玩家状态
+  - `/neko help` — 查看完整命令分类帮助（`rp / action / emoji / mode / theme / status / escape`）
+  - `/neko escape status` — 查看单次脱困辅助命令说明
 
-https://github.com/QAQMOON/meow-/blob/main/content/zh-CN/actions.json
+---
 
-插件启动时会尝试从 GitHub 加载动作库；如果加载失败，会使用上次缓存，缓存也没有时会使用内置默认动作。
+## 远程内容库与自定义
 
-新增动作主题时，在 `actions` 数组里追加一项即可：
+<details>
+<summary>点击展开：动态更新机制、自定义动作库 / 颜文字库与维护者校验脚本</summary>
+
+### 动态更新机制
+正式版 / 测试版 / Bug 版均采用动态加载：刷新或重新进入游戏时会自动拉取最新核心文件，网络异常时自动回退到本地缓存。
+- 正式版油猴入口加载 `dist/bondage-club-neko.runtime.full.js`（FUSAM 通过 `dist/bondage-club-neko.runtime.js` 跳板加载同源核心）
+- 测试版加载 `dist/bondage-club-neko.dev.runtime.js`
+- Bug 版加载 `dist/bondage-club-neko.bug.runtime.js`
+
+### 动作库（`content/zh-CN/actions.json`）
+托管地址：[content/zh-CN/actions.json](content/zh-CN/actions.json)（英文版见 [content/en/actions.json](content/en/actions.json)）。在 `actions` 数组中追加一项即可扩展动作轮盘：
 
 ```json
 {
@@ -104,17 +127,8 @@ https://github.com/QAQMOON/meow-/blob/main/content/zh-CN/actions.json
 }
 ```
 
-`label` 会显示在动作轮盘按钮上；`self` 用于没有目标或只对自己时；`target` 用于对其他角色释放时。
-
-## 颜文字库
-
-颜文字库放在：
-
-https://github.com/QAQMOON/meow-/blob/main/content/shared/kaomoji.json
-
-插件启动时会尝试从 GitHub 加载颜文字库；如果加载失败，会使用上次缓存，缓存也没有时会使用内置默认猫猫颜文字。
-
-新增颜文字时，在对应分类的 `items` 数组里追加字符串即可。新增分类时，在 `groups` 数组里追加一项：
+### 颜文字库（`content/shared/kaomoji.json`）
+托管地址：[content/shared/kaomoji.json](content/shared/kaomoji.json)。在 `groups` 数组中追加分类或向 `items` 追加颜文字字符串即可：
 
 ```json
 {
@@ -128,9 +142,18 @@ https://github.com/QAQMOON/meow-/blob/main/content/shared/kaomoji.json
 }
 ```
 
-`enabled` 设为 `false` 可以暂时禁用某个分类；插件会从所有启用分类里随机抽取颜文字。
+### 维护者一键校验与发版脚本
+仓库内置零依赖校验脚本 [scripts/release-stable.mjs](scripts/release-stable.mjs)：
+
+```bash
+node scripts/release-stable.mjs --check          # 语法 / JSON / 版本一致性 / 词条同步 / 书签同步 / VM 回归测试
+node scripts/release-stable.mjs --bump 2.13.12   # 原子升级全部 5 个正式版文件版本号并跑全套校验
+node scripts/release-stable.mjs --purge          # 推送后等待 25 秒清理 jsDelivr 缓存并逐字节核验
+```
+
+</details>
+
+---
 
 ## 说明
-
-这是面向 Bondage Club 的界面增强脚本，不是独立网页应用。
-如果你在游戏里看到设置页，请优先在"设置 -> 扩展组件"里找"猫娘设置"。
+本项目是面向 Bondage Club 的浏览器端增强脚本，并非独立网页应用，采用 WTFPL 许可协议。

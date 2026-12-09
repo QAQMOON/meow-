@@ -51,9 +51,13 @@ const PURGE_PATHS = [
   STABLE_FILES.userZh,
   STABLE_FILES.userEn,
   STABLE_FILES.fusamManifest,
+  "bondage-club-neko.bookmarklet.js",
   "locales/zh-CN.json",
   "locales/en.json",
 ];
+
+const SHORT_BOOKMARKLET_URL =
+  'javascript:(()=>{document.head.appendChild(Object.assign(document.createElement("script"),{src:"https://cdn.jsdelivr.net/gh/QAQMOON/meow-@main/bondage-club-neko.bookmarklet.js?t="+Date.now()}))})();';
 
 const SEMVER_RE = /^\d+\.\d+\.\d+$/;
 const JSDELIVR_REPO = "QAQMOON/meow-@main";
@@ -223,14 +227,31 @@ function bumpStableVersion(nextVersion) {
   fusam.stableRuntime = nextVersion;
   const nextFusam = `${JSON.stringify(fusam, null, 2)}\n`;
 
-  // All patterns matched cleanly; write all 5 files now.
+  const nextReadmeEn = replaceExact(
+    readRepoFile("README.md"),
+    /(badge\/stable-v)(\d+\.\d+\.\d+)(-ff85b3)/g,
+    (_, prefix, _old, suffix) => `${prefix}${nextVersion}${suffix}`,
+    1,
+    "README.md version badge"
+  );
+  const nextReadmeZh = replaceExact(
+    readRepoFile("README.zh-CN.md"),
+    /(badge\/stable-v)(\d+\.\d+\.\d+)(-ff85b3)/g,
+    (_, prefix, _old, suffix) => `${prefix}${nextVersion}${suffix}`,
+    1,
+    "README.zh-CN.md version badge"
+  );
+
+  // All patterns matched cleanly; write all files now.
   writeRepoFile(STABLE_FILES.runtimeFull, nextRuntimeFull);
   writeRepoFile(STABLE_FILES.runtimeLoader, nextRuntimeLoader);
   writeRepoFile(STABLE_FILES.userZh, nextUserZh);
   writeRepoFile(STABLE_FILES.userEn, nextUserEn);
   writeRepoFile(STABLE_FILES.fusamManifest, nextFusam);
+  writeRepoFile("README.md", nextReadmeEn);
+  writeRepoFile("README.zh-CN.md", nextReadmeZh);
 
-  console.log(`[bump] Updated all 5 stable files to v${nextVersion}`);
+  console.log(`[bump] Updated all 5 stable files + README badges to v${nextVersion}`);
 }
 
 function checkJsSyntax() {
@@ -260,6 +281,8 @@ function collectStableVersions() {
   const userZh = readRepoFile(STABLE_FILES.userZh);
   const userEn = readRepoFile(STABLE_FILES.userEn);
   const fusam = JSON.parse(readRepoFile(STABLE_FILES.fusamManifest));
+  const readmeEn = readRepoFile("README.md");
+  const readmeZh = readRepoFile("README.zh-CN.md");
 
   const entries = [];
   const grabOne = (label, text, regex) => {
@@ -294,6 +317,8 @@ function collectStableVersions() {
   );
   assert(typeof fusam.stableRuntime === "string", `${STABLE_FILES.fusamManifest}: missing stableRuntime`);
   entries.push({ label: `${STABLE_FILES.fusamManifest}:stableRuntime`, version: fusam.stableRuntime });
+  grabOne("README.md:badge", readmeEn, /badge\/stable-v(\d+\.\d+\.\d+)-ff85b3/);
+  grabOne("README.zh-CN.md:badge", readmeZh, /badge\/stable-v(\d+\.\d+\.\d+)-ff85b3/);
 
   return entries;
 }
@@ -1128,24 +1153,26 @@ async function purgeAndVerifyCdn({ waitSeconds, version }) {
 }
 
 function checkBookmarkletSync() {
-  const src = readRepoFile("bondage-club-neko.bookmarklet.js");
-  const collapsed = src.replace(/\r?\n/g, " ").replace(/[ \t]+/g, " ").trim();
-  const expectedHref = `javascript:void%20${encodeURIComponent(collapsed)}`;
-
   const html = readRepoFile("bondage-club-neko.bookmarks.html");
   const m = html.match(/HREF="(javascript:[^"]+)"/);
   assert(m && m[1], "bondage-club-neko.bookmarks.html missing javascript: HREF");
-  assert(m[1] === expectedHref, "bondage-club-neko.bookmarks.html is out of sync with bondage-club-neko.bookmarklet.js");
+  const unescapedHref = m[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+  assert(
+    unescapedHref === SHORT_BOOKMARKLET_URL,
+    "bondage-club-neko.bookmarks.html does not match SHORT_BOOKMARKLET_URL"
+  );
 
-  const decoded = decodeURIComponent(m[1].replace(/^javascript:/, ""));
-  // Verify decoded bookmarklet parses cleanly
-  new Function(decoded);
+  // Verify short bookmarklet parses cleanly and contains no whitespace
+  assert(!/\s/.test(SHORT_BOOKMARKLET_URL), "SHORT_BOOKMARKLET_URL must not contain whitespace");
+  new Function(SHORT_BOOKMARKLET_URL.replace(/^javascript:/, ""));
 
   for (const docPath of ["README.md", "README.zh-CN.md"]) {
     const doc = readRepoFile(docPath);
-    assert(doc.includes(expectedHref), `${docPath} bookmarklet line is out of sync with bondage-club-neko.bookmarklet.js`);
+    assert(doc.includes(SHORT_BOOKMARKLET_URL), `${docPath} is missing SHORT_BOOKMARKLET_URL`);
   }
-  console.log(`[pass] Stage 4b: Bookmarklet sync OK (bookmarklet.js / bookmarks.html / README*.md, ${expectedHref.length} chars)`);
+  console.log(
+    `[pass] Stage 4b: Short bookmarklet sync OK (bookmarks.html / README*.md, ${SHORT_BOOKMARKLET_URL.length} chars)`
+  );
 }
 
 async function runCheckSuite() {

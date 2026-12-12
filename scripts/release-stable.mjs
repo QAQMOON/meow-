@@ -1099,6 +1099,91 @@ async function runRuntimeSmokeTests(expectedVersion) {
     nextTick();
     const lookRes = triggerActivityAndCollect({ sender: 1000, target: 2001, activity: "Look", group: "ItemBreast" });
     assert(lookRes.hearts.length === 0, `Non-contact Look must trigger 0 hearts, got ${lookRes.hearts.length}`);
+
+    // --- Test E: Lover's Vibrator periodic 2~3s hearts (still with enabled=false) ---
+    function sampleVibratorFrame(advanceMs) {
+      fakeNow += advanceMs;
+      registerAnchors();
+      drawLog.length = 0;
+      runRoom();
+      const hearts = drawLog.filter((item) => BONDED_SET.has(item.text));
+      const byMember = new Map();
+      for (const h of hearts) {
+        let bestMember = null;
+        let bestDist = Infinity;
+        for (const [m, baseX] of xByMember.entries()) {
+          const dist = Math.abs(h.x - (baseX + 250));
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestMember = m;
+          }
+        }
+        if (!byMember.has(bestMember)) byMember.set(bestMember, []);
+        byMember.get(bestMember).push(h.text);
+      }
+      return { hearts, byMember };
+    }
+
+    // E1: Other vibrator (VibratingEgg ON) -> 0 hearts
+    nextTick();
+    player.Appearance = [
+      { Asset: { Name: "VibratingEgg", Description: "Vibrating Egg" }, Property: { Mode: "High", Intensity: 2, Effect: ["Egged", "Vibrating"] } },
+    ];
+    assert(sampleVibratorFrame(500).hearts.length === 0, "Other vibrators (VibratingEgg) must NOT trigger Lover's Vibrator hearts");
+
+    // E2: Lover's Vibrator worn but OFF -> 0 hearts
+    nextTick();
+    player.Appearance = [
+      { Asset: { Name: "LoversVibrator", Description: "Lover's Vibrator" }, Property: { Mode: "Off", Intensity: -1, Effect: ["Egged"] } },
+    ];
+    assert(sampleVibratorFrame(500).hearts.length === 0, "Lover's Vibrator when OFF must trigger 0 hearts");
+
+    // E3: Lover's Vibrator switched ON (Low / Intensity 0) -> spawns immediately, respects 2~3s cadence
+    nextTick();
+    player.Appearance = [
+      { Asset: { Name: "LoversVibrator", Description: "Lover's Vibrator" }, Property: { Mode: "Low", Intensity: 0, Effect: ["Egged", "Vibrating"] } },
+    ];
+    const vibFirst = sampleVibratorFrame(500);
+    assert(vibFirst.byMember.has(1000) && vibFirst.hearts.length >= 1, "Active Lover's Vibrator on Player must spawn hearts");
+    for (const h of vibFirst.hearts) assert(BONDED_SET.has(h.text), `Unexpected Lover's Vibrator icon: ${h.text}`);
+
+    // Expire first burst after 3.2s -> next 2~3s pulse must spawn new hearts
+    const vibSecond = sampleVibratorFrame(3200);
+    assert(vibSecond.byMember.has(1000) && vibSecond.hearts.length >= 1, "Active Lover's Vibrator must pulse again after 2~3s");
+
+    // E4: Turn Lover's Vibrator OFF -> after existing particles expire (+3.5s), 0 hearts
+    player.Appearance[0].Property = { Mode: "Off", Intensity: -1, Effect: ["Egged"] };
+    sampleVibratorFrame(500); // Detect OFF immediately
+    const vibOff = sampleVibratorFrame(3500);
+    assert(vibOff.hearts.length === 0, `Turned-off Lover's Vibrator must stop spawning hearts, got ${vibOff.hearts.length}`);
+
+    // E5: Newer TypeRecord vibrating + Tease mode -> spawns; removing item -> stops immediately
+    player.Appearance = [
+      { Asset: { Name: "LoversVibrator", Description: "Lover's Vibrator" }, Property: { Mode: "Tease", Intensity: -1, TypeRecord: { vibrating: 6 }, Effect: ["Egged"] } },
+    ];
+    const vibTease = sampleVibratorFrame(500);
+    assert(vibTease.byMember.has(1000), "Lover's Vibrator in Tease/TypeRecord mode must spawn hearts");
+    player.Appearance = [];
+    sampleVibratorFrame(500);
+    const vibRemoved = sampleVibratorFrame(3500);
+    assert(vibRemoved.hearts.length === 0, `Removed Lover's Vibrator must stop spawning hearts, got ${vibRemoved.hearts.length}`);
+
+    // E6: Bonded Lover (2002) wearing active Lover's Vibrator -> spawns on 2002; Stranger (2005) -> 0 hearts
+    const loverChar = roomChars.find((c) => c.MemberNumber === 2002);
+    const strangerChar = roomChars.find((c) => c.MemberNumber === 2005);
+    loverChar.Appearance = [
+      { Asset: { Name: "LoversVibrator", Description: "Lover's Vibrator" }, Property: { Mode: "Medium", Intensity: 1, Effect: ["Egged", "Vibrating"] } },
+    ];
+    strangerChar.Appearance = [
+      { Asset: { Name: "LoversVibrator", Description: "Lover's Vibrator" }, Property: { Mode: "Maximum", Intensity: 3, Effect: ["Egged", "Vibrating"] } },
+    ];
+    const vibOthers = sampleVibratorFrame(500);
+    assert(
+      vibOthers.byMember.has(2002) && !vibOthers.byMember.has(2005),
+      `Expected Lover(2002) only to pulse hearts, got members=${JSON.stringify([...vibOthers.byMember.keys()])}`
+    );
+    loverChar.Appearance = [];
+    strangerChar.Appearance = [];
   } finally {
     Date.now = origDateNow;
   }

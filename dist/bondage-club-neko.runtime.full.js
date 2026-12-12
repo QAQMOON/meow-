@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Bondage Club Neko Chat Enhancer
 // @namespace    https://penyo.ru/
-// @version      2.13.11
+// @version      2.13.12
 // @description  Bondage Club 猫娘消息转换、聊天室美化、猫爪表情雨和动作快捷轮盘
 // @author       Penyo (Modified)
 // @match        *://www.bondageprojects.com/club_game*
@@ -186,7 +186,7 @@
   const SUPPORTED_CONTENT_LOCALES = ["zh-CN", "en"];
   const INITIAL_CONTENT_LOCALE = normalizeLocale(BOOTSTRAP.defaultContentLocale) || "zh-CN";
   const MOD_ID = "BCNekoEnhancer";
-  const VERSION = "2.13.11";
+  const VERSION = "2.13.12";
   const STORE_KEY = "bcNekoEnhancer.config.v2";
   const MOD_SDK_URL = "https://cdn.jsdelivr.net/npm/bondage-club-mod-sdk@1.2.0/dist/bcmodsdk.js";
   const MOD_SDK_URLS = [
@@ -224,6 +224,10 @@
   const ATMOSPHERE_KEYWORDS = /喵|蹭蹭|蹭|贴贴|抱抱|摸摸|摸头|亲亲|ฅ|🐾|💗|💕|💖/i;
   const ACTIVITY_ATMOSPHERE_HEARTS_BONDED = ["\uD83D\uDC95", "\uD83D\uDC96", "\uD83D\uDC97"];
   const ACTIVITY_ATMOSPHERE_HEARTS_TRUSTED = ["\uD83D\uDC97", "\uD83D\uDC95"];
+  const LOVERS_VIBRATOR_ASSET_NAME = "LoversVibrator";
+  const LOVERS_VIBRATOR_CHECK_INTERVAL = 400;
+  const LOVERS_VIBRATOR_SPAWN_MIN_MS = 2000;
+  const LOVERS_VIBRATOR_SPAWN_MAX_MS = 3000;
   const ACTIVITY_ATMOSPHERE_TARGET_ONLY = new Set([
     "spank",
     "spankitem",
@@ -468,6 +472,8 @@
   const knownRoomMembers = new Set();
   const badgeHitboxes = new Map();
   const characterAnchors = new Map();
+  const loversVibratorNextSpawnAt = new Map();
+  let lastLoversVibratorCheckAt = 0;
   const canvasSpriteCache = new Map();
   const atmosphereParticles = [];
   let chatObserver = null;
@@ -1948,6 +1954,7 @@
     bcModApi.hookFunction("ChatRoomRun", 10, (args, next) => {
       const result = next(args);
       syncRoomPeerRoster();
+      tickLoversVibratorAtmosphere();
       drawAtmosphereParticles();
       drawNekoBadgeTooltip();
       return result;
@@ -2465,6 +2472,91 @@
     if (!ATMOSPHERE_KEYWORDS.test(text)) return;
     atmosphereMessages.add(data);
     spawnAtmosphereForMember(data.Sender);
+  }
+
+  function isLoversVibratorItem(item) {
+    if (!item || typeof item !== "object") return false;
+    const assetName = String(item.Asset?.Name || "").trim();
+    if (assetName === LOVERS_VIBRATOR_ASSET_NAME) return true;
+    const desc = String(item.Asset?.Description || "").trim().toLowerCase();
+    return desc === "lover's vibrator";
+  }
+
+  function isLoversVibratorActive(item) {
+    if (!isLoversVibratorItem(item)) return false;
+    const prop = item.Property;
+    if (!prop || typeof prop !== "object") return false;
+    if (Array.isArray(prop.Effect) && prop.Effect.some((effect) => String(effect || "").toLowerCase() === "vibrating")) {
+      return true;
+    }
+    if (prop.Intensity !== undefined && prop.Intensity !== null && Number.isFinite(Number(prop.Intensity))) {
+      if (Number(prop.Intensity) >= 0) return true;
+    }
+    if (typeof prop.Mode === "string" && prop.Mode.trim()) {
+      const mode = prop.Mode.trim().toLowerCase();
+      if (mode === "off" || mode === "turnoff" || mode === "none") return false;
+      return true;
+    }
+    if (prop.TypeRecord && typeof prop.TypeRecord === "object") {
+      const vib = Number(prop.TypeRecord.vibrating);
+      if (Number.isFinite(vib) && vib > 0) return true;
+    }
+    return false;
+  }
+
+  function hasActiveLoversVibrator(character) {
+    return Array.isArray(character?.Appearance) && character.Appearance.some(isLoversVibratorActive);
+  }
+
+  function nextLoversVibratorDelay() {
+    return LOVERS_VIBRATOR_SPAWN_MIN_MS
+      + Math.floor(Math.random() * (LOVERS_VIBRATOR_SPAWN_MAX_MS - LOVERS_VIBRATOR_SPAWN_MIN_MS + 1));
+  }
+
+  function tickLoversVibratorAtmosphere() {
+    if (document.hidden || W.CurrentScreen !== "ChatRoom") {
+      if (loversVibratorNextSpawnAt.size) loversVibratorNextSpawnAt.clear();
+      return;
+    }
+    const now = Date.now();
+    if (now - lastLoversVibratorCheckAt < LOVERS_VIBRATOR_CHECK_INTERVAL) return;
+    lastLoversVibratorCheckAt = now;
+
+    const selfNumber = memberNumberOf(W.Player);
+    const roomCharacters = Array.isArray(W.ChatRoomCharacter) ? W.ChatRoomCharacter : [];
+    const candidates = new Map();
+    if (selfNumber && W.Player) candidates.set(selfNumber, W.Player);
+    for (const character of roomCharacters) {
+      const memberNumber = memberNumberOf(character);
+      if (!memberNumber) continue;
+      if (memberNumber === selfNumber || getActivityRelationTier(memberNumber) === "bonded") {
+        candidates.set(memberNumber, character);
+      }
+    }
+
+    for (const trackedMember of [...loversVibratorNextSpawnAt.keys()]) {
+      if (!candidates.has(trackedMember)) {
+        loversVibratorNextSpawnAt.delete(trackedMember);
+      }
+    }
+
+    for (const [memberNumber, character] of candidates) {
+      if (!hasActiveLoversVibrator(character)) {
+        loversVibratorNextSpawnAt.delete(memberNumber);
+        continue;
+      }
+      const nextAt = loversVibratorNextSpawnAt.get(memberNumber);
+      if (nextAt !== undefined && now < nextAt) continue;
+      const anchor = characterAnchors.get(memberNumber);
+      if (!anchor || now - anchor.time > 3000) continue;
+      spawnAtmosphereForMember(memberNumber, {
+        icons: ACTIVITY_ATMOSPHERE_HEARTS_BONDED,
+        fallbackToPlayer: false,
+        countMin: 1,
+        countMax: 2,
+      });
+      loversVibratorNextSpawnAt.set(memberNumber, now + nextLoversVibratorDelay());
+    }
   }
 
   function spawnAtmosphereForMember(sender, options = {}) {

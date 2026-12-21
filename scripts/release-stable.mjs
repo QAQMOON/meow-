@@ -1146,7 +1146,7 @@ async function runRuntimeSmokeTests(expectedVersion) {
     const lookRes = triggerActivityAndCollect({ sender: 1000, target: 2001, activity: "Look", group: "ItemBreast" });
     assert(lookRes.hearts.length === 0, `Non-contact Look must trigger 0 hearts, got ${lookRes.hearts.length}`);
 
-    // --- Test E: Lover's Vibrator periodic 1.8~2.5s hearts (same 2~4 density as kiss, still with enabled=false) ---
+    // --- Test E: Lover's Vibrator periodic 2~3s hearts (same 2~4 density as kiss, still with enabled=false) ---
     function sampleVibratorFrame(advanceMs) {
       fakeNow += advanceMs;
       registerAnchors();
@@ -1184,7 +1184,7 @@ async function runRuntimeSmokeTests(expectedVersion) {
     ];
     assert(sampleVibratorFrame(500).hearts.length === 0, "Lover's Vibrator when OFF must trigger 0 hearts");
 
-    // E3: Lover's Vibrator switched ON (Low / Intensity 0) -> spawns immediately, respects 1.8~2.5s cadence & 2~4 heart count
+    // E3: Lover's Vibrator switched ON (Low / Intensity 0) -> spawns immediately, respects 2~3s cadence & 2~4 heart count
     nextTick();
     player.Appearance = [
       { Asset: { Name: "LoversVibrator", Description: "Lover's Vibrator" }, Property: { Mode: "Low", Intensity: 0, Effect: ["Egged", "Vibrating"] } },
@@ -1198,12 +1198,12 @@ async function runRuntimeSmokeTests(expectedVersion) {
     );
     for (const h of vibFirst.hearts) assert(BONDED_SET.has(h.text), `Unexpected Lover's Vibrator icon: ${h.text}`);
 
-    // Expire first burst after 2.6s (> 2.5s max interval & > 2.2s particle life) -> next 1.8~2.5s pulse must spawn new 2~4 hearts
-    sampleVibratorFrame(2600);
+    // Expire first burst after 3.1s (> 3.0s max interval & > 2.2s particle life) -> next 2~3s pulse must spawn new 2~4 hearts
+    sampleVibratorFrame(3100);
     const vibSecond = sampleVibratorFrame(450);
     assert(
       vibSecond.byMember.has(1000) && vibSecond.hearts.length >= 2 && vibSecond.hearts.length <= 4,
-      `Active Lover's Vibrator must pulse 2~4 hearts again after 1.8~2.5s, got ${vibSecond.hearts.length}`
+      `Active Lover's Vibrator must pulse 2~4 hearts again after 2~3s, got ${vibSecond.hearts.length}`
     );
 
     // E4: Turn Lover's Vibrator OFF -> after existing particles expire (+3.5s), 0 hearts

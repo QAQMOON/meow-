@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Bondage Club Neko Chat Enhancer
 // @namespace    https://penyo.ru/
-// @version      2.13.14
+// @version      2.13.15
 // @description  Bondage Club 猫娘消息转换、聊天室美化、猫爪表情雨和动作快捷轮盘
 // @author       Penyo (Modified)
 // @match        *://www.bondageprojects.com/club_game*
@@ -186,7 +186,7 @@
   const SUPPORTED_CONTENT_LOCALES = ["zh-CN", "en"];
   const INITIAL_CONTENT_LOCALE = normalizeLocale(BOOTSTRAP.defaultContentLocale) || "zh-CN";
   const MOD_ID = "BCNekoEnhancer";
-  const VERSION = "2.13.14";
+  const VERSION = "2.13.15";
   const STORE_KEY = "bcNekoEnhancer.config.v2";
   const MOD_SDK_URL = "https://cdn.jsdelivr.net/npm/bondage-club-mod-sdk@1.2.0/dist/bcmodsdk.js";
   const MOD_SDK_URLS = [
@@ -226,8 +226,8 @@
   const ACTIVITY_ATMOSPHERE_HEARTS_TRUSTED = ["\uD83D\uDC97", "\uD83D\uDC95"];
   const LOVERS_VIBRATOR_ASSET_NAME = "LoversVibrator";
   const LOVERS_VIBRATOR_CHECK_INTERVAL = 400;
-  const LOVERS_VIBRATOR_SPAWN_MIN_MS = 1800;
-  const LOVERS_VIBRATOR_SPAWN_MAX_MS = 2500;
+  const LOVERS_VIBRATOR_SPAWN_MIN_MS = 2000;
+  const LOVERS_VIBRATOR_SPAWN_MAX_MS = 3000;
   const ACTIVITY_ATMOSPHERE_TARGET_ONLY = new Set([
     "spank",
     "spankitem",
@@ -5504,24 +5504,26 @@
         const optionIsDark = !!option.dark;
         const selected = config.theme === row.id;
         const hovered = isInRect(row);
-        const fill = optionIsDark
-          ? withAlpha(selected ? option.soft : option.panel, selected ? 0.98 : hovered ? 0.95 : 0.9)
+        const fill = pageIsDark
+          ? selected
+            ? withAlpha(activeTheme.soft, 0.98)
+            : hovered
+              ? withAlpha(activeTheme.soft, 0.86)
+              : withAlpha(activeTheme.panel, 0.86)
           : selected
             ? withAlpha(option.soft, 0.96)
             : hovered
-              ? withAlpha(option.soft, pageIsDark ? 0.92 : 0.62)
-              : pageIsDark
-                ? withAlpha(option.soft, 0.88)
-                : "rgba(255, 255, 255, 0.88)";
+              ? optionIsDark
+                ? withAlpha(option.accent, 0.14)
+                : withAlpha(option.soft, 0.62)
+              : "rgba(255, 255, 255, 0.88)";
         const stroke = selected
           ? option.accent
           : hovered
             ? option.icon
-            : optionIsDark
-              ? option.border
-              : pageIsDark
-                ? withAlpha(option.border, 0.85)
-                : "#eadfe4";
+            : pageIsDark
+              ? withAlpha(activeTheme.border, 0.92)
+              : "#eadfe4";
         roundedRect(
           canvas,
           row.x,
@@ -5536,13 +5538,13 @@
 
         // 3-circle color palette swatch
         const cy = row.y + row.h / 2;
-        const ringColor = optionIsDark ? option.panel : "#ffffff";
+        const ringColor = pageIsDark ? activeTheme.panel : "#ffffff";
         circle(canvas, row.x + 32, cy, 12, optionIsDark ? option.panel : option.soft, option.border, 1.5);
         circle(canvas, row.x + 49, cy, 12, option.icon, ringColor, 1.8);
         circle(canvas, row.x + 66, cy, 12, option.accent, ringColor, 1.8);
         writeOn(canvas, "🐾", row.x + 102, cy + 1, 22, option.accent, 700, "center");
-        const labelColor = optionIsDark
-          ? option.text
+        const labelColor = pageIsDark
+          ? activeTheme.text
           : selected
             ? option.text
             : "#3d3338";
@@ -5562,7 +5564,7 @@
             pillW - 16,
             16,
             13,
-            optionIsDark ? option.panel : "#ffffff",
+            pageIsDark ? activeTheme.panel : "#ffffff",
             800,
             "center",
           );
@@ -5572,8 +5574,8 @@
             row.x + row.w - 34,
             cy,
             11,
-            optionIsDark ? option.soft : "#ffffff",
-            hovered ? option.accent : optionIsDark ? option.border : "#d8ccd2",
+            pageIsDark ? activeTheme.soft : "#ffffff",
+            hovered ? option.accent : pageIsDark ? activeTheme.border : "#d8ccd2",
             2,
           );
         }

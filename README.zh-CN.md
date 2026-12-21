@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.md)
 
-[![Version](https://img.shields.io/badge/stable-v2.13.12-ff85b3?style=flat-square)](release-fusam.json)
+[![Version](https://img.shields.io/badge/stable-v2.13.13-ff85b3?style=flat-square)](release-fusam.json)
 [![Platform](https://img.shields.io/badge/Bondage%20Club-FUSAM%20%7C%20Userscript%20%7C%20Bookmarklet-9bb9aa?style=flat-square)](#安装方式)
 [![Mobile](https://img.shields.io/badge/Mobile-iOS%20%26%20Android-69aef7?style=flat-square)](#方式三书签启动电脑--ios--安卓通用)
 [![License](https://img.shields.io/badge/license-WTFPL-f2d087?style=flat-square)](bondage-club-neko.user.js)

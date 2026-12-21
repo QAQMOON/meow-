@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Bondage Club Neko Chat Enhancer
 // @namespace    https://penyo.ru/
-// @version      2.13.12
+// @version      2.13.13
 // @description  Bondage Club 猫娘消息转换、聊天室美化、猫爪表情雨和动作快捷轮盘
 // @author       Penyo (Modified)
 // @match        *://www.bondageprojects.com/club_game*
@@ -186,7 +186,7 @@
   const SUPPORTED_CONTENT_LOCALES = ["zh-CN", "en"];
   const INITIAL_CONTENT_LOCALE = normalizeLocale(BOOTSTRAP.defaultContentLocale) || "zh-CN";
   const MOD_ID = "BCNekoEnhancer";
-  const VERSION = "2.13.12";
+  const VERSION = "2.13.13";
   const STORE_KEY = "bcNekoEnhancer.config.v2";
   const MOD_SDK_URL = "https://cdn.jsdelivr.net/npm/bondage-club-mod-sdk@1.2.0/dist/bcmodsdk.js";
   const MOD_SDK_URLS = [
@@ -226,8 +226,8 @@
   const ACTIVITY_ATMOSPHERE_HEARTS_TRUSTED = ["\uD83D\uDC97", "\uD83D\uDC95"];
   const LOVERS_VIBRATOR_ASSET_NAME = "LoversVibrator";
   const LOVERS_VIBRATOR_CHECK_INTERVAL = 400;
-  const LOVERS_VIBRATOR_SPAWN_MIN_MS = 2000;
-  const LOVERS_VIBRATOR_SPAWN_MAX_MS = 3000;
+  const LOVERS_VIBRATOR_SPAWN_MIN_MS = 1800;
+  const LOVERS_VIBRATOR_SPAWN_MAX_MS = 2500;
   const ACTIVITY_ATMOSPHERE_TARGET_ONLY = new Set([
     "spank",
     "spankitem",
@@ -2552,8 +2552,8 @@
       spawnAtmosphereForMember(memberNumber, {
         icons: ACTIVITY_ATMOSPHERE_HEARTS_BONDED,
         fallbackToPlayer: false,
-        countMin: 1,
-        countMax: 2,
+        countMin: 2,
+        countMax: 4,
       });
       loversVibratorNextSpawnAt.set(memberNumber, now + nextLoversVibratorDelay());
     }

@@ -348,7 +348,7 @@ function checkLocaleSync() {
   assert(missingInZh.length === 0, `locales/zh-CN.json missing keys: ${missingInZh.join(", ")}`);
 
   const runtimeFull = readRepoFile(STABLE_FILES.runtimeFull);
-  const uiMatch = runtimeFull.match(/const UI_MESSAGES = (\{[\s\S]*?\});\n/);
+  const uiMatch = runtimeFull.match(/const UI_MESSAGES = (\{[\s\S]*?\});\r?\n/);
   assert(uiMatch, "Could not locate UI_MESSAGES in runtime.full.js");
   const uiMessages = JSON.parse(uiMatch[1]);
 
@@ -1100,7 +1100,7 @@ async function runRuntimeSmokeTests(expectedVersion) {
     const lookRes = triggerActivityAndCollect({ sender: 1000, target: 2001, activity: "Look", group: "ItemBreast" });
     assert(lookRes.hearts.length === 0, `Non-contact Look must trigger 0 hearts, got ${lookRes.hearts.length}`);
 
-    // --- Test E: Lover's Vibrator periodic 2~3s hearts (still with enabled=false) ---
+    // --- Test E: Lover's Vibrator periodic 1.8~2.5s hearts (same 2~4 density as kiss, still with enabled=false) ---
     function sampleVibratorFrame(advanceMs) {
       fakeNow += advanceMs;
       registerAnchors();
@@ -1138,18 +1138,27 @@ async function runRuntimeSmokeTests(expectedVersion) {
     ];
     assert(sampleVibratorFrame(500).hearts.length === 0, "Lover's Vibrator when OFF must trigger 0 hearts");
 
-    // E3: Lover's Vibrator switched ON (Low / Intensity 0) -> spawns immediately, respects 2~3s cadence
+    // E3: Lover's Vibrator switched ON (Low / Intensity 0) -> spawns immediately, respects 1.8~2.5s cadence & 2~4 heart count
     nextTick();
     player.Appearance = [
       { Asset: { Name: "LoversVibrator", Description: "Lover's Vibrator" }, Property: { Mode: "Low", Intensity: 0, Effect: ["Egged", "Vibrating"] } },
     ];
-    const vibFirst = sampleVibratorFrame(500);
-    assert(vibFirst.byMember.has(1000) && vibFirst.hearts.length >= 1, "Active Lover's Vibrator on Player must spawn hearts");
+    sampleVibratorFrame(500);
+    // Advance past particle spawn stagger (up to 3 * 125ms = 375ms) to inspect full 2~4 heart burst
+    const vibFirst = sampleVibratorFrame(450);
+    assert(
+      vibFirst.byMember.has(1000) && vibFirst.hearts.length >= 2 && vibFirst.hearts.length <= 4,
+      `Active Lover's Vibrator on Player must spawn 2~4 hearts (same as kiss), got ${vibFirst.hearts.length}`
+    );
     for (const h of vibFirst.hearts) assert(BONDED_SET.has(h.text), `Unexpected Lover's Vibrator icon: ${h.text}`);
 
-    // Expire first burst after 3.2s -> next 2~3s pulse must spawn new hearts
-    const vibSecond = sampleVibratorFrame(3200);
-    assert(vibSecond.byMember.has(1000) && vibSecond.hearts.length >= 1, "Active Lover's Vibrator must pulse again after 2~3s");
+    // Expire first burst after 2.6s (> 2.5s max interval & > 2.2s particle life) -> next 1.8~2.5s pulse must spawn new 2~4 hearts
+    sampleVibratorFrame(2600);
+    const vibSecond = sampleVibratorFrame(450);
+    assert(
+      vibSecond.byMember.has(1000) && vibSecond.hearts.length >= 2 && vibSecond.hearts.length <= 4,
+      `Active Lover's Vibrator must pulse 2~4 hearts again after 1.8~2.5s, got ${vibSecond.hearts.length}`
+    );
 
     // E4: Turn Lover's Vibrator OFF -> after existing particles expire (+3.5s), 0 hearts
     player.Appearance[0].Property = { Mode: "Off", Intensity: -1, Effect: ["Egged"] };

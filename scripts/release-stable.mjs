@@ -370,6 +370,8 @@ function checkLocaleSync() {
 
   for (const requiredKey of [
     "settings.theme.active",
+    "theme.sakuraBlack",
+    "theme.starryBlue",
     "settings.memeReplace.title",
     "settings.memeReplace.description",
     "settings.chatFontSize.title",
@@ -382,6 +384,11 @@ function checkLocaleSync() {
       `UI_MESSAGES missing ${requiredKey}`
     );
   }
+  assert(
+    !("theme.mint" in zhFile) && !("theme.mint" in enFile)
+      && !("theme.mint" in uiMessages["zh-CN"]) && !("theme.mint" in uiMessages.en),
+    "Removed theme.mint key should not remain in locales or UI_MESSAGES"
+  );
 
   console.log(
     `[pass] Stage 4: Locale key sync OK (locales=${zhKeys.length} keys, runtime UI_MESSAGES=${uiZhKeys.length} keys)`
@@ -580,6 +587,11 @@ async function runRuntimeSmokeTests(expectedVersion) {
   mainCtx.canvas = mainCanvas;
 
   const storage = new Map();
+  const storeKeyMatch = code.match(/const STORE_KEY = "([^"]+)";/);
+  if (storeKeyMatch) {
+    // Seed legacy removed "mint" theme to verify fallback to "sakura"
+    storage.set(storeKeyMatch[1], JSON.stringify({ theme: "mint" }));
+  }
   const localStorageMock = {
     getItem: (k) => (storage.has(k) ? storage.get(k) : null),
     setItem: (k, v) => storage.set(k, String(v)),
@@ -797,6 +809,9 @@ async function runRuntimeSmokeTests(expectedVersion) {
   assert(api.config.rainOnSend === false, `Expected default rainOnSend=false, got ${api.config.rainOnSend}`);
   assert(api.config.memeReplace === true, `Expected default memeReplace=true, got ${api.config.memeReplace}`);
   assert(api.config.chatFontSize === "auto", `Expected default chatFontSize="auto", got ${api.config.chatFontSize}`);
+  assert(api.config.theme === "sakura", `Expected legacy "mint" theme to fall back to "sakura", got ${api.config.theme}`);
+  assert(body.dataset.bcnTheme === "sakura", `Expected body.dataset.bcnTheme="sakura", got ${body.dataset.bcnTheme}`);
+  assert(!body.classList.contains("bcn-theme-dark"), "Sakura theme should not set bcn-theme-dark");
   assert(body.dataset.bcnChatFont === "auto", `Expected body.dataset.bcnChatFont="auto", got ${body.dataset.bcnChatFont}`);
   assert(body.style["--bcn-chat-font-size"] === undefined, `Expected --bcn-chat-font-size=undefined, got ${body.style["--bcn-chat-font-size"]}`);
   assert(api.status().patched === true, "Expected bcModSdk hooks to be patched");
@@ -836,7 +851,38 @@ async function runRuntimeSmokeTests(expectedVersion) {
       `chatFontSize="${expectedVal}" expected CSS var ${expectedCss}, got ${body.style["--bcn-chat-font-size"]}`
     );
   }
-  // Click another feature row, theme card, and exit cleanly
+  // Test all 7 single-column theme rows (y = 248 + idx * 86, h = 74) including dark themes
+  const expectedThemes = [
+    ["sakura", false],
+    ["sky", false],
+    ["cream", false],
+    ["lavender", false],
+    ["tea", false],
+    ["sakuraBlack", true],
+    ["starryBlue", true],
+  ];
+  for (let idx = 0; idx < expectedThemes.length; idx++) {
+    const [expectedTheme, expectedDark] = expectedThemes[idx];
+    sandbox.MouseX = 1500;
+    sandbox.MouseY = 248 + idx * 86 + 37;
+    registeredExtension.click();
+    assert(
+      api.config.theme === expectedTheme && body.dataset.bcnTheme === expectedTheme,
+      `Clicking theme row[${idx}] expected "${expectedTheme}", got config=${api.config.theme} dataset=${body.dataset.bcnTheme}`
+    );
+    assert(
+      body.classList.contains("bcn-theme-dark") === expectedDark,
+      `Theme "${expectedTheme}" expected bcn-theme-dark=${expectedDark}, got ${body.classList.contains("bcn-theme-dark")}`
+    );
+    registeredExtension.run();
+  }
+  // Switch back to default sakura light theme
+  sandbox.MouseX = 1500;
+  sandbox.MouseY = 248 + 37;
+  registeredExtension.click();
+  assert(api.config.theme === "sakura" && !body.classList.contains("bcn-theme-dark"), "Expected switching back to sakura to clear bcn-theme-dark");
+
+  // Click another feature row and exit cleanly
   sandbox.MouseX = 160;
   sandbox.MouseY = 240;
   registeredExtension.click();

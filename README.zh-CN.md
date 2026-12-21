@@ -2,12 +2,12 @@
 
 简体中文 | [English](README.md)
 
-[![Version](https://img.shields.io/badge/stable-v2.13.13-ff85b3?style=flat-square)](release-fusam.json)
+[![Version](https://img.shields.io/badge/stable-v2.13.14-ff85b3?style=flat-square)](release-fusam.json)
 [![Platform](https://img.shields.io/badge/Bondage%20Club-FUSAM%20%7C%20Userscript%20%7C%20Bookmarklet-9bb9aa?style=flat-square)](#安装方式)
 [![Mobile](https://img.shields.io/badge/Mobile-iOS%20%26%20Android-69aef7?style=flat-square)](#方式三书签启动电脑--ios--安卓通用)
 [![License](https://img.shields.io/badge/license-WTFPL-f2d087?style=flat-square)](bondage-club-neko.user.js)
 
-一个轻量、可高度定制的 **Bondage Club** 猫娘聊天与互动增强插件：支持猫娘语气转换、句中 OOC 保护、关系分层互动爱心特效、6 套猫娘主题、紧凑气泡与字号切换、悬浮动作轮盘 / 编排器与颜文字选择器，支持 **FUSAM、油猴与手机/电脑短书签** 启动。
+一个轻量、可高度定制的 **Bondage Club** 猫娘聊天与互动增强插件：支持猫娘语气转换、句中 OOC 保护、关系分层互动爱心特效、7 套猫娘主题、紧凑气泡与字号切换、悬浮动作轮盘 / 编排器与颜文字选择器，支持 **FUSAM、油猴与手机/电脑短书签** 启动。
 
 ---
 
@@ -26,8 +26,8 @@
   - **好友 / 白名单 / 自己**：仅在**被互动者（或自己）**身上触发柔和粉心 `💗 / 💕`。
 - **关闭猫娘模式也能触发**：即使关闭语气转换，互动爱心特效依然可用。
 
-### 🎨 6 套主题、紧凑气泡与字号切换
-- 内置 **樱粉 / 薄荷 / 天空 / 奶油 / 薰衣草 / 白茶** 6 套主题，立即生效并保存。
+### 🎨 7 套主题、紧凑气泡与字号切换
+- 内置 **樱粉 / 天空 / 奶油 / 薰衣草 / 白茶 / 樱黑 / 星空蓝** 7 套主题，立即生效并保存。
 - 紧凑清爽的聊天室气泡排版，支持在设置页直接切换聊天字号：**`跟随游戏（默认）/ 14px / 16px / 18px`**，兼顾不同屏幕与长文 RP 阅读。
 - 支持可选猫爪表情雨（新安装默认关闭，可按需开启）与新消息提醒。
 

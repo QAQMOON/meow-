@@ -2,12 +2,12 @@
 
 [简体中文](README.zh-CN.md) | English
 
-[![Version](https://img.shields.io/badge/stable-v2.13.13-ff85b3?style=flat-square)](release-fusam.json)
+[![Version](https://img.shields.io/badge/stable-v2.13.14-ff85b3?style=flat-square)](release-fusam.json)
 [![Platform](https://img.shields.io/badge/Bondage%20Club-FUSAM%20%7C%20Userscript%20%7C%20Bookmarklet-9bb9aa?style=flat-square)](#installation)
 [![Mobile](https://img.shields.io/badge/Mobile-iOS%20%26%20Android-69aef7?style=flat-square)](#option-3-bookmarklet-desktop--ios--android)
 [![License](https://img.shields.io/badge/license-WTFPL-f2d087?style=flat-square)](bondage-club-neko.en.user.js)
 
-A lightweight, customizable catgirl chat & interaction enhancer for **Bondage Club** — featuring catgirl tone conversion, inline OOC parenthesis protection, relationship-tiered Activity heart effects, 6 pastel themes, compact chat bubbles with selectable font sizes, a floating quick-action wheel & composer, kaomoji picker, and support for **FUSAM, Tampermonkey, and short mobile/desktop bookmarklets**.
+A lightweight, customizable catgirl chat & interaction enhancer for **Bondage Club** — featuring catgirl tone conversion, inline OOC parenthesis protection, relationship-tiered Activity heart effects, 7 themes, compact chat bubbles with selectable font sizes, a floating quick-action wheel & composer, kaomoji picker, and support for **FUSAM, Tampermonkey, and short mobile/desktop bookmarklets**.
 
 ---
 
@@ -26,8 +26,8 @@ A lightweight, customizable catgirl chat & interaction enhancer for **Bondage Cl
   - **Friend / WhiteList / Self**: Soft pink hearts `💗 / 💕` on the **target** (or yourself for self-actions).
 - **Works even when Catgirl Mode is off**: Pausing tone conversion keeps Activity heart particles active.
 
-### 🎨 6 Themes, Compact Bubbles & Font Size Switcher
-- 6 built-in themes (**Sakura / Mint / Sky / Cream / Lavender / White Tea**) that apply immediately and persist.
+### 🎨 7 Themes, Compact Bubbles & Font Size Switcher
+- 7 built-in themes (**Sakura / Sky / Cream / Lavender / White Tea / Sakura Noir / Starry Blue**) that apply immediately and persist.
 - Clean, compact chat message bubbles with an in-settings **Chat Font Size** switcher (**`Game default / 14px / 16px / 18px`**) for comfortable long-form RP reading across screen sizes.
 - Optional paw reaction rain (off by default on fresh installs) and incoming message toast notifications.
 
